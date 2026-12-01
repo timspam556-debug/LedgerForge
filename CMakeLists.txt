@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.20)
+project(LedgerForge VERSION 0.1.0 LANGUAGES CXX)
+
+include(CTest)
+
+if(BUILD_TESTING)
+    add_executable(ledgerforge_foundation_smoke tests/foundation_smoke.cpp)
+    target_compile_features(ledgerforge_foundation_smoke PRIVATE cxx_std_20)
+    set_target_properties(ledgerforge_foundation_smoke PROPERTIES
+        CXX_EXTENSIONS OFF
+    )
+
+    if(MSVC)
+        target_compile_options(ledgerforge_foundation_smoke PRIVATE /W4 /permissive-)
+    elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(ledgerforge_foundation_smoke PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+
+    add_test(NAME foundation_smoke COMMAND ledgerforge_foundation_smoke)
+endif()

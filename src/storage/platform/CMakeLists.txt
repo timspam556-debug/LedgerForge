@@ -1,0 +1,32 @@
+cmake_minimum_required(VERSION 3.20)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    project(LedgerForgeDurableFile LANGUAGES CXX)
+    include(CTest)
+endif()
+
+get_filename_component(ledgerforge_root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+
+add_library(ledgerforge_durable_file STATIC durable_file.cpp ledger_lock.cpp)
+target_compile_features(ledgerforge_durable_file PUBLIC cxx_std_20)
+target_include_directories(ledgerforge_durable_file PUBLIC "${ledgerforge_root}/include")
+set_target_properties(ledgerforge_durable_file PROPERTIES CXX_EXTENSIONS OFF)
+
+if(MSVC)
+    target_compile_options(ledgerforge_durable_file PRIVATE /W4 /permissive-)
+elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    target_compile_options(ledgerforge_durable_file PRIVATE -Wall -Wextra -Wpedantic)
+endif()
+
+if(BUILD_TESTING)
+    add_executable(ledgerforge_durable_file_tests
+        "${ledgerforge_root}/tests/unit/durable_file/durable_file_tests.cpp")
+    target_link_libraries(ledgerforge_durable_file_tests PRIVATE ledgerforge_durable_file)
+    set_target_properties(ledgerforge_durable_file_tests PROPERTIES CXX_EXTENSIONS OFF)
+    if(MSVC)
+        target_compile_options(ledgerforge_durable_file_tests PRIVATE /W4 /permissive-)
+    elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(ledgerforge_durable_file_tests PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+    add_test(NAME durable_file_native COMMAND ledgerforge_durable_file_tests)
+    set_tests_properties(durable_file_native PROPERTIES TIMEOUT 30)
+endif()

@@ -3,6 +3,11 @@ project(LedgerForge VERSION 0.1.0 LANGUAGES CXX)
 
 include(CTest)
 
+# First-wave components retain standalone configure support and share root CTest.
+add_subdirectory(src/domain)
+add_subdirectory(src/storage/codec)
+add_subdirectory(src/storage/platform)
+
 if(BUILD_TESTING)
     add_executable(ledgerforge_foundation_smoke tests/foundation_smoke.cpp)
     target_compile_features(ledgerforge_foundation_smoke PRIVATE cxx_std_20)

@@ -7,6 +7,8 @@ include(CTest)
 add_subdirectory(src/domain)
 add_subdirectory(src/storage/codec)
 add_subdirectory(src/storage/platform)
+add_subdirectory(src/storage/file_ops)
+add_subdirectory(src/engine/queue)
 
 if(BUILD_TESTING)
     add_executable(ledgerforge_foundation_smoke tests/foundation_smoke.cpp)

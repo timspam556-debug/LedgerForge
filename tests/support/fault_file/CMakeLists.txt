@@ -1,0 +1,43 @@
+cmake_minimum_required(VERSION 3.20)
+if(CMAKE_SOURCE_DIR STREQUAL CMAKE_CURRENT_SOURCE_DIR)
+    project(LedgerForgeFaultFile LANGUAGES CXX)
+    include(CTest)
+endif()
+
+# This component is strictly test-only. Never add a production fault hook.
+if(NOT BUILD_TESTING)
+    return()
+endif()
+
+get_filename_component(ledgerforge_fault_root "${CMAKE_CURRENT_LIST_DIR}/../../.." ABSOLUTE)
+if(NOT TARGET ledgerforge_durable_file)
+    add_subdirectory("${ledgerforge_fault_root}/src/storage/platform" platform_dependency)
+endif()
+if(NOT TARGET ledgerforge_file_ops)
+    add_subdirectory("${ledgerforge_fault_root}/src/storage/file_ops" file_ops_dependency)
+endif()
+find_package(Threads REQUIRED)
+
+add_library(ledgerforge_fault_file STATIC fault_file_ops.cpp)
+target_include_directories(ledgerforge_fault_file PUBLIC "${CMAKE_CURRENT_LIST_DIR}")
+target_link_libraries(ledgerforge_fault_file PUBLIC ledgerforge_file_ops Threads::Threads)
+target_compile_features(ledgerforge_fault_file PUBLIC cxx_std_20)
+
+function(ledgerforge_fault_warnings target)
+    set_target_properties(${target} PROPERTIES CXX_EXTENSIONS OFF)
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4 /permissive-)
+    elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(${target} PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+endfunction()
+ledgerforge_fault_warnings(ledgerforge_fault_file)
+
+add_executable(ledgerforge_fault_file_tests
+    "${ledgerforge_fault_root}/tests/unit/fault_file/fault_file_tests.cpp")
+target_link_libraries(ledgerforge_fault_file_tests PRIVATE ledgerforge_fault_file)
+ledgerforge_fault_warnings(ledgerforge_fault_file_tests)
+foreach(case forward writes reads effects close mismatch limits barrier)
+    add_test(NAME fault_file.${case} COMMAND ledgerforge_fault_file_tests ${case})
+    set_tests_properties(fault_file.${case} PROPERTIES TIMEOUT 30)
+endforeach()

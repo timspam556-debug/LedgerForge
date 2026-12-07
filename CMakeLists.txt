@@ -9,8 +9,11 @@ add_subdirectory(src/storage/codec)
 add_subdirectory(src/storage/platform)
 add_subdirectory(src/storage/file_ops)
 add_subdirectory(src/engine/queue)
+add_subdirectory(src/storage/journal)
+add_subdirectory(src/transport/json)
 
 if(BUILD_TESTING)
+    add_subdirectory(tests/support/fault_file)
     add_executable(ledgerforge_foundation_smoke tests/foundation_smoke.cpp)
     target_compile_features(ledgerforge_foundation_smoke PRIVATE cxx_std_20)
     set_target_properties(ledgerforge_foundation_smoke PROPERTIES

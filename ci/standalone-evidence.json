@@ -1,0 +1,2403 @@
+{
+  "schema": 1,
+  "gate": "LF-INT-01D",
+  "selected_standalone": [
+    "line-reader",
+    "memory-cli",
+    "recovery"
+  ],
+  "aggregate_tests": [
+    "admission_queue_allocation",
+    "admission_queue_unit",
+    "domain_allocation_failure",
+    "domain_property",
+    "domain_unit",
+    "durable_file_native",
+    "fault_file.barrier",
+    "fault_file.close",
+    "fault_file.effects",
+    "fault_file.forward",
+    "fault_file.limits",
+    "fault_file.mismatch",
+    "fault_file.reads",
+    "fault_file.writes",
+    "file_ops_native",
+    "foundation_smoke",
+    "journal.faults",
+    "journal.lifecycle",
+    "journal.preflight",
+    "journal.recovery",
+    "line_reader_unit",
+    "memory_cli_streams",
+    "memory_cli_subprocess",
+    "protocol_fuzz",
+    "protocol_unit",
+    "recovery.corruption",
+    "recovery.limits",
+    "recovery.native_history",
+    "recovery.truncations",
+    "wal_codec.boundaries",
+    "wal_codec.corruption",
+    "wal_codec.crc",
+    "wal_codec.goldens",
+    "wal_codec.prefixes",
+    "wal_codec.semantic",
+    "wal_codec.stream"
+  ],
+  "expected_aggregate_jobs": 4,
+  "expected_standalone_jobs": 12,
+  "expected_total_jobs": 16,
+  "expected_total_ctest_executions": 260,
+  "historical": {
+    "commit": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+    "tree": "47487a325200b110343f469d97afd03c895e8ee8",
+    "run_id": 51954450744,
+    "run_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744",
+    "workflow_blob": "b32604b5a87a4347cadd41396fbde267edb37700",
+    "all_jobs": 36,
+    "all_jobs_success": true,
+    "all_standalone_exact_head": true,
+    "standalone_executions": 184,
+    "recipe": {
+      "checkout_action": "actions/checkout@v4",
+      "checkout_ref": "github.event.pull_request.head.sha || github.sha",
+      "verify_head": "git rev-parse HEAD equals expected event SHA",
+      "configure": "cmake -S {configure_path} -B build -DCMAKE_BUILD_TYPE={config} -DBUILD_TESTING=ON",
+      "build": "cmake --build build --config {config} --parallel",
+      "verify_registration": "ctest --test-dir build -C {config} --show-only=json-v1; exact sorted registered names equal expected list",
+      "test": "ctest --test-dir build -C {config} --output-on-failure --no-tests=error",
+      "toolchain_selection": "runner default compiler and generator; no -G or toolchain file; component flags and CXX20 in pinned closure CMake"
+    },
+    "profile_policy": "Historical CMake version from exact official image inventory, not directly logged. Current native aggregate must report actual image version, compiler id/version, CMake version, generator, default configure/build flags and BUILD_TESTING; mismatch or unverifiable requires native rerun of affected standalone closure in fresh isolated build on respective exact current head OS/config, exact registered tests and all pass; report actual fallback. No silent reuse.",
+    "prior_standalone_log_evidence": "Independently fetched 32/32 exact-head logs, registered names/counts, all exact checkout SHA, all 100% passed counts; 184 historical standalone executions.",
+    "recipe_sha256": "3bf8c767852635bdb0653f4afdfdcb5e61cb88ec8e88d5510328aba4ade78a6b"
+  },
+  "source_pins": [
+    {
+      "commit": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+      "tree": "47487a325200b110343f469d97afd03c895e8ee8"
+    },
+    {
+      "commit": "55e52fcdaf3151587f668076e82f27d62c4dec62",
+      "tree": "f8d9e0db503b5243f5b85de040f1a05e4a0becb7"
+    },
+    {
+      "commit": "767fe0c1d82ce421e943781af3809400f85da6a0",
+      "tree": "0d437130d0a8faf6bcd4008ed5fbc8fb4ed0a7d2"
+    }
+  ],
+  "image_profiles": {
+    "ubuntu-latest": {
+      "image_name": "ubuntu-26.04",
+      "image_os_expected": null,
+      "image_version": "20261214.36.1",
+      "image_release": "https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36",
+      "compiler_id": "GNU",
+      "compiler_version": "15.2.0",
+      "cmake_expected": "4.5.1",
+      "cmake_evidence": "official image inventory, not directly logged old cmake --version",
+      "cmake_inventory_url": "https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md",
+      "cmake_inventory_blob": "f564539951714329b28899891ba73b731d1649aa",
+      "generator_observed": null,
+      "generator_selection": "default (no -G); current generator should be logged, same runner image and configure recipe required; historical generator not explicit",
+      "generator_expected": "Unix Makefiles",
+      "generator_evidence": "Historical configure invoked default generator without -G or env override; Makefiles-style [percent] build output, not direct CMakeCache observation. Reuse only on exact same runner image and recipe plus current actual CMake/compiler/default generator/flags match; otherwise run affected standalone."
+    },
+    "windows-latest": {
+      "image_name": "windows-2025-vs2026",
+      "image_os_expected": null,
+      "image_version": "20261213.340.1",
+      "image_release": "https://github.com/actions/runner-images/releases/tag/win25-vs2026%2F20261213.340",
+      "compiler_id": "MSVC",
+      "compiler_version": "19.52.37032.0",
+      "cmake_expected": "4.5.0",
+      "cmake_evidence": "official image inventory, not directly logged old cmake --version",
+      "cmake_inventory_url": "https://github.com/actions/runner-images/blob/win25-vs2026/20261213.340/images/windows/Windows2025-VS2026-Readme.md",
+      "cmake_inventory_blob": "f323ae11dc12da17d98245bad897ad977790cc93",
+      "generator_observed": "Visual Studio 18 2026",
+      "generator_selection": "default (no -G), observed in configure log",
+      "generator_expected": "Visual Studio 18 2026",
+      "generator_evidence": "Explicit configure log Building for: Visual Studio 18 2026."
+    }
+  },
+  "shared_paths": [
+    ".gitattributes"
+  ],
+  "components": [
+    {
+      "name": "domain",
+      "configure_path": "src/domain",
+      "owned_dirs": [
+        "include/ledgerforge/domain",
+        "src/domain",
+        "tests/unit/domain",
+        "tests/property/domain"
+      ],
+      "owned_files": [],
+      "build_dependencies": [],
+      "header_only_paths": [],
+      "expected_tests": [
+        "domain_allocation_failure",
+        "domain_property",
+        "domain_unit"
+      ],
+      "mode": "reuse",
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "include/ledgerforge/domain/ledger.hpp",
+          "mode": "100644",
+          "blob": "6378b7eb935a1ccd3f4bf96808957439e8c79a07"
+        },
+        {
+          "path": "src/domain/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "de2b6129c497f7d18891d215b7c36321f70bdd69"
+        },
+        {
+          "path": "src/domain/ledger.cpp",
+          "mode": "100644",
+          "blob": "f08dfb61f536a35375887c7d03b85147c5becb30"
+        },
+        {
+          "path": "tests/property/domain/domain_property.cpp",
+          "mode": "100644",
+          "blob": "886b6ecac7f6cc15a5c4a56bae1cdd20297a105e"
+        },
+        {
+          "path": "tests/unit/domain/allocation_failure.cpp",
+          "mode": "100644",
+          "blob": "1d12dc9bd20b93e2bc104b7360cebb51b3c44753"
+        },
+        {
+          "path": "tests/unit/domain/domain_tests.cpp",
+          "mode": "100644",
+          "blob": "df8c157babc2251dcf40d0bb3b56cf4960868774"
+        }
+      ],
+      "prior_jobs": [
+        {
+          "os": "ubuntu-latest",
+          "config": "Debug",
+          "job_id": 160633516065,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516065",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "domain_allocation_failure",
+            "domain_property",
+            "domain_unit"
+          ],
+          "registered_count": 3,
+          "passed_count": 3,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/domain -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "ubuntu-latest",
+          "config": "Release",
+          "job_id": 160633515939,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515939",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "domain_allocation_failure",
+            "domain_property",
+            "domain_unit"
+          ],
+          "registered_count": 3,
+          "passed_count": 3,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/domain -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Debug",
+          "job_id": 160633516078,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516078",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "domain_allocation_failure",
+            "domain_property",
+            "domain_unit"
+          ],
+          "registered_count": 3,
+          "passed_count": 3,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/domain -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Release",
+          "job_id": 160633516012,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516012",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "domain_allocation_failure",
+            "domain_property",
+            "domain_unit"
+          ],
+          "registered_count": 3,
+          "passed_count": 3,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/domain -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        }
+      ],
+      "closure_sha256": "3ed50e9e6fba80fda0c37e68e221fc09d72047a4a208d1d95b8e576ac176f570"
+    },
+    {
+      "name": "wal-codec",
+      "configure_path": "src/storage/codec",
+      "owned_dirs": [
+        "src/storage/codec",
+        "tests/unit/wal_codec"
+      ],
+      "owned_files": [
+        "include/ledgerforge/storage/crc32c.hpp",
+        "include/ledgerforge/storage/wal_codec.hpp"
+      ],
+      "build_dependencies": [],
+      "header_only_paths": [],
+      "expected_tests": [
+        "wal_codec.boundaries",
+        "wal_codec.corruption",
+        "wal_codec.crc",
+        "wal_codec.goldens",
+        "wal_codec.prefixes",
+        "wal_codec.semantic",
+        "wal_codec.stream"
+      ],
+      "mode": "reuse",
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "include/ledgerforge/storage/crc32c.hpp",
+          "mode": "100644",
+          "blob": "578fdd42173fd2ac2c449c184f698907a9e1c5dd"
+        },
+        {
+          "path": "include/ledgerforge/storage/wal_codec.hpp",
+          "mode": "100644",
+          "blob": "3c5c819ae0db3ab06dfebe0a4401d1f053b1bc51"
+        },
+        {
+          "path": "src/storage/codec/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3d331afa463c554cfa6bb1db09bc73a14a7f7d3c"
+        },
+        {
+          "path": "src/storage/codec/crc32c.cpp",
+          "mode": "100644",
+          "blob": "50d4969e92880e7a117c39c6751f051df1d6e2b2"
+        },
+        {
+          "path": "src/storage/codec/wal_codec.cpp",
+          "mode": "100644",
+          "blob": "e10cabe625904df1c33ea37a442384e192ea8f1d"
+        },
+        {
+          "path": "tests/unit/wal_codec/wal_codec_tests.cpp",
+          "mode": "100644",
+          "blob": "43b1be846cd4b9ceaf47f783fb7face30d60c12b"
+        }
+      ],
+      "prior_jobs": [
+        {
+          "os": "ubuntu-latest",
+          "config": "Debug",
+          "job_id": 160633515989,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515989",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "wal_codec.boundaries",
+            "wal_codec.corruption",
+            "wal_codec.crc",
+            "wal_codec.goldens",
+            "wal_codec.prefixes",
+            "wal_codec.semantic",
+            "wal_codec.stream"
+          ],
+          "registered_count": 7,
+          "passed_count": 7,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/codec -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "ubuntu-latest",
+          "config": "Release",
+          "job_id": 160633515966,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515966",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "wal_codec.boundaries",
+            "wal_codec.corruption",
+            "wal_codec.crc",
+            "wal_codec.goldens",
+            "wal_codec.prefixes",
+            "wal_codec.semantic",
+            "wal_codec.stream"
+          ],
+          "registered_count": 7,
+          "passed_count": 7,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/codec -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Debug",
+          "job_id": 160633516092,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516092",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "wal_codec.boundaries",
+            "wal_codec.corruption",
+            "wal_codec.crc",
+            "wal_codec.goldens",
+            "wal_codec.prefixes",
+            "wal_codec.semantic",
+            "wal_codec.stream"
+          ],
+          "registered_count": 7,
+          "passed_count": 7,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/codec -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Release",
+          "job_id": 160633516040,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516040",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "wal_codec.boundaries",
+            "wal_codec.corruption",
+            "wal_codec.crc",
+            "wal_codec.goldens",
+            "wal_codec.prefixes",
+            "wal_codec.semantic",
+            "wal_codec.stream"
+          ],
+          "registered_count": 7,
+          "passed_count": 7,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/codec -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        }
+      ],
+      "closure_sha256": "3acdf3ced570b7f6bba6f97d2640351dec06cf3beb15a98f30db0933e9702eb4"
+    },
+    {
+      "name": "durable-file",
+      "configure_path": "src/storage/platform",
+      "owned_dirs": [
+        "src/storage/platform",
+        "tests/unit/durable_file"
+      ],
+      "owned_files": [
+        "include/ledgerforge/storage/durable_file.hpp",
+        "include/ledgerforge/storage/ledger_lock.hpp"
+      ],
+      "build_dependencies": [],
+      "header_only_paths": [],
+      "expected_tests": [
+        "durable_file_native"
+      ],
+      "mode": "reuse",
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "include/ledgerforge/storage/durable_file.hpp",
+          "mode": "100644",
+          "blob": "9d9cea8458b36753e276b2b2a59d0a6e3a595c7a"
+        },
+        {
+          "path": "include/ledgerforge/storage/ledger_lock.hpp",
+          "mode": "100644",
+          "blob": "6f5d598a03184a2cc24d790be0219a20b1fef9d5"
+        },
+        {
+          "path": "src/storage/platform/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3db472437b384c3bccec53aa344c877216646ce0"
+        },
+        {
+          "path": "src/storage/platform/durable_file.cpp",
+          "mode": "100644",
+          "blob": "f6d46686d0878267d8c50fe992e56426ad9aea80"
+        },
+        {
+          "path": "src/storage/platform/ledger_lock.cpp",
+          "mode": "100644",
+          "blob": "a482b920d6308610859c1fad5a57d181fb027b46"
+        },
+        {
+          "path": "src/storage/platform/native_io.hpp",
+          "mode": "100644",
+          "blob": "1d5473795a05050703da18cb098cd5be8c7b6c21"
+        },
+        {
+          "path": "tests/unit/durable_file/durable_file_tests.cpp",
+          "mode": "100644",
+          "blob": "20d7eeb7f2bb3124126881cd055931fd10e9be38"
+        }
+      ],
+      "prior_jobs": [
+        {
+          "os": "ubuntu-latest",
+          "config": "Debug",
+          "job_id": 160633515984,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515984",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native"
+          ],
+          "registered_count": 1,
+          "passed_count": 1,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/platform -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "ubuntu-latest",
+          "config": "Release",
+          "job_id": 160633515915,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515915",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native"
+          ],
+          "registered_count": 1,
+          "passed_count": 1,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/platform -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Debug",
+          "job_id": 160633516028,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516028",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native"
+          ],
+          "registered_count": 1,
+          "passed_count": 1,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/platform -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Release",
+          "job_id": 160633516539,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516539",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native"
+          ],
+          "registered_count": 1,
+          "passed_count": 1,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/platform -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        }
+      ],
+      "closure_sha256": "b72280a5ea5749edcb359d96a29b74f68e9af78783734ff7d721022968fddc4d"
+    },
+    {
+      "name": "file-ops",
+      "configure_path": "src/storage/file_ops",
+      "owned_dirs": [
+        "src/storage/file_ops",
+        "tests/unit/file_ops"
+      ],
+      "owned_files": [
+        "include/ledgerforge/storage/file_ops.hpp"
+      ],
+      "build_dependencies": [
+        "durable-file"
+      ],
+      "header_only_paths": [],
+      "expected_tests": [
+        "durable_file_native",
+        "file_ops_native"
+      ],
+      "mode": "reuse",
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "include/ledgerforge/storage/durable_file.hpp",
+          "mode": "100644",
+          "blob": "9d9cea8458b36753e276b2b2a59d0a6e3a595c7a"
+        },
+        {
+          "path": "include/ledgerforge/storage/file_ops.hpp",
+          "mode": "100644",
+          "blob": "6968415444ec407e614a36937b79f545b35edd06"
+        },
+        {
+          "path": "include/ledgerforge/storage/ledger_lock.hpp",
+          "mode": "100644",
+          "blob": "6f5d598a03184a2cc24d790be0219a20b1fef9d5"
+        },
+        {
+          "path": "src/storage/file_ops/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "460503a10112e9300a9d7fe7df122f894e4756fd"
+        },
+        {
+          "path": "src/storage/file_ops/file_ops.cpp",
+          "mode": "100644",
+          "blob": "98328a848289bc99db1a72557b28f09cac5dd53b"
+        },
+        {
+          "path": "src/storage/platform/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3db472437b384c3bccec53aa344c877216646ce0"
+        },
+        {
+          "path": "src/storage/platform/durable_file.cpp",
+          "mode": "100644",
+          "blob": "f6d46686d0878267d8c50fe992e56426ad9aea80"
+        },
+        {
+          "path": "src/storage/platform/ledger_lock.cpp",
+          "mode": "100644",
+          "blob": "a482b920d6308610859c1fad5a57d181fb027b46"
+        },
+        {
+          "path": "src/storage/platform/native_io.hpp",
+          "mode": "100644",
+          "blob": "1d5473795a05050703da18cb098cd5be8c7b6c21"
+        },
+        {
+          "path": "tests/unit/durable_file/durable_file_tests.cpp",
+          "mode": "100644",
+          "blob": "20d7eeb7f2bb3124126881cd055931fd10e9be38"
+        },
+        {
+          "path": "tests/unit/file_ops/file_ops_tests.cpp",
+          "mode": "100644",
+          "blob": "02e28548e272f4545f1e1ca7c058052389b9ccac"
+        }
+      ],
+      "prior_jobs": [
+        {
+          "os": "ubuntu-latest",
+          "config": "Debug",
+          "job_id": 160633515963,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515963",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native",
+            "file_ops_native"
+          ],
+          "registered_count": 2,
+          "passed_count": 2,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/file_ops -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "ubuntu-latest",
+          "config": "Release",
+          "job_id": 160633515882,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515882",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native",
+            "file_ops_native"
+          ],
+          "registered_count": 2,
+          "passed_count": 2,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/file_ops -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Debug",
+          "job_id": 160633515993,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515993",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native",
+            "file_ops_native"
+          ],
+          "registered_count": 2,
+          "passed_count": 2,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/file_ops -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Release",
+          "job_id": 160633516059,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516059",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native",
+            "file_ops_native"
+          ],
+          "registered_count": 2,
+          "passed_count": 2,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/file_ops -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        }
+      ],
+      "closure_sha256": "d37366f912686c07844330667c9085643a8852346189325ff86d36a9c5197d14"
+    },
+    {
+      "name": "admission-queue",
+      "configure_path": "src/engine/queue",
+      "owned_dirs": [
+        "src/engine/queue",
+        "tests/unit/admission_queue"
+      ],
+      "owned_files": [
+        "include/ledgerforge/engine/admission_queue.hpp"
+      ],
+      "build_dependencies": [
+        "domain"
+      ],
+      "header_only_paths": [],
+      "expected_tests": [
+        "admission_queue_allocation",
+        "admission_queue_unit",
+        "domain_allocation_failure",
+        "domain_property",
+        "domain_unit"
+      ],
+      "mode": "reuse",
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "include/ledgerforge/domain/ledger.hpp",
+          "mode": "100644",
+          "blob": "6378b7eb935a1ccd3f4bf96808957439e8c79a07"
+        },
+        {
+          "path": "include/ledgerforge/engine/admission_queue.hpp",
+          "mode": "100644",
+          "blob": "801e0f5feeee2ba18e97200d270d02c9d18e7451"
+        },
+        {
+          "path": "src/domain/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "de2b6129c497f7d18891d215b7c36321f70bdd69"
+        },
+        {
+          "path": "src/domain/ledger.cpp",
+          "mode": "100644",
+          "blob": "f08dfb61f536a35375887c7d03b85147c5becb30"
+        },
+        {
+          "path": "src/engine/queue/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "9007a5bc3a13f58e5cb506e1a7c944293b94ea38"
+        },
+        {
+          "path": "src/engine/queue/admission_queue.cpp",
+          "mode": "100644",
+          "blob": "3fc83b05df7ed0e5cda53e9d61e8c0a95e97a2b7"
+        },
+        {
+          "path": "tests/property/domain/domain_property.cpp",
+          "mode": "100644",
+          "blob": "886b6ecac7f6cc15a5c4a56bae1cdd20297a105e"
+        },
+        {
+          "path": "tests/unit/admission_queue/queue_allocation.cpp",
+          "mode": "100644",
+          "blob": "30ecd0b3b3f2a9fb2342a7c888de55ba6a3b4de1"
+        },
+        {
+          "path": "tests/unit/admission_queue/queue_tests.cpp",
+          "mode": "100644",
+          "blob": "dce0a79fa08673addc91ab83e5e38638753611b8"
+        },
+        {
+          "path": "tests/unit/domain/allocation_failure.cpp",
+          "mode": "100644",
+          "blob": "1d12dc9bd20b93e2bc104b7360cebb51b3c44753"
+        },
+        {
+          "path": "tests/unit/domain/domain_tests.cpp",
+          "mode": "100644",
+          "blob": "df8c157babc2251dcf40d0bb3b56cf4960868774"
+        }
+      ],
+      "prior_jobs": [
+        {
+          "os": "ubuntu-latest",
+          "config": "Debug",
+          "job_id": 160633515929,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515929",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "admission_queue_allocation",
+            "admission_queue_unit",
+            "domain_allocation_failure",
+            "domain_property",
+            "domain_unit"
+          ],
+          "registered_count": 5,
+          "passed_count": 5,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/engine/queue -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "ubuntu-latest",
+          "config": "Release",
+          "job_id": 160633515951,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515951",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "admission_queue_allocation",
+            "admission_queue_unit",
+            "domain_allocation_failure",
+            "domain_property",
+            "domain_unit"
+          ],
+          "registered_count": 5,
+          "passed_count": 5,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/engine/queue -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Debug",
+          "job_id": 160633516074,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516074",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "admission_queue_allocation",
+            "admission_queue_unit",
+            "domain_allocation_failure",
+            "domain_property",
+            "domain_unit"
+          ],
+          "registered_count": 5,
+          "passed_count": 5,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/engine/queue -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Release",
+          "job_id": 160633516035,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516035",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "admission_queue_allocation",
+            "admission_queue_unit",
+            "domain_allocation_failure",
+            "domain_property",
+            "domain_unit"
+          ],
+          "registered_count": 5,
+          "passed_count": 5,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/engine/queue -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        }
+      ],
+      "closure_sha256": "1d69816b4375e2f9bb47f4bdda933b7caef381138cfe7044c9b34a1ac9e433aa"
+    },
+    {
+      "name": "journal",
+      "configure_path": "src/storage/journal",
+      "owned_dirs": [
+        "src/storage/journal",
+        "tests/unit/journal"
+      ],
+      "owned_files": [
+        "include/ledgerforge/storage/journal.hpp"
+      ],
+      "build_dependencies": [
+        "wal-codec",
+        "durable-file",
+        "file-ops"
+      ],
+      "header_only_paths": [],
+      "expected_tests": [
+        "durable_file_native",
+        "file_ops_native",
+        "journal.faults",
+        "journal.lifecycle",
+        "journal.preflight",
+        "journal.recovery",
+        "wal_codec.boundaries",
+        "wal_codec.corruption",
+        "wal_codec.crc",
+        "wal_codec.goldens",
+        "wal_codec.prefixes",
+        "wal_codec.semantic",
+        "wal_codec.stream"
+      ],
+      "mode": "reuse",
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "include/ledgerforge/storage/crc32c.hpp",
+          "mode": "100644",
+          "blob": "578fdd42173fd2ac2c449c184f698907a9e1c5dd"
+        },
+        {
+          "path": "include/ledgerforge/storage/durable_file.hpp",
+          "mode": "100644",
+          "blob": "9d9cea8458b36753e276b2b2a59d0a6e3a595c7a"
+        },
+        {
+          "path": "include/ledgerforge/storage/file_ops.hpp",
+          "mode": "100644",
+          "blob": "6968415444ec407e614a36937b79f545b35edd06"
+        },
+        {
+          "path": "include/ledgerforge/storage/journal.hpp",
+          "mode": "100644",
+          "blob": "26b90f4e28ba0493964615286a724cf0d441fc43"
+        },
+        {
+          "path": "include/ledgerforge/storage/ledger_lock.hpp",
+          "mode": "100644",
+          "blob": "6f5d598a03184a2cc24d790be0219a20b1fef9d5"
+        },
+        {
+          "path": "include/ledgerforge/storage/wal_codec.hpp",
+          "mode": "100644",
+          "blob": "3c5c819ae0db3ab06dfebe0a4401d1f053b1bc51"
+        },
+        {
+          "path": "src/storage/codec/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3d331afa463c554cfa6bb1db09bc73a14a7f7d3c"
+        },
+        {
+          "path": "src/storage/codec/crc32c.cpp",
+          "mode": "100644",
+          "blob": "50d4969e92880e7a117c39c6751f051df1d6e2b2"
+        },
+        {
+          "path": "src/storage/codec/wal_codec.cpp",
+          "mode": "100644",
+          "blob": "e10cabe625904df1c33ea37a442384e192ea8f1d"
+        },
+        {
+          "path": "src/storage/file_ops/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "460503a10112e9300a9d7fe7df122f894e4756fd"
+        },
+        {
+          "path": "src/storage/file_ops/file_ops.cpp",
+          "mode": "100644",
+          "blob": "98328a848289bc99db1a72557b28f09cac5dd53b"
+        },
+        {
+          "path": "src/storage/journal/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "b16915a034b133724e371f71e77d40388d3e0d0e"
+        },
+        {
+          "path": "src/storage/journal/journal.cpp",
+          "mode": "100644",
+          "blob": "945586392de08e63eb794d96430628acf67fb064"
+        },
+        {
+          "path": "src/storage/platform/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3db472437b384c3bccec53aa344c877216646ce0"
+        },
+        {
+          "path": "src/storage/platform/durable_file.cpp",
+          "mode": "100644",
+          "blob": "f6d46686d0878267d8c50fe992e56426ad9aea80"
+        },
+        {
+          "path": "src/storage/platform/ledger_lock.cpp",
+          "mode": "100644",
+          "blob": "a482b920d6308610859c1fad5a57d181fb027b46"
+        },
+        {
+          "path": "src/storage/platform/native_io.hpp",
+          "mode": "100644",
+          "blob": "1d5473795a05050703da18cb098cd5be8c7b6c21"
+        },
+        {
+          "path": "tests/unit/durable_file/durable_file_tests.cpp",
+          "mode": "100644",
+          "blob": "20d7eeb7f2bb3124126881cd055931fd10e9be38"
+        },
+        {
+          "path": "tests/unit/file_ops/file_ops_tests.cpp",
+          "mode": "100644",
+          "blob": "02e28548e272f4545f1e1ca7c058052389b9ccac"
+        },
+        {
+          "path": "tests/unit/journal/journal_tests.cpp",
+          "mode": "100644",
+          "blob": "ddfa717c8504395e37c006543293e90e222e0cd9"
+        },
+        {
+          "path": "tests/unit/wal_codec/wal_codec_tests.cpp",
+          "mode": "100644",
+          "blob": "43b1be846cd4b9ceaf47f783fb7face30d60c12b"
+        }
+      ],
+      "prior_jobs": [
+        {
+          "os": "ubuntu-latest",
+          "config": "Debug",
+          "job_id": 160633515968,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515968",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native",
+            "file_ops_native",
+            "journal.faults",
+            "journal.lifecycle",
+            "journal.preflight",
+            "journal.recovery",
+            "wal_codec.boundaries",
+            "wal_codec.corruption",
+            "wal_codec.crc",
+            "wal_codec.goldens",
+            "wal_codec.prefixes",
+            "wal_codec.semantic",
+            "wal_codec.stream"
+          ],
+          "registered_count": 13,
+          "passed_count": 13,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/journal -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "ubuntu-latest",
+          "config": "Release",
+          "job_id": 160633515936,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515936",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native",
+            "file_ops_native",
+            "journal.faults",
+            "journal.lifecycle",
+            "journal.preflight",
+            "journal.recovery",
+            "wal_codec.boundaries",
+            "wal_codec.corruption",
+            "wal_codec.crc",
+            "wal_codec.goldens",
+            "wal_codec.prefixes",
+            "wal_codec.semantic",
+            "wal_codec.stream"
+          ],
+          "registered_count": 13,
+          "passed_count": 13,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/journal -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Debug",
+          "job_id": 160633516061,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516061",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native",
+            "file_ops_native",
+            "journal.faults",
+            "journal.lifecycle",
+            "journal.preflight",
+            "journal.recovery",
+            "wal_codec.boundaries",
+            "wal_codec.corruption",
+            "wal_codec.crc",
+            "wal_codec.goldens",
+            "wal_codec.prefixes",
+            "wal_codec.semantic",
+            "wal_codec.stream"
+          ],
+          "registered_count": 13,
+          "passed_count": 13,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/journal -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Release",
+          "job_id": 160633516145,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516145",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native",
+            "file_ops_native",
+            "journal.faults",
+            "journal.lifecycle",
+            "journal.preflight",
+            "journal.recovery",
+            "wal_codec.boundaries",
+            "wal_codec.corruption",
+            "wal_codec.crc",
+            "wal_codec.goldens",
+            "wal_codec.prefixes",
+            "wal_codec.semantic",
+            "wal_codec.stream"
+          ],
+          "registered_count": 13,
+          "passed_count": 13,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/storage/journal -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        }
+      ],
+      "closure_sha256": "903abb5bcc8fdc3d45c7e2e87f0859c7da2e713519d7fa1c498fdb1e3f383545"
+    },
+    {
+      "name": "protocol",
+      "configure_path": "src/transport/json",
+      "owned_dirs": [
+        "src/transport/json",
+        "tests/unit/protocol",
+        "third_party/nlohmann"
+      ],
+      "owned_files": [
+        "include/ledgerforge/transport/command_codec.hpp",
+        "include/ledgerforge/transport/response_codec.hpp"
+      ],
+      "build_dependencies": [
+        "domain"
+      ],
+      "header_only_paths": [],
+      "expected_tests": [
+        "domain_allocation_failure",
+        "domain_property",
+        "domain_unit",
+        "protocol_fuzz",
+        "protocol_unit"
+      ],
+      "mode": "reuse",
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "include/ledgerforge/domain/ledger.hpp",
+          "mode": "100644",
+          "blob": "6378b7eb935a1ccd3f4bf96808957439e8c79a07"
+        },
+        {
+          "path": "include/ledgerforge/transport/command_codec.hpp",
+          "mode": "100644",
+          "blob": "eb2431071a19068ecb99636f53d75b4f0a670e04"
+        },
+        {
+          "path": "include/ledgerforge/transport/response_codec.hpp",
+          "mode": "100644",
+          "blob": "64cd4059cda6717347aaad24efebf1ae48043bc3"
+        },
+        {
+          "path": "src/domain/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "de2b6129c497f7d18891d215b7c36321f70bdd69"
+        },
+        {
+          "path": "src/domain/ledger.cpp",
+          "mode": "100644",
+          "blob": "f08dfb61f536a35375887c7d03b85147c5becb30"
+        },
+        {
+          "path": "src/transport/json/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "00dc3d0a111672fa7696018f99c06068b9c61442"
+        },
+        {
+          "path": "src/transport/json/command_codec.cpp",
+          "mode": "100644",
+          "blob": "4c8543eefc7ab6e663919c4d02ef585cc8ee285e"
+        },
+        {
+          "path": "src/transport/json/response_codec.cpp",
+          "mode": "100644",
+          "blob": "ffea0db8d87edb70f2c14609e07675cc8a507575"
+        },
+        {
+          "path": "tests/property/domain/domain_property.cpp",
+          "mode": "100644",
+          "blob": "886b6ecac7f6cc15a5c4a56bae1cdd20297a105e"
+        },
+        {
+          "path": "tests/unit/domain/allocation_failure.cpp",
+          "mode": "100644",
+          "blob": "1d12dc9bd20b93e2bc104b7360cebb51b3c44753"
+        },
+        {
+          "path": "tests/unit/domain/domain_tests.cpp",
+          "mode": "100644",
+          "blob": "df8c157babc2251dcf40d0bb3b56cf4960868774"
+        },
+        {
+          "path": "tests/unit/protocol/protocol_fuzz.cpp",
+          "mode": "100644",
+          "blob": "07bc4c12bc86adaa1d9d4ce36b5be671a73e38f6"
+        },
+        {
+          "path": "tests/unit/protocol/protocol_tests.cpp",
+          "mode": "100644",
+          "blob": "6e4b131c07002c1edd4dea1628407f630deadbda"
+        },
+        {
+          "path": "third_party/nlohmann/LICENSE.MIT",
+          "mode": "100644",
+          "blob": "a1dacc8dbbd907c4b622ff1f08e279c27465dcbc"
+        },
+        {
+          "path": "third_party/nlohmann/README.md",
+          "mode": "100644",
+          "blob": "5efe16e6594bbcfde4f4ae618c56482970d9f815"
+        },
+        {
+          "path": "third_party/nlohmann/nlohmann/json.hpp",
+          "mode": "100644",
+          "blob": "82d69f7c5d044c9887c96b90c97f5639083ecd14"
+        }
+      ],
+      "prior_jobs": [
+        {
+          "os": "ubuntu-latest",
+          "config": "Debug",
+          "job_id": 160633515923,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515923",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "domain_allocation_failure",
+            "domain_property",
+            "domain_unit",
+            "protocol_fuzz",
+            "protocol_unit"
+          ],
+          "registered_count": 5,
+          "passed_count": 5,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/transport/json -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "ubuntu-latest",
+          "config": "Release",
+          "job_id": 160633515930,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515930",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "domain_allocation_failure",
+            "domain_property",
+            "domain_unit",
+            "protocol_fuzz",
+            "protocol_unit"
+          ],
+          "registered_count": 5,
+          "passed_count": 5,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/transport/json -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Debug",
+          "job_id": 160633515942,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633515942",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "domain_allocation_failure",
+            "domain_property",
+            "domain_unit",
+            "protocol_fuzz",
+            "protocol_unit"
+          ],
+          "registered_count": 5,
+          "passed_count": 5,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/transport/json -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Release",
+          "job_id": 160633516107,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516107",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "domain_allocation_failure",
+            "domain_property",
+            "domain_unit",
+            "protocol_fuzz",
+            "protocol_unit"
+          ],
+          "registered_count": 5,
+          "passed_count": 5,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S src/transport/json -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        }
+      ],
+      "closure_sha256": "aa386bcfd147dbfdd49db59577f4e8c3312b96d8a817768e2d9485dc1058ff33"
+    },
+    {
+      "name": "fault-file",
+      "configure_path": "tests/support/fault_file",
+      "owned_dirs": [
+        "tests/support/fault_file",
+        "tests/unit/fault_file"
+      ],
+      "owned_files": [],
+      "build_dependencies": [
+        "durable-file",
+        "file-ops"
+      ],
+      "header_only_paths": [],
+      "expected_tests": [
+        "durable_file_native",
+        "fault_file.barrier",
+        "fault_file.close",
+        "fault_file.effects",
+        "fault_file.forward",
+        "fault_file.limits",
+        "fault_file.mismatch",
+        "fault_file.reads",
+        "fault_file.writes",
+        "file_ops_native"
+      ],
+      "mode": "reuse",
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "include/ledgerforge/storage/durable_file.hpp",
+          "mode": "100644",
+          "blob": "9d9cea8458b36753e276b2b2a59d0a6e3a595c7a"
+        },
+        {
+          "path": "include/ledgerforge/storage/file_ops.hpp",
+          "mode": "100644",
+          "blob": "6968415444ec407e614a36937b79f545b35edd06"
+        },
+        {
+          "path": "include/ledgerforge/storage/ledger_lock.hpp",
+          "mode": "100644",
+          "blob": "6f5d598a03184a2cc24d790be0219a20b1fef9d5"
+        },
+        {
+          "path": "src/storage/file_ops/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "460503a10112e9300a9d7fe7df122f894e4756fd"
+        },
+        {
+          "path": "src/storage/file_ops/file_ops.cpp",
+          "mode": "100644",
+          "blob": "98328a848289bc99db1a72557b28f09cac5dd53b"
+        },
+        {
+          "path": "src/storage/platform/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3db472437b384c3bccec53aa344c877216646ce0"
+        },
+        {
+          "path": "src/storage/platform/durable_file.cpp",
+          "mode": "100644",
+          "blob": "f6d46686d0878267d8c50fe992e56426ad9aea80"
+        },
+        {
+          "path": "src/storage/platform/ledger_lock.cpp",
+          "mode": "100644",
+          "blob": "a482b920d6308610859c1fad5a57d181fb027b46"
+        },
+        {
+          "path": "src/storage/platform/native_io.hpp",
+          "mode": "100644",
+          "blob": "1d5473795a05050703da18cb098cd5be8c7b6c21"
+        },
+        {
+          "path": "tests/support/fault_file/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "a150f8733df4ae3752905cf32b023b8aa32eae79"
+        },
+        {
+          "path": "tests/support/fault_file/fault_file_ops.cpp",
+          "mode": "100644",
+          "blob": "9e2c05810465209f22e2feb3e1f33e6c533823bf"
+        },
+        {
+          "path": "tests/support/fault_file/fault_file_ops.hpp",
+          "mode": "100644",
+          "blob": "66e11e5d77c86163419980228a7298c8347c459d"
+        },
+        {
+          "path": "tests/unit/durable_file/durable_file_tests.cpp",
+          "mode": "100644",
+          "blob": "20d7eeb7f2bb3124126881cd055931fd10e9be38"
+        },
+        {
+          "path": "tests/unit/fault_file/fault_file_tests.cpp",
+          "mode": "100644",
+          "blob": "e6564e8403853043ec5ba4d7640b854cecc39baf"
+        },
+        {
+          "path": "tests/unit/file_ops/file_ops_tests.cpp",
+          "mode": "100644",
+          "blob": "02e28548e272f4545f1e1ca7c058052389b9ccac"
+        }
+      ],
+      "prior_jobs": [
+        {
+          "os": "ubuntu-latest",
+          "config": "Debug",
+          "job_id": 160633516047,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516047",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native",
+            "fault_file.barrier",
+            "fault_file.close",
+            "fault_file.effects",
+            "fault_file.forward",
+            "fault_file.limits",
+            "fault_file.mismatch",
+            "fault_file.reads",
+            "fault_file.writes",
+            "file_ops_native"
+          ],
+          "registered_count": 10,
+          "passed_count": 10,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S tests/support/fault_file -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "ubuntu-latest",
+          "config": "Release",
+          "job_id": 160633516015,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516015",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native",
+            "fault_file.barrier",
+            "fault_file.close",
+            "fault_file.effects",
+            "fault_file.forward",
+            "fault_file.limits",
+            "fault_file.mismatch",
+            "fault_file.reads",
+            "fault_file.writes",
+            "file_ops_native"
+          ],
+          "registered_count": 10,
+          "passed_count": 10,
+          "compiler_id": "GNU",
+          "compiler_version": "15.2.0",
+          "generator_observed": null,
+          "image_version": "20261214.36.1",
+          "cmake_expected": "4.5.1",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S tests/support/fault_file -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Debug",
+          "job_id": 160633516167,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516167",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native",
+            "fault_file.barrier",
+            "fault_file.close",
+            "fault_file.effects",
+            "fault_file.forward",
+            "fault_file.limits",
+            "fault_file.mismatch",
+            "fault_file.reads",
+            "fault_file.writes",
+            "file_ops_native"
+          ],
+          "registered_count": 10,
+          "passed_count": 10,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S tests/support/fault_file -B build -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Debug --parallel",
+          "ctest": "ctest --test-dir build -C Debug --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        },
+        {
+          "os": "windows-latest",
+          "config": "Release",
+          "job_id": 160633516148,
+          "job_url": "https://github.com/timspam556-debug/LedgerForge/actions/runs/51954450744/job/160633516148",
+          "head_sha": "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+          "success": true,
+          "expected_tests": [
+            "durable_file_native",
+            "fault_file.barrier",
+            "fault_file.close",
+            "fault_file.effects",
+            "fault_file.forward",
+            "fault_file.limits",
+            "fault_file.mismatch",
+            "fault_file.reads",
+            "fault_file.writes",
+            "file_ops_native"
+          ],
+          "registered_count": 10,
+          "passed_count": 10,
+          "compiler_id": "MSVC",
+          "compiler_version": "19.52.37032.0",
+          "generator_observed": "Visual Studio 18 2026",
+          "image_version": "20261213.340.1",
+          "cmake_expected": "4.5.0",
+          "cmake_directly_logged": false,
+          "configure": "cmake -S tests/support/fault_file -B build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON",
+          "build": "cmake --build build --config Release --parallel",
+          "ctest": "ctest --test-dir build -C Release --output-on-failure --no-tests=error",
+          "steps_verified": [
+            "Checkout exact commit",
+            "Verify checked-out commit",
+            "Configure",
+            "Build",
+            "Verify CTest registration",
+            "Test"
+          ]
+        }
+      ],
+      "closure_sha256": "e7e9510e3a89c3d19100558029cdc00aa7953f820563779d8e365eb87d363cb5"
+    },
+    {
+      "name": "line-reader",
+      "configure_path": "src/transport/lines",
+      "owned_dirs": [
+        "src/transport/lines",
+        "tests/unit/line_reader"
+      ],
+      "owned_files": [
+        "include/ledgerforge/transport/line_reader.hpp"
+      ],
+      "build_dependencies": [],
+      "header_only_paths": [
+        "include/ledgerforge/transport/command_codec.hpp",
+        "include/ledgerforge/domain/ledger.hpp"
+      ],
+      "expected_tests": [
+        "line_reader_unit"
+      ],
+      "mode": "run",
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "include/ledgerforge/domain/ledger.hpp",
+          "mode": "100644",
+          "blob": "6378b7eb935a1ccd3f4bf96808957439e8c79a07"
+        },
+        {
+          "path": "include/ledgerforge/transport/command_codec.hpp",
+          "mode": "100644",
+          "blob": "eb2431071a19068ecb99636f53d75b4f0a670e04"
+        },
+        {
+          "path": "include/ledgerforge/transport/line_reader.hpp",
+          "mode": "100644",
+          "blob": "6c0b682c3fb1701a4b4a386579eb017cf6766505"
+        },
+        {
+          "path": "src/transport/lines/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3234b29b7346df66420c0376be5b4569c828bd49"
+        },
+        {
+          "path": "src/transport/lines/line_reader.cpp",
+          "mode": "100644",
+          "blob": "af5da513e101d1c55a8ac32be0b30f7bb2e4d01e"
+        },
+        {
+          "path": "tests/unit/line_reader/line_reader_tests.cpp",
+          "mode": "100644",
+          "blob": "4f8cb6365109deef6b4215bc2dd993a60dcd5b43"
+        }
+      ],
+      "prior_jobs": [],
+      "closure_sha256": "8f3f73b9a925b228fbc5e75abe3d2ab4ba054c1eb37a7f22f2e072df6be04ab0"
+    },
+    {
+      "name": "memory-cli",
+      "configure_path": "apps/ledgerctl_memory",
+      "owned_dirs": [
+        "apps/ledgerctl_memory",
+        "tests/integration/cli_memory"
+      ],
+      "owned_files": [],
+      "build_dependencies": [
+        "protocol",
+        "line-reader"
+      ],
+      "header_only_paths": [],
+      "expected_tests": [
+        "domain_allocation_failure",
+        "domain_property",
+        "domain_unit",
+        "line_reader_unit",
+        "memory_cli_streams",
+        "memory_cli_subprocess",
+        "protocol_fuzz",
+        "protocol_unit"
+      ],
+      "mode": "run",
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "apps/ledgerctl_memory/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "d30f00d332aae54cd79ab5970de0e76de57dbb85"
+        },
+        {
+          "path": "apps/ledgerctl_memory/main.cpp",
+          "mode": "100644",
+          "blob": "36207734987e943a9a119a7a671962f4ecfb33a0"
+        },
+        {
+          "path": "apps/ledgerctl_memory/memory_runner.cpp",
+          "mode": "100644",
+          "blob": "710fe2bcd3c0d5dfeba525aefc5ba658351c7b86"
+        },
+        {
+          "path": "apps/ledgerctl_memory/memory_runner.hpp",
+          "mode": "100644",
+          "blob": "269f0a4b8a276950eb773dee1087f5c32169f5fa"
+        },
+        {
+          "path": "include/ledgerforge/domain/ledger.hpp",
+          "mode": "100644",
+          "blob": "6378b7eb935a1ccd3f4bf96808957439e8c79a07"
+        },
+        {
+          "path": "include/ledgerforge/transport/command_codec.hpp",
+          "mode": "100644",
+          "blob": "eb2431071a19068ecb99636f53d75b4f0a670e04"
+        },
+        {
+          "path": "include/ledgerforge/transport/line_reader.hpp",
+          "mode": "100644",
+          "blob": "6c0b682c3fb1701a4b4a386579eb017cf6766505"
+        },
+        {
+          "path": "include/ledgerforge/transport/response_codec.hpp",
+          "mode": "100644",
+          "blob": "64cd4059cda6717347aaad24efebf1ae48043bc3"
+        },
+        {
+          "path": "src/domain/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "de2b6129c497f7d18891d215b7c36321f70bdd69"
+        },
+        {
+          "path": "src/domain/ledger.cpp",
+          "mode": "100644",
+          "blob": "f08dfb61f536a35375887c7d03b85147c5becb30"
+        },
+        {
+          "path": "src/transport/json/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "00dc3d0a111672fa7696018f99c06068b9c61442"
+        },
+        {
+          "path": "src/transport/json/command_codec.cpp",
+          "mode": "100644",
+          "blob": "4c8543eefc7ab6e663919c4d02ef585cc8ee285e"
+        },
+        {
+          "path": "src/transport/json/response_codec.cpp",
+          "mode": "100644",
+          "blob": "ffea0db8d87edb70f2c14609e07675cc8a507575"
+        },
+        {
+          "path": "src/transport/lines/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3234b29b7346df66420c0376be5b4569c828bd49"
+        },
+        {
+          "path": "src/transport/lines/line_reader.cpp",
+          "mode": "100644",
+          "blob": "af5da513e101d1c55a8ac32be0b30f7bb2e4d01e"
+        },
+        {
+          "path": "tests/integration/cli_memory/memory_stream_tests.cpp",
+          "mode": "100644",
+          "blob": "dcaaf36ff239a4176129b0243f268fc21b8a03b4"
+        },
+        {
+          "path": "tests/integration/cli_memory/test_memory_cli.py",
+          "mode": "100644",
+          "blob": "19f6344db668147a458ee61da45c7c3a384da0d3"
+        },
+        {
+          "path": "tests/property/domain/domain_property.cpp",
+          "mode": "100644",
+          "blob": "886b6ecac7f6cc15a5c4a56bae1cdd20297a105e"
+        },
+        {
+          "path": "tests/unit/domain/allocation_failure.cpp",
+          "mode": "100644",
+          "blob": "1d12dc9bd20b93e2bc104b7360cebb51b3c44753"
+        },
+        {
+          "path": "tests/unit/domain/domain_tests.cpp",
+          "mode": "100644",
+          "blob": "df8c157babc2251dcf40d0bb3b56cf4960868774"
+        },
+        {
+          "path": "tests/unit/line_reader/line_reader_tests.cpp",
+          "mode": "100644",
+          "blob": "4f8cb6365109deef6b4215bc2dd993a60dcd5b43"
+        },
+        {
+          "path": "tests/unit/protocol/protocol_fuzz.cpp",
+          "mode": "100644",
+          "blob": "07bc4c12bc86adaa1d9d4ce36b5be671a73e38f6"
+        },
+        {
+          "path": "tests/unit/protocol/protocol_tests.cpp",
+          "mode": "100644",
+          "blob": "6e4b131c07002c1edd4dea1628407f630deadbda"
+        },
+        {
+          "path": "third_party/nlohmann/LICENSE.MIT",
+          "mode": "100644",
+          "blob": "a1dacc8dbbd907c4b622ff1f08e279c27465dcbc"
+        },
+        {
+          "path": "third_party/nlohmann/README.md",
+          "mode": "100644",
+          "blob": "5efe16e6594bbcfde4f4ae618c56482970d9f815"
+        },
+        {
+          "path": "third_party/nlohmann/nlohmann/json.hpp",
+          "mode": "100644",
+          "blob": "82d69f7c5d044c9887c96b90c97f5639083ecd14"
+        }
+      ],
+      "prior_jobs": [],
+      "closure_sha256": "01e6f5780fc1494fbbbb5d81162cb43349a63b6b1adedadcc3375a528b5190d0"
+    },
+    {
+      "name": "recovery",
+      "configure_path": "src/storage/recovery",
+      "owned_dirs": [
+        "src/storage/recovery",
+        "tests/unit/recovery"
+      ],
+      "owned_files": [
+        "include/ledgerforge/storage/recovery.hpp"
+      ],
+      "build_dependencies": [
+        "domain",
+        "wal-codec",
+        "durable-file",
+        "file-ops",
+        "journal"
+      ],
+      "header_only_paths": [],
+      "expected_tests": [
+        "domain_allocation_failure",
+        "domain_property",
+        "domain_unit",
+        "durable_file_native",
+        "file_ops_native",
+        "journal.faults",
+        "journal.lifecycle",
+        "journal.preflight",
+        "journal.recovery",
+        "recovery.corruption",
+        "recovery.limits",
+        "recovery.native_history",
+        "recovery.truncations",
+        "wal_codec.boundaries",
+        "wal_codec.corruption",
+        "wal_codec.crc",
+        "wal_codec.goldens",
+        "wal_codec.prefixes",
+        "wal_codec.semantic",
+        "wal_codec.stream"
+      ],
+      "mode": "run",
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "include/ledgerforge/domain/ledger.hpp",
+          "mode": "100644",
+          "blob": "6378b7eb935a1ccd3f4bf96808957439e8c79a07"
+        },
+        {
+          "path": "include/ledgerforge/storage/crc32c.hpp",
+          "mode": "100644",
+          "blob": "578fdd42173fd2ac2c449c184f698907a9e1c5dd"
+        },
+        {
+          "path": "include/ledgerforge/storage/durable_file.hpp",
+          "mode": "100644",
+          "blob": "9d9cea8458b36753e276b2b2a59d0a6e3a595c7a"
+        },
+        {
+          "path": "include/ledgerforge/storage/file_ops.hpp",
+          "mode": "100644",
+          "blob": "6968415444ec407e614a36937b79f545b35edd06"
+        },
+        {
+          "path": "include/ledgerforge/storage/journal.hpp",
+          "mode": "100644",
+          "blob": "26b90f4e28ba0493964615286a724cf0d441fc43"
+        },
+        {
+          "path": "include/ledgerforge/storage/ledger_lock.hpp",
+          "mode": "100644",
+          "blob": "6f5d598a03184a2cc24d790be0219a20b1fef9d5"
+        },
+        {
+          "path": "include/ledgerforge/storage/recovery.hpp",
+          "mode": "100644",
+          "blob": "d41e4d00a8c4923dde0b44461c22278b4ef8b851"
+        },
+        {
+          "path": "include/ledgerforge/storage/wal_codec.hpp",
+          "mode": "100644",
+          "blob": "3c5c819ae0db3ab06dfebe0a4401d1f053b1bc51"
+        },
+        {
+          "path": "src/domain/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "de2b6129c497f7d18891d215b7c36321f70bdd69"
+        },
+        {
+          "path": "src/domain/ledger.cpp",
+          "mode": "100644",
+          "blob": "f08dfb61f536a35375887c7d03b85147c5becb30"
+        },
+        {
+          "path": "src/storage/codec/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3d331afa463c554cfa6bb1db09bc73a14a7f7d3c"
+        },
+        {
+          "path": "src/storage/codec/crc32c.cpp",
+          "mode": "100644",
+          "blob": "50d4969e92880e7a117c39c6751f051df1d6e2b2"
+        },
+        {
+          "path": "src/storage/codec/wal_codec.cpp",
+          "mode": "100644",
+          "blob": "e10cabe625904df1c33ea37a442384e192ea8f1d"
+        },
+        {
+          "path": "src/storage/file_ops/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "460503a10112e9300a9d7fe7df122f894e4756fd"
+        },
+        {
+          "path": "src/storage/file_ops/file_ops.cpp",
+          "mode": "100644",
+          "blob": "98328a848289bc99db1a72557b28f09cac5dd53b"
+        },
+        {
+          "path": "src/storage/journal/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "b16915a034b133724e371f71e77d40388d3e0d0e"
+        },
+        {
+          "path": "src/storage/journal/journal.cpp",
+          "mode": "100644",
+          "blob": "945586392de08e63eb794d96430628acf67fb064"
+        },
+        {
+          "path": "src/storage/platform/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3db472437b384c3bccec53aa344c877216646ce0"
+        },
+        {
+          "path": "src/storage/platform/durable_file.cpp",
+          "mode": "100644",
+          "blob": "f6d46686d0878267d8c50fe992e56426ad9aea80"
+        },
+        {
+          "path": "src/storage/platform/ledger_lock.cpp",
+          "mode": "100644",
+          "blob": "a482b920d6308610859c1fad5a57d181fb027b46"
+        },
+        {
+          "path": "src/storage/platform/native_io.hpp",
+          "mode": "100644",
+          "blob": "1d5473795a05050703da18cb098cd5be8c7b6c21"
+        },
+        {
+          "path": "src/storage/recovery/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "0be1cc59b7423efba845ea45405db6aea512ae3b"
+        },
+        {
+          "path": "src/storage/recovery/recovery.cpp",
+          "mode": "100644",
+          "blob": "8c440817a13cecaf7a60d54588e1b29f91fe5988"
+        },
+        {
+          "path": "tests/property/domain/domain_property.cpp",
+          "mode": "100644",
+          "blob": "886b6ecac7f6cc15a5c4a56bae1cdd20297a105e"
+        },
+        {
+          "path": "tests/unit/domain/allocation_failure.cpp",
+          "mode": "100644",
+          "blob": "1d12dc9bd20b93e2bc104b7360cebb51b3c44753"
+        },
+        {
+          "path": "tests/unit/domain/domain_tests.cpp",
+          "mode": "100644",
+          "blob": "df8c157babc2251dcf40d0bb3b56cf4960868774"
+        },
+        {
+          "path": "tests/unit/durable_file/durable_file_tests.cpp",
+          "mode": "100644",
+          "blob": "20d7eeb7f2bb3124126881cd055931fd10e9be38"
+        },
+        {
+          "path": "tests/unit/file_ops/file_ops_tests.cpp",
+          "mode": "100644",
+          "blob": "02e28548e272f4545f1e1ca7c058052389b9ccac"
+        },
+        {
+          "path": "tests/unit/journal/journal_tests.cpp",
+          "mode": "100644",
+          "blob": "ddfa717c8504395e37c006543293e90e222e0cd9"
+        },
+        {
+          "path": "tests/unit/recovery/recovery_tests.cpp",
+          "mode": "100644",
+          "blob": "19d4a568510e502cc3387b8d7c20a7cf401659e4"
+        },
+        {
+          "path": "tests/unit/wal_codec/wal_codec_tests.cpp",
+          "mode": "100644",
+          "blob": "43b1be846cd4b9ceaf47f783fb7face30d60c12b"
+        }
+      ],
+      "prior_jobs": [],
+      "closure_sha256": "2e4069d290dd2a728aa1986e3b9184f2d44fe45fcd1a45fb3241fbcb9a1310ac"
+    }
+  ]
+}

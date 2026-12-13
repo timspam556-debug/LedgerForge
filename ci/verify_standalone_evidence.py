@@ -1,11 +1,11 @@
-"""Conservative, explicit standalone-CI reuse gate for LF-INT-01D.
+"""Conservative, explicit standalone-CI reuse gate for LF-INT-02.
 
 No product/runtime path imports this script. An omitted standalone component is
 reused only with matching transitive tracked closure, an exact successful prior
 OS/config job, unchanged test names/recipe, and matching current runner/toolchain
 profile. Uncertain evidence triggers a fresh standalone build and exact CTest
 run on the current aggregate runner; dependencies propagate to reverse users.
-The three new standalone components run in their own explicit CI jobs.
+The four new standalone components run in their own explicit CI jobs.
 """
 import argparse
 import hashlib
@@ -16,17 +16,21 @@ import re
 import subprocess
 import sys
 
-HISTORICAL_COMMIT = "33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b"
-HISTORICAL_TREE = "47487a325200b110343f469d97afd03c895e8ee8"
-HISTORICAL_RUN = 51954450744
-HISTORICAL_WORKFLOW = "b32604b5a87a4347cadd41396fbde267edb37700"
-# Reviewed current checkout/recipe/explicit matrix; editing it invalidates reuse.
-CURRENT_WORKFLOW = "6e39fb6a4f115afe6c11866dbb7e54b808e6d79d"
+# Independently reviewed history pins (commit, tree, run, workflow, job count).
+HISTORY_PINS = {
+    "int01c": ("33f86a9ac0cb6f276accc8a1667b742e0c0f2b1b",
+               "47487a325200b110343f469d97afd03c895e8ee8", 51954450744,
+               "b32604b5a87a4347cadd41396fbde267edb37700", 36),
+    "int01d": ("63a6979c226613bc311cd63ddb8655c08b948efd",
+               "b83288141d84a701fe6bbee2b57d3d9204f65b5a", 51956693767,
+               "6e39fb6a4f115afe6c11866dbb7e54b808e6d79d", 16),
+}
+CURRENT_WORKFLOW = "050043c7117f5c437467da19433840337a012336"
 HISTORICAL_RECIPE = "3bf8c767852635bdb0653f4afdfdcb5e61cb88ec8e88d5510328aba4ade78a6b"
-EVIDENCE_SHA256 = "a07c6eff0c7405966f8217c35ebcfdaf2799451e42365372296c18a542f481ec"
+EVIDENCE_SHA256 = "cb221283f86cf529df4242f958beb6793c1eb5d9d88f9093c331b211d3ecb0ac"
 OS_CONFIGS = {(os_name, cfg) for os_name in ("ubuntu-latest", "windows-latest")
               for cfg in ("Debug", "Release")}
-NEW_COMPONENTS = ["line-reader", "memory-cli", "recovery"]
+NEW_COMPONENTS = ["serial", "recovery-faults", "durable-cli", "serial-fault-gate"]
 PREVIOUS_STEPS = {"Checkout exact commit", "Verify checked-out commit", "Configure",
                   "Build", "Verify CTest registration", "Test"}
 # Explicit non-standalone build paths and reviewed non-build metadata. Any
@@ -54,6 +58,10 @@ PROTOCOL = DOMAIN + ["protocol_unit", "protocol_fuzz"]
 FAULT = FILE_OPS + (
     "fault_file.forward fault_file.writes fault_file.reads fault_file.effects "
     "fault_file.close fault_file.mismatch fault_file.limits fault_file.barrier").split()
+LINES = ["line_reader_unit"]
+MEMORY = PROTOCOL + LINES + ["memory_cli_streams", "memory_cli_subprocess"]
+RECOVERY = DOMAIN + JOURNAL + [
+    "recovery.native_history", "recovery.truncations", "recovery.corruption", "recovery.limits"]
 # Explicit fallback inventory, independent of evidence file contents. The
 # dependency lists are the exact reviewed standalone CMake relationships.
 HISTORICAL = {
@@ -66,7 +74,13 @@ HISTORICAL = {
                 ["wal-codec", "durable-file", "file-ops"]),
     "protocol": ("src/transport/json", PROTOCOL, ["domain"]),
     "fault-file": ("tests/support/fault_file", FAULT, ["durable-file", "file-ops"]),
+    "line-reader": ("src/transport/lines", LINES, []),
+    "memory-cli": ("apps/ledgerctl_memory", MEMORY, ["protocol", "line-reader"]),
+    "recovery": ("src/storage/recovery", RECOVERY,
+                 ["domain", "wal-codec", "durable-file", "file-ops", "journal"]),
 }
+HISTORY_KEYS = {name: ("int01d" if name in {"line-reader", "memory-cli", "recovery"}
+                       else "int01c") for name in HISTORICAL}
 
 
 def need(condition, reason):
@@ -106,16 +120,17 @@ def git_index():
     return parse_git_entries(subprocess.check_output(["git", "ls-files", "-s", "-z"]))
 
 
-def historical_index():
+def historical_index(key):
     # Full history is fetched by the aggregate checkout; missing historical
     # objects or a non-ancestor cannot be treated as reusable evidence.
-    subprocess.run(["git", "merge-base", "--is-ancestor", HISTORICAL_COMMIT, "HEAD"],
+    commit, tree_pin, _, _, _ = HISTORY_PINS[key]
+    subprocess.run(["git", "merge-base", "--is-ancestor", commit, "HEAD"],
                    check=True)
     tree = subprocess.check_output(
-        ["git", "rev-parse", HISTORICAL_COMMIT + "^{tree}"], text=True).strip()
-    need(tree == HISTORICAL_TREE, "historical tree pin mismatch")
+        ["git", "rev-parse", commit + "^{tree}"], text=True).strip()
+    need(tree == tree_pin, "historical tree pin mismatch")
     return parse_git_entries(subprocess.check_output(
-        ["git", "ls-tree", "-rz", "--full-tree", HISTORICAL_COMMIT]), historical=True)
+        ["git", "ls-tree", "-rz", "--full-tree", commit]), historical=True)
 
 
 def closure_paths(name, components, index, shared_paths, visiting=None):
@@ -215,20 +230,10 @@ def all_fallback(reason):
 
 
 def verify_common(evidence, profile, os_name, config):
-    need(evidence["schema"] == 1 and evidence["gate"] == "LF-INT-01D"
-         and evidence["selected_standalone"] == NEW_COMPONENTS,
+    need(evidence["schema"] == 2 and evidence["gate"] == "LF-INT-02"
+         and evidence["selected_standalone"] == NEW_COMPONENTS
+         and set(evidence["historicals"]) == set(HISTORY_PINS),
          "unexpected evidence schema or selected components")
-    historical = evidence["historical"]
-    need(historical["commit"] == HISTORICAL_COMMIT and historical["tree"] == HISTORICAL_TREE
-         and historical["run_id"] == HISTORICAL_RUN
-         and historical["workflow_blob"] == HISTORICAL_WORKFLOW
-         and historical["all_jobs"] == 36 and historical["all_jobs_success"] is True
-         and historical["all_standalone_exact_head"] is True,
-         "historical run identity/success unproven")
-    recipe_bytes = json.dumps(historical["recipe"], sort_keys=True,
-                              separators=(",", ":")).encode("utf-8")
-    need(hashlib.sha256(recipe_bytes).hexdigest() == historical["recipe_sha256"]
-         == HISTORICAL_RECIPE, "historical build/test recipe changed")
     need(evidence["shared_paths"] == [".gitattributes"], "shared closure policy changed")
     expected = evidence["image_profiles"][os_name]
     need(profile["runner_os"] == ("Linux" if os_name == "ubuntu-latest" else "Windows"),
@@ -257,25 +262,50 @@ def verify_common(evidence, profile, os_name, config):
     need(profile["cxx_flags"].split() == expected_base.split()
          and profile["cxx_config_flags"].split() == expected_config.split(),
          "measured CXX cache flags differ from proven default toolchain recipe")
-    return historical, expected
+    return expected
 
 
-def select_rechecks(evidence, index, old_index, profile, os_name, config):
+def verify_history(key, evidence, components, index):
+    commit, tree, run_id, workflow, jobs = HISTORY_PINS[key]
+    historical = evidence["historicals"][key]
+    need(historical["commit"] == commit and historical["tree"] == tree
+         and historical["run_id"] == run_id and historical["workflow_blob"] == workflow
+         and historical["all_jobs"] == jobs and historical["all_jobs_success"] is True
+         and historical["all_standalone_exact_head"] is True,
+         "historical run identity/success unproven")
+    recipe_bytes = json.dumps(historical["recipe"], sort_keys=True,
+                              separators=(",", ":")).encode("utf-8")
+    need(hashlib.sha256(recipe_bytes).hexdigest() == historical["recipe_sha256"]
+         == HISTORICAL_RECIPE, "historical build/test recipe changed")
+    need(index[".github/workflows/ci.yml"]["blob"] == workflow,
+         "historical CI recipe blob changed")
+    names = [name for name in HISTORICAL if key == "int01d" or HISTORY_KEYS[name] == key]
+    verify_path_universe(names, components, index, evidence["shared_paths"])
+    return historical
+
+
+def select_rechecks(evidence, index, old_indices, profile, os_name, config):
     """Return fallback reasons and reused prior job IDs; never assume missing evidence."""
     try:
-        historical, expected_profile = verify_common(evidence, profile, os_name, config)
+        expected_profile = verify_common(evidence, profile, os_name, config)
         entries = evidence["components"]
         components = {item["name"]: item for item in entries}
         need(len(components) == len(entries)
              and set(components) == set(HISTORICAL) | set(NEW_COMPONENTS),
              "component universe differs from explicit policy")
-        need(index[".github/workflows/ci.yml"]["blob"] == CURRENT_WORKFLOW
-             and old_index[".github/workflows/ci.yml"]["blob"] == HISTORICAL_WORKFLOW,
-             "reviewed current or historical CI recipe blob changed")
+        need(index[".github/workflows/ci.yml"]["blob"] == CURRENT_WORKFLOW,
+             "reviewed current CI recipe blob changed")
         verify_path_universe(components, components, index, evidence["shared_paths"])
-        verify_path_universe(HISTORICAL, components, old_index, evidence["shared_paths"])
     except (ValueError, KeyError, TypeError, AttributeError) as error:
         return all_fallback(str(error))
+
+    histories = {}
+    history_errors = {}
+    for key in HISTORY_PINS:
+        try:
+            histories[key] = verify_history(key, evidence, components, old_indices[key])
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
+            history_errors[key] = str(error)
 
     fallback = {}
     reused = {}
@@ -283,7 +313,11 @@ def select_rechecks(evidence, index, old_index, profile, os_name, config):
     for name, (path, tests, deps) in HISTORICAL.items():
         try:
             item = components[name]
-            need(item["mode"] == "reuse" and item["configure_path"] == path
+            key = HISTORY_KEYS[name]
+            need(key not in history_errors, "historical evidence unavailable: " + history_errors.get(key, ""))
+            historical = histories[key]
+            old_index = old_indices[key]
+            need(item["history_key"] == key and item["mode"] == "reuse" and item["configure_path"] == path
                  and sorted(item["expected_tests"]) == sorted(tests)
                  and sorted(item["build_dependencies"]) == sorted(deps),
                  "standalone scope/dependencies/test names changed")
@@ -308,7 +342,7 @@ def select_rechecks(evidence, index, old_index, profile, os_name, config):
                      and job["registered_count"] == len(tests) == job["passed_count"]
                      and set(job["steps_verified"]) == PREVIOUS_STEPS
                      and job["job_url"] ==
-                     f"https://github.com/timspam556-debug/LedgerForge/actions/runs/{HISTORICAL_RUN}/job/{job_id}",
+                     f"https://github.com/timspam556-debug/LedgerForge/actions/runs/{historical['run_id']}/job/{job_id}",
                      "historical exact-head job/test evidence insufficient")
                 recipe = historical["recipe"]
                 need(job["configure"] == recipe["configure"].format(
@@ -373,25 +407,33 @@ def main():
     # step. Refuse running evidence or tests on dirty tracked source.
     run(["git", "diff", "--quiet", "HEAD", "--"])
     try:
-        evidence_bytes = Path("ci/standalone-evidence.json").read_bytes()
+        # Checkout may normalize LF to CRLF on Windows. The reviewed hash
+        # binds exact committed blob bytes, never platform text conversion.
+        evidence_bytes = subprocess.check_output(
+            ["git", "show", "HEAD:ci/standalone-evidence.json"])
         need(hashlib.sha256(evidence_bytes).hexdigest() == EVIDENCE_SHA256,
              "standalone evidence is not the exact reviewed manifest")
         evidence = json.loads(evidence_bytes.decode("utf-8"))
         profile = detect_profile(args.aggregate_build, args.config)
         index = git_index()
-        old_index = historical_index()
+        old_indices = {}
+        for key in HISTORY_PINS:
+            try:
+                old_indices[key] = historical_index(key)
+            except (ValueError, OSError, subprocess.SubprocessError) as error:
+                print(f"Historical Git evidence unavailable for {key}: {error}", flush=True)
         print("Current configured profile:", json.dumps(profile, sort_keys=True), flush=True)
-        fallback, reused = select_rechecks(evidence, index, old_index, profile, args.os, args.config)
+        fallback, reused = select_rechecks(evidence, index, old_indices, profile, args.os, args.config)
     except (ValueError, OSError, subprocess.SubprocessError, KeyError, TypeError) as error:
         fallback, reused = all_fallback(f"evidence/profile unavailable: {error}")
     for name, job_id in sorted(reused.items()):
         print(f"Reused historical {name} {args.os}/{args.config}: "
-              f"run {HISTORICAL_RUN}, job {job_id}, exact closure/profile/recipe.", flush=True)
+              f"run {HISTORY_PINS[HISTORY_KEYS[name]][2]}, job {job_id}, exact closure/profile/recipe.", flush=True)
     for name, reason in fallback.items():
         print(f"Native standalone fallback {name}: {reason}", flush=True)
         standalone_fallback(name, args.config)
     print(f"Standalone guard: {len(reused)} verified historical reuse, "
-          f"{len(fallback)} fresh fallback(s); new 3 components run explicit jobs.", flush=True)
+          f"{len(fallback)} fresh fallback(s); new 4 components run explicit jobs.", flush=True)
 
 
 if __name__ == "__main__":

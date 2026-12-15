@@ -49,6 +49,11 @@ constexpr domain::Decision transient(domain::Status status) noexcept {
 static_assert(std::is_nothrow_copy_constructible_v<domain::Decision>);
 static_assert(std::is_nothrow_destructible_v<domain::PreparedMutation>);
 static_assert(std::is_nothrow_destructible_v<storage::WalRecord>);
+static_assert(std::is_nothrow_copy_assignable_v<storage::WalRecord>);
+static_assert(std::is_nothrow_copy_assignable_v<domain::Decision>);
+static_assert(std::is_nothrow_copy_constructible_v<GroupResult>);
+static_assert(std::is_nothrow_move_constructible_v<GroupResult>);
+static_assert(std::is_nothrow_destructible_v<GroupResult>);
 
 } // namespace
 
@@ -107,81 +112,111 @@ void SerialLedger::require_ready() const {
 }
 
 domain::Decision SerialLedger::submit(const domain::Mutation& mutation) {
+    return submit_group(std::span<const domain::Mutation>(&mutation, 1)).view().front();
+}
+
+GroupResult SerialLedger::submit_group(std::span<const domain::Mutation> mutations) {
     require_ready(); // Cached state + sequence getters only; no native I/O.
-    const auto prepared = ledger_->prepare(mutation);
-    if (!prepared.decision.needs_record) {
-        // Invalid, replay, conflict, or domain capacity never writes or flushes.
-        return prepared.decision;
+    const auto limits = journal_->limits();
+    if (mutations.empty() || mutations.size() > serial_max_group_jobs ||
+        mutations.size() > limits.max_group_records) {
+        throw std::invalid_argument("serial group job count exceeds configured bound");
     }
 
-    auto response = prepared.decision;
-    response.needs_record = false;
-    storage::WalRecord record;
-    try {
-        const auto previous = ledger_->info().sequence;
-        if (previous >= domain::max_value || !response.sequence ||
-            *response.sequence != previous + 1U ||
-            journal_->last_sequence() != previous) {
-            throw std::logic_error("fresh decision sequence disagreement");
-        }
-        record = record_for(prepared);
-        const auto encoded = storage::encode_wal_frame(record);
-        if (!encoded.ok() || encoded.frame.size == 0 ||
-            encoded.frame.size > storage::wal_max_frame_size) {
-            throw std::logic_error("fresh domain decision is not canonical WAL");
-        }
+    // Fixed storage, allocated before effects; no partial response escapes.
+    GroupResult result;
+    result.size_ = mutations.size();
+    std::array<storage::WalRecord, serial_max_group_jobs> records{};
+    std::size_t count = 0;
+    std::uint64_t staged_bytes = 0;
+    bool physical_size_checked = false;
 
-        // Predictable cap failure must be a true no-op, without even a
-        // physical size call. The byte limit includes genesis. Check offset
-        // validity before subtracting and only then test the exact next frame.
-        const auto offset = journal_->append_offset();
-        const auto limits = journal_->limits();
-        if (offset > limits.max_wal_bytes || offset > storage::wal_max_value ||
-            limits.max_group_records == 0) {
+    try {
+        const auto base_sequence = journal_->last_sequence();
+        const auto base_offset = journal_->append_offset();
+        if (base_offset > limits.max_wal_bytes || base_offset > storage::wal_max_value ||
+            base_sequence > domain::max_value) {
             throw std::logic_error("invalid cached journal bounds");
         }
-        if (encoded.frame.size > limits.max_wal_bytes - offset ||
-            encoded.frame.size > storage::wal_max_value - offset) {
-            return transient(domain::Status::capacity);
+
+        for (std::size_t i = 0; i < mutations.size(); ++i) {
+            const auto prepared = ledger_->prepare(mutations[i]);
+            auto response = prepared.decision;
+            if (!response.needs_record) {
+                // Duplicate/conflict may reference a hidden earlier group
+                // record. Even these outcomes remain private until sync.
+                result.decisions_[i] = response;
+                continue;
+            }
+
+            const auto previous = ledger_->info().sequence;
+            if (count > domain::max_value - base_sequence ||
+                previous != base_sequence + count || previous >= domain::max_value ||
+                !response.sequence || *response.sequence != previous + 1U ||
+                count >= records.size()) {
+                throw std::logic_error("fresh domain decision sequence disagreement");
+            }
+            const auto record = record_for(prepared);
+            const auto encoded = storage::encode_wal_frame(record);
+            if (!encoded.ok() || encoded.frame.size == 0 ||
+                encoded.frame.size > storage::wal_max_frame_size) {
+                throw std::logic_error("fresh domain decision is not canonical WAL");
+            }
+
+            // Exact per-job byte preflight against existing plus staged bytes.
+            // A rejected larger candidate need not prevent a later smaller
+            // candidate from fitting, and creates neither a receipt nor a gap.
+            const auto available = limits.max_wal_bytes - base_offset;
+            const auto native_available = storage::wal_max_value - base_offset;
+            if (staged_bytes > available || staged_bytes > native_available) {
+                throw std::logic_error("invalid staged journal bounds");
+            }
+            if (encoded.frame.size > available - staged_bytes ||
+                encoded.frame.size > native_available - staged_bytes) {
+                result.decisions_[i] = transient(domain::Status::capacity);
+                continue;
+            }
+
+            // Only a fitting fresh candidate performs native I/O before
+            // applying hidden state. One physical check suffices for the
+            // single-caller batch; Journal::append rechecks before writing.
+            if (!physical_size_checked) {
+                if (journal_->size() != base_offset) {
+                    throw std::logic_error("physical size and tracked append offset disagree");
+                }
+                physical_size_checked = true;
+            }
+
+            // Strong-guarantee domain allocation failure is per-job, not a
+            // fatal batch abort. Earlier staged records remain private and
+            // later requests can retry the failed ID without a sequence gap.
+            try {
+                ledger_->apply(prepared);
+            } catch (const std::bad_alloc&) {
+                result.decisions_[i] = transient(domain::Status::unavailable);
+                continue;
+            }
+
+            response.needs_record = false;
+            result.decisions_[i] = response;
+            records[count++] = record;
+            staged_bytes += encoded.frame.size; // Verified above before apply.
         }
-        // Only a fitting fresh candidate performs native size verification,
-        // before any hidden logical state mutation.
-        if (journal_->size() != offset) {
-            throw std::logic_error("physical size and tracked append offset disagree");
+
+        if (count != 0) {
+            journal_->append(std::span<const storage::WalRecord>(records).first(count));
+            journal_->sync();
         }
     } catch (...) {
+        // Hidden state may have changed or native effects may be uncertain.
+        // Never return any group result, even a preceding replay or refusal.
         state_ = SerialState::poisoned;
         throw;
     }
 
-    // Apply while private to this single-caller coordinator, before any file
-    // write. Ledger::apply gives a strong logical exception guarantee for
-    // allocation failures. Only this narrow bad_alloc path is a safe
-    // transient refusal; no append/sync has started and state is unchanged.
-    try {
-        ledger_->apply(prepared);
-    } catch (const std::bad_alloc&) {
-        return transient(domain::Status::unavailable);
-    } catch (...) {
-        state_ = SerialState::poisoned;
-        throw;
-    }
-
-    try {
-        // Journal revalidates the bounded frame/offset without allocating and
-        // checks physical end again before the native write. Even unexpected
-        // capacity/validation failure here is fatal: hidden state changed.
-        journal_->append(std::span<const storage::WalRecord>(&record, 1));
-        journal_->sync();
-    } catch (...) {
-        state_ = SerialState::poisoned;
-        throw; // Unknown effects; never return a terminal outcome or rollback.
-    }
-
-    // Successful native barrier is the only acknowledgment point. Everything
-    // needed for this trivial response was prepared before apply and I/O.
-    // No alloc, logging, lookup, or other potentially throwing work here.
-    return response;
+    // One barrier is the acknowledgment point for all fresh decisions. No
+    // allocation, lookup, logging, or potentially throwing work follows it.
+    return result;
 }
 
 AccountRead SerialLedger::get_account(domain::AccountId account_id) const {

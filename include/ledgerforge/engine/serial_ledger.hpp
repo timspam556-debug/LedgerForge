@@ -3,9 +3,12 @@
 #include <ledgerforge/domain/ledger.hpp>
 #include <ledgerforge/storage/journal.hpp>
 
+#include <array>
+#include <cstddef>
 #include <filesystem>
 #include <memory>
 #include <optional>
+#include <span>
 
 namespace ledgerforge::engine {
 
@@ -26,6 +29,22 @@ struct OutcomeRead {
     domain::RequestId request_id;
     std::optional<domain::Receipt> receipt;
     domain::CommitSeq observed_seq;
+};
+
+inline constexpr std::size_t serial_max_group_jobs = 64;
+
+// Fixed-capacity owning result. Only the valid prefix is exposed, in input
+// order; a view is valid for the lifetime of the result object.
+class GroupResult final {
+public:
+    [[nodiscard]] std::size_t size() const noexcept { return size_; }
+    [[nodiscard]] std::span<const domain::Decision> view() const noexcept {
+        return std::span<const domain::Decision>(decisions_).first(size_);
+    }
+private:
+    friend class SerialLedger;
+    std::array<domain::Decision, serial_max_group_jobs> decisions_{};
+    std::size_t size_{};
 };
 
 struct SerialInitResult;
@@ -64,6 +83,15 @@ public:
     // failure after hidden apply, poison and throw; caller must treat outcome
     // as unknown, close and recover, never assume rollback.
     [[nodiscard]] domain::Decision submit(const domain::Mutation& mutation);
+
+    // All jobs (including replays/conflicts/transient refusals) count toward
+    // the configured group limit, bounded by 64. Empty/excess is invalid
+    // before effects. Single-caller FIFO evaluation against hidden staged
+    // state, one append and one sync for all fresh decisions. No result is
+    // published before the barrier. A failed barrier poisons the coordinator;
+    // no caller may infer rollback of complete unacknowledged WAL frames.
+    // The input span must remain valid throughout this synchronous call.
+    [[nodiscard]] GroupResult submit_group(std::span<const domain::Mutation> mutations);
 
     // Healthy-state snapshots; invalid read IDs throw invalid_argument.
     // Poisoned/closed instances reject every query and mutation with a

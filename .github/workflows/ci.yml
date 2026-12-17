@@ -20,8 +20,9 @@ jobs:
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout exact commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # reviewed v4 backport
         with:
+          persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
           # Required to verify historical parent/tree/standalone closures.
           fetch-depth: 0
@@ -42,7 +43,7 @@ jobs:
         run: cmake --build build --config ${{ matrix.build_type }} --parallel
       - name: Verify CTest registration
         env:
-          EXPECTED_TESTS: foundation_smoke domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native admission_queue_unit admission_queue_allocation journal.lifecycle journal.preflight journal.recovery journal.faults protocol_unit protocol_fuzz fault_file.forward fault_file.writes fault_file.reads fault_file.effects fault_file.close fault_file.mismatch fault_file.limits fault_file.barrier line_reader_unit memory_cli_streams memory_cli_subprocess recovery.native_history recovery.truncations recovery.corruption recovery.limits serial.native_history serial.capacity serial.lifecycle serial.allocation_failure recovery_faults.reads recovery_faults.repair recovery_faults.namespace recovery_faults.snapshot durable_cli_streams durable_cli_subprocess serial_fault_gate.applied serial_fault_gate.rejected serial_fault_gate.no_io
+          EXPECTED_TESTS: admission_queue_allocation admission_queue_unit concurrent.cancel concurrent.drain concurrent.failure concurrent.grace concurrent.lifecycle concurrent.producers domain_allocation_failure domain_property domain_unit durable_cli_streams durable_cli_subprocess durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native foundation_smoke journal.faults journal.lifecycle journal.preflight journal.recovery line_reader_unit memory_cli_streams memory_cli_subprocess protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations recovery_faults.namespace recovery_faults.reads recovery_faults.repair recovery_faults.snapshot serial.allocation_failure serial.capacity serial.lifecycle serial.native_history serial_crash_process_deterministic serial_crash_process_randomized serial_fault_gate.applied serial_fault_gate.no_io serial_fault_gate.rejected serial_group.allocation serial_group.bounds serial_group.caps serial_group.faults serial_group.order wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
         run: >-
           ctest --test-dir build -C ${{ matrix.build_type }} --show-only=json-v1 |
           python -c "import json, os, sys;
@@ -65,21 +66,31 @@ jobs:
         component:
           - name: serial
             path: src/engine/serial
-            tests: domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native journal.lifecycle journal.preflight journal.recovery journal.faults recovery.native_history recovery.truncations recovery.corruption recovery.limits serial.native_history serial.capacity serial.lifecycle serial.allocation_failure
+            tests: domain_allocation_failure domain_property domain_unit durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
           - name: recovery-faults
             path: tests/integration/recovery_faults
-            tests: domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native journal.lifecycle journal.preflight journal.recovery journal.faults recovery.native_history recovery.truncations recovery.corruption recovery.limits fault_file.forward fault_file.writes fault_file.reads fault_file.effects fault_file.close fault_file.mismatch fault_file.limits fault_file.barrier recovery_faults.reads recovery_faults.repair recovery_faults.namespace recovery_faults.snapshot
+            tests: domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations recovery_faults.namespace recovery_faults.reads recovery_faults.repair recovery_faults.snapshot wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
           - name: durable-cli
             path: apps/ledgerd
-            tests: domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native journal.lifecycle journal.preflight journal.recovery journal.faults recovery.native_history recovery.truncations recovery.corruption recovery.limits serial.native_history serial.capacity serial.lifecycle serial.allocation_failure protocol_unit protocol_fuzz line_reader_unit durable_cli_streams durable_cli_subprocess
+            tests: domain_allocation_failure domain_property domain_unit durable_cli_streams durable_cli_subprocess durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery line_reader_unit protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
           - name: serial-fault-gate
             path: tests/integration/serial_fault_gate
-            tests: domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native journal.lifecycle journal.preflight journal.recovery journal.faults recovery.native_history recovery.truncations recovery.corruption recovery.limits serial.native_history serial.capacity serial.lifecycle serial.allocation_failure fault_file.forward fault_file.writes fault_file.reads fault_file.effects fault_file.close fault_file.mismatch fault_file.limits fault_file.barrier serial_fault_gate.applied serial_fault_gate.rejected serial_fault_gate.no_io
+            tests: domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history serial_fault_gate.applied serial_fault_gate.no_io serial_fault_gate.rejected wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
+          - name: serial-crash
+            path: tests/crash/serial
+            tests: domain_allocation_failure domain_property domain_unit durable_cli_streams durable_cli_subprocess durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery line_reader_unit protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history serial_crash_process_deterministic serial_crash_process_randomized wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
+          - name: serial-group
+            path: tests/integration/serial_group
+            tests: domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history serial_group.allocation serial_group.bounds serial_group.caps serial_group.faults serial_group.order wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
+          - name: concurrent
+            path: src/engine/concurrent
+            tests: admission_queue_allocation admission_queue_unit concurrent.cancel concurrent.drain concurrent.failure concurrent.grace concurrent.lifecycle concurrent.producers domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout exact commit
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # reviewed v4 backport
         with:
+          persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Verify checked-out commit
         env:

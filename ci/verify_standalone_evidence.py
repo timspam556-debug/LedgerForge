@@ -1,11 +1,11 @@
-"""Conservative, explicit standalone-CI reuse gate for LF-INT-02.
+"""Conservative, explicit standalone-CI reuse gate for LF-INT-03.
 
 No product/runtime path imports this script. An omitted standalone component is
 reused only with matching transitive tracked closure, an exact successful prior
 OS/config job, unchanged test names/recipe, and matching current runner/toolchain
 profile. Uncertain evidence triggers a fresh standalone build and exact CTest
 run on the current aggregate runner; dependencies propagate to reverse users.
-The four new standalone components run in their own explicit CI jobs.
+The seven explicit standalone components run in their own explicit CI jobs.
 """
 import argparse
 import hashlib
@@ -25,12 +25,15 @@ HISTORY_PINS = {
                "b83288141d84a701fe6bbee2b57d3d9204f65b5a", 51956693767,
                "6e39fb6a4f115afe6c11866dbb7e54b808e6d79d", 16),
 }
-CURRENT_WORKFLOW = "050043c7117f5c437467da19433840337a012336"
+CURRENT_WORKFLOW = "82ec05d35ddf94963eaa118ef3f92e2148995cc0"
+CHECKOUT_ACTION_SHA = "11d5960a326750d5838078e36cf38b85af677262"
+REVIEWED_SOURCE_TREE = "22fcad314be613ac07479a3e9d47bb9e4ebf8f37"
 HISTORICAL_RECIPE = "3bf8c767852635bdb0653f4afdfdcb5e61cb88ec8e88d5510328aba4ade78a6b"
-EVIDENCE_SHA256 = "cb221283f86cf529df4242f958beb6793c1eb5d9d88f9093c331b211d3ecb0ac"
+EVIDENCE_SHA256 = "69c557df325893c04de06e29561c6d5934c21c05d3391e0bb7dead48b7d547a8"
 OS_CONFIGS = {(os_name, cfg) for os_name in ("ubuntu-latest", "windows-latest")
               for cfg in ("Debug", "Release")}
-NEW_COMPONENTS = ["serial", "recovery-faults", "durable-cli", "serial-fault-gate"]
+NEW_COMPONENTS = ["serial", "recovery-faults", "durable-cli", "serial-fault-gate",
+                  "serial-crash", "serial-group", "concurrent"]
 PREVIOUS_STEPS = {"Checkout exact commit", "Verify checked-out commit", "Configure",
                   "Build", "Verify CTest registration", "Test"}
 # Explicit non-standalone build paths and reviewed non-build metadata. Any
@@ -230,7 +233,10 @@ def all_fallback(reason):
 
 
 def verify_common(evidence, profile, os_name, config):
-    need(evidence["schema"] == 2 and evidence["gate"] == "LF-INT-02"
+    need(evidence["schema"] == 3 and evidence["gate"] == "LF-INT-03"
+         and evidence["candidate_source_tree"] == REVIEWED_SOURCE_TREE
+         and evidence["current_checkout"]["action_sha"] == CHECKOUT_ACTION_SHA
+         and evidence["current_checkout"]["persist_credentials"] is False
          and evidence["selected_standalone"] == NEW_COMPONENTS
          and set(evidence["historicals"]) == set(HISTORY_PINS),
          "unexpected evidence schema or selected components")
@@ -271,8 +277,14 @@ def verify_history(key, evidence, components, index):
     need(historical["commit"] == commit and historical["tree"] == tree
          and historical["run_id"] == run_id and historical["workflow_blob"] == workflow
          and historical["all_jobs"] == jobs and historical["all_jobs_success"] is True
-         and historical["all_standalone_exact_head"] is True,
+         and historical["all_standalone_exact_head"] is True
+         and historical["checkout_resolved_commit"] == CHECKOUT_ACTION_SHA,
          "historical run identity/success unproven")
+    # All historical direct job logs measured exactly the currently pinned
+    # official checkout v4 commit. The current workflow pin also disables
+    # credential persistence; this has no effect on the offline build/test
+    # input, because exact commit and tracked closure remain identical.
+    # An unverified or different action SHA must force a fresh native run.
     recipe_bytes = json.dumps(historical["recipe"], sort_keys=True,
                               separators=(",", ":")).encode("utf-8")
     need(hashlib.sha256(recipe_bytes).hexdigest() == historical["recipe_sha256"]
@@ -338,6 +350,7 @@ def select_rechecks(evidence, index, old_indices, profile, os_name, config):
                      "missing/repeated historical job identity")
                 all_job_ids.add(job_id)
                 need(job["head_sha"] == historical["commit"] and job["success"] is True
+                     and job["checkout_action_sha"] == CHECKOUT_ACTION_SHA
                      and sorted(job["expected_tests"]) == sorted(tests)
                      and job["registered_count"] == len(tests) == job["passed_count"]
                      and set(job["steps_verified"]) == PREVIOUS_STEPS
@@ -433,7 +446,7 @@ def main():
         print(f"Native standalone fallback {name}: {reason}", flush=True)
         standalone_fallback(name, args.config)
     print(f"Standalone guard: {len(reused)} verified historical reuse, "
-          f"{len(fallback)} fresh fallback(s); new 4 components run explicit jobs.", flush=True)
+          f"{len(fallback)} fresh fallback(s); 7 components run explicit jobs.", flush=True)
 
 
 if __name__ == "__main__":

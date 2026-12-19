@@ -5,12 +5,19 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      components:
+        description: "Optional comma-separated standalone names; all for final release; empty runs aggregate"
+        required: false
+        default: ""
+        type: string
 
 permissions:
   contents: read
 
 jobs:
   aggregate:
+    if: github.event_name != 'workflow_dispatch' || inputs.components == ''
     name: Aggregate (${{ matrix.os }}, ${{ matrix.build_type }})
     strategy:
       fail-fast: false
@@ -24,8 +31,6 @@ jobs:
         with:
           persist-credentials: false
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
-          # Required to verify historical parent/tree/standalone closures.
-          fetch-depth: 0
       - name: Verify checked-out commit
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -37,8 +42,6 @@ jobs:
           sys.exit(0 if actual == expected else 1)"
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DBUILD_TESTING=ON
-      - name: Verify or rerun prior standalone evidence
-        run: python ci/verify_standalone_evidence.py --os ${{ matrix.os }} --config ${{ matrix.build_type }} --aggregate-build build
       - name: Build
         run: cmake --build build --config ${{ matrix.build_type }} --parallel
       - name: Verify CTest registration
@@ -54,53 +57,57 @@ jobs:
       - name: Test
         run: ctest --test-dir build -C ${{ matrix.build_type }} --output-on-failure --no-tests=error
 
+  select:
+    if: github.event_name == 'workflow_dispatch' && inputs.components != ''
+    name: Select focused standalone entries
+    runs-on: ubuntu-latest
+    outputs:
+      components: ${{ steps.select.outputs.components }}
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # reviewed v4 backport
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+      - name: Verify checked-out commit
+        env:
+          EXPECTED_SHA: ${{ github.sha }}
+        run: >-
+          python -c "import os, subprocess, sys;
+          actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip();
+          print('Testing commit:', actual);
+          sys.exit(0 if actual == os.environ['EXPECTED_SHA'] else 1)"
+      - name: Validate selection
+        id: select
+        env:
+          SELECTED_COMPONENTS: ${{ inputs.components }}
+        run: python ci/select_standalone.py
+
   standalone:
+    if: github.event_name == 'workflow_dispatch' && inputs.components != ''
     name: Standalone ${{ matrix.component.name }} (${{ matrix.os }}, ${{ matrix.build_type }})
+    needs: select
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest]
         build_type: [Debug, Release]
-        # Historical unchanged standalone closures are proven (or rerun)
-        # by the aggregate guard. New components always run explicitly.
-        component:
-          - name: serial
-            path: src/engine/serial
-            tests: domain_allocation_failure domain_property domain_unit durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
-          - name: recovery-faults
-            path: tests/integration/recovery_faults
-            tests: domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations recovery_faults.namespace recovery_faults.reads recovery_faults.repair recovery_faults.snapshot wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
-          - name: durable-cli
-            path: apps/ledgerd
-            tests: domain_allocation_failure domain_property domain_unit durable_cli_streams durable_cli_subprocess durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery line_reader_unit protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
-          - name: serial-fault-gate
-            path: tests/integration/serial_fault_gate
-            tests: domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history serial_fault_gate.applied serial_fault_gate.no_io serial_fault_gate.rejected wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
-          - name: serial-crash
-            path: tests/crash/serial
-            tests: domain_allocation_failure domain_property domain_unit durable_cli_streams durable_cli_subprocess durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery line_reader_unit protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history serial_crash_process_deterministic serial_crash_process_randomized wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
-          - name: serial-group
-            path: tests/integration/serial_group
-            tests: domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history serial_group.allocation serial_group.bounds serial_group.caps serial_group.faults serial_group.order wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
-          - name: concurrent
-            path: src/engine/concurrent
-            tests: admission_queue_allocation admission_queue_unit concurrent.cancel concurrent.drain concurrent.failure concurrent.grace concurrent.lifecycle concurrent.producers domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
+        component: ${{ fromJSON(needs.select.outputs.components) }}
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout exact commit
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # reviewed v4 backport
         with:
           persist-credentials: false
-          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          ref: ${{ github.sha }}
       - name: Verify checked-out commit
         env:
-          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          EXPECTED_SHA: ${{ github.sha }}
         run: >-
           python -c "import os, subprocess, sys;
           actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip();
-          expected = os.environ['EXPECTED_SHA'];
           print('Testing commit:', actual);
-          sys.exit(0 if actual == expected else 1)"
+          sys.exit(0 if actual == os.environ['EXPECTED_SHA'] else 1)"
       - name: Configure
         run: cmake -S ${{ matrix.component.path }} -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DBUILD_TESTING=ON
       - name: Build

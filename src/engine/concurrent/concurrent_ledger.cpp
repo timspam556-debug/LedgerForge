@@ -50,6 +50,43 @@ Admission ConcurrentLedger::try_submit(domain::Mutation mutation) {
     return queue_.try_submit(std::move(mutation));
 }
 
+template<class Validate, class Read>
+auto ConcurrentLedger::read_locked(Validate&& validate, Read&& read) {
+    std::unique_lock gate(state_gate_);
+    if (state_.load() != RuntimeState::running) {
+        throw std::logic_error("concurrent ledger is not running");
+    }
+    // Linearization with stop: an overlapping request_stop may change state
+    // after this healthy gate check; this read then precedes the stop.
+    // Ordinary invalid input is rejected before entering the fatal catch.
+    std::forward<Validate>(validate)();
+    try {
+        if (!serial_) throw std::logic_error("concurrent ledger lost serial owner");
+        return std::forward<Read>(read)(*serial_);
+    } catch (...) {
+        latch_failure_locked(std::current_exception());
+        gate.unlock();
+        cancel_after_failure();
+        throw;
+    }
+}
+
+AccountRead ConcurrentLedger::get_account(domain::AccountId account_id) {
+    return read_locked([account_id] {
+        if (account_id > domain::max_value) throw std::invalid_argument("invalid account ID");
+    }, [account_id](const SerialLedger& serial) { return serial.get_account(account_id); });
+}
+
+OutcomeRead ConcurrentLedger::get_outcome(const domain::RequestId& request_id) {
+    return read_locked([&request_id] {
+        if (!domain::valid_request_id(request_id)) throw std::invalid_argument("invalid request ID");
+    }, [&request_id](const SerialLedger& serial) { return serial.get_outcome(request_id); });
+}
+
+domain::LedgerInfo ConcurrentLedger::get_status() {
+    return read_locked([] {}, [](const SerialLedger& serial) { return serial.get_status(); });
+}
+
 void ConcurrentLedger::request_stop(StopMode mode) noexcept {
     std::lock_guard stop(stop_mutex_);
     auto expected = RuntimeState::running;
@@ -107,6 +144,11 @@ void ConcurrentLedger::run() noexcept {
             {
                 std::unique_lock gate(state_gate_);
                 try {
+                    const auto runtime = state_.load();
+                    if ((runtime != RuntimeState::running && runtime != RuntimeState::draining) ||
+                        !serial_) {
+                        throw std::logic_error("concurrent ledger cannot execute leased group");
+                    }
                     result = serial_->submit_group(
                         std::span<const domain::Mutation>(mutations).first(count));
                     if (result.size() != count) {
@@ -138,11 +180,12 @@ void ConcurrentLedger::run() noexcept {
                     std::unique_lock gate(state_gate_);
                     latch_failure_locked(error);
                 } catch (...) {
-                    // A locking failure before group entry has no hidden
-                    // effects. An in-group failure was already latched while
-                    // holding the gate. Retain the original diagnostic and
-                    // fail closed via the atomic runtime state either way.
-                    latch_failure_locked(error);
+                    // The gate could not be acquired; never race a reader
+                    // on the shared exception_ptr. Keep the worker-only
+                    // diagnostic for shutdown after join. A group failure
+                    // was already latched before releasing its gate.
+                    worker_lock_error_ = error;
+                    state_.store(RuntimeState::poisoned);
                 }
             }
             cancel_after_failure();
@@ -186,7 +229,7 @@ ShutdownReport ConcurrentLedger::shutdown(StopMode mode, std::chrono::millisecon
     {
         std::unique_lock gate(state_gate_);
         report.poisoned = state_.load() == RuntimeState::poisoned;
-        report.worker_error = worker_error_;
+        report.worker_error = worker_error_ ? worker_error_ : worker_lock_error_;
         try {
             serial_->close();
         } catch (...) {

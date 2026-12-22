@@ -28,7 +28,7 @@ struct ShutdownReport {
     bool poisoned{};
     bool grace_expired{};
     std::size_t cancelled_pending{};
-    std::exception_ptr worker_error{};
+    std::exception_ptr worker_error{}; // first fatal runtime failure (worker or read)
     std::exception_ptr close_error{};
 };
 
@@ -52,6 +52,15 @@ public:
     [[nodiscard]] RuntimeState state() const noexcept { return state_.load(); }
     [[nodiscard]] QueueStats queue_stats() const { return queue_.stats(); }
 
+    // Running-only consistent snapshot. The same exclusive gate serializes
+    // all access to SerialLedger, including exceptional invariant checks.
+    // A read may observe the entire committed group before promises arrive,
+    // but never its hidden pre-sync state. An ordinary invalid ID does not
+    // poison the runtime.
+    [[nodiscard]] AccountRead get_account(domain::AccountId account_id);
+    [[nodiscard]] OutcomeRead get_outcome(const domain::RequestId& request_id);
+    [[nodiscard]] domain::LedgerInfo get_status();
+
     // Reject new admissions, wake the writer. Jobs admitted in a racing
     // call before queue close either drain or receive explicit cancellation.
     // Already-dequeued leases are never cancelled_no_effect.
@@ -70,6 +79,9 @@ private:
     void run() noexcept;
     void latch_failure_locked(std::exception_ptr error) noexcept;
     void cancel_after_failure() noexcept;
+    template<class Validate, class Read>
+    auto read_locked(Validate&& validate, Read&& read);
+
 
     // Serial state is only accessed under the gate after start; the worker
     // releases it after full group commit and before publishing promises.
@@ -78,7 +90,11 @@ private:
     AdmissionQueue queue_;
     std::atomic<RuntimeState> state_{RuntimeState::running};
     mutable std::shared_mutex state_gate_;
-    std::exception_ptr worker_error_; // written by worker, read after join
+    // First fatal runtime failure: read/write only with state_gate_ held.
+    std::exception_ptr worker_error_;
+    // Separate worker-only fallback if acquiring state_gate_ itself fails.
+    // Observed only after join, never accessed by an active reader.
+    std::exception_ptr worker_lock_error_;
 
     // No gate/queue lock is held while waiting for worker or joining.
     std::mutex stop_mutex_; // serializes queue close and cancellation count

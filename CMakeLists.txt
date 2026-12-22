@@ -21,12 +21,25 @@ if(BUILD_TESTING)
     add_subdirectory(tests/support/fault_file)
 endif()
 add_subdirectory(src/engine/concurrent)
+add_subdirectory(src/transport/http)
+add_subdirectory(src/transport/http_command)
+add_subdirectory(apps/ledgerhttp)
+add_subdirectory(src/bench/workload)
+
+# The SQLite comparator is opt-in for local offline builds. Native CI
+# explicitly provisions the exact pinned amalgamation before configuring.
+option(LEDGERFORGE_BUILD_SQLITE_BASELINE "Build the verified SQLite comparator" OFF)
+if(LEDGERFORGE_BUILD_SQLITE_BASELINE)
+    add_subdirectory(benchmarks/sqlite)
+endif()
 
 if(BUILD_TESTING)
     add_subdirectory(tests/integration/recovery_faults)
     add_subdirectory(tests/integration/serial_fault_gate)
     add_subdirectory(tests/integration/serial_group)
     add_subdirectory(tests/crash/serial)
+    add_subdirectory(tests/integration/concurrent_reads)
+    add_subdirectory(tests/crash/group)
     add_executable(ledgerforge_foundation_smoke tests/foundation_smoke.cpp)
     target_compile_features(ledgerforge_foundation_smoke PRIVATE cxx_std_20)
     set_target_properties(ledgerforge_foundation_smoke PROPERTIES

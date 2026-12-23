@@ -45,3 +45,26 @@ nothing, and do not generate a replacement ID. Retain the file.
 
 The client emits no fictional financial result and performs no HTTP in this
 milestone. Demo only, not for real money or external deployment.
+
+## Local HTTP transport
+
+With the aggregate build, initialize a new demo directory using `ledgerd init`
+as above and start `ledgerhttp serve --data-dir <directory> --port 0`.
+Use the actual loopback port printed as `LISTENING 127.0.0.1:<port>`.
+Then use the already prepared request file:
+
+```sh
+ledgerctl send-http --request-file transfer.json --port 12345
+ledgerctl outcome-http --request-file transfer.json --port 12345
+```
+
+Replace 12345 with the actual port. Each command validates and reaffirms the
+same file, then performs one bounded POST to IPv4 loopback only. No redirect,
+automatic retry, regenerated ID or file change. Exit 0 means a verified
+domain response or query result (including denial/conflict/NOT_FOUND), exit 3
+a verified protocol refusal, exit 4 UNKNOWN (including lost response, timeout,
+unexpected server response or output failure). On UNKNOWN, retain the file
+and retry **the same file**, not a new prepare command. A receipt query checks
+the stored ID only, not equality of its stored payload; exact mutation retry
+distinguishes replay from conflict. NOT_FOUND is only an observation at the
+time of the read. The local demo uses synthetic units, not real funds.

@@ -4,7 +4,7 @@
 
 LedgerForge is a single-node educational double-entry ledger for simulated money. It implements atomic transfers, stable request identity, a checksummed write-ahead log, strict recovery, a bounded single-writer group-commit runtime, and a loopback HTTP interface.
 
-> **Educational MVP, not production-ready.** The final functional candidate is independently reviewed; the last accepted integration is [e70d681](https://github.com/timspam556-debug/LedgerForge/commit/e70d681dcb5fb9e40f8306e11c47f86b9f2e7a1f), with [native CI](https://github.com/timspam556-debug/LedgerForge/actions/runs/51965836125). The final aggregate gate is pending at this documentation snapshot. Use the reviewed [integration branch](https://github.com/timspam556-debug/LedgerForge/tree/dot/lf-integration) rather than the initial foundation on `main` for these components. Do not use for real funds or financial records.
+> **Educational MVP, not production-ready.** The reviewed implementation is available on `main`. [PR #5](https://github.com/timspam556-debug/LedgerForge/pull/5) merged commit [4d572852](https://github.com/timspam556-debug/LedgerForge/commit/4d5728529b09f07966ddd79deb0b22eaa62d72ca); its [native main CI](https://github.com/timspam556-debug/LedgerForge/actions/runs/51970667423) passed on Linux and Windows (Debug and Release). Do not use for real funds or financial records.
 
 ## Why this project exists
 
@@ -108,7 +108,7 @@ See [benchmark methodology and raw evidence](benchmarks/README.md) ([reviewed ev
 
 ## Validation
 
-The accepted compact integration ran all 82 Windows / 83 Linux registered CTest entries under Debug and Release (four jobs; 330 profile-test executions, not 330 distinct suites). The extra Linux test instruments native SQLite recovery data barriers. The independently reviewed final functional build has 87 expected Windows / 88 actual Linux registered entries, with the final exact-head aggregate CI gate pending at this documentation snapshot. Suites also exercise multiple seeded and fault scenarios internally.
+The final functional revision `4d572852` passed [all four native aggregate profiles](https://github.com/timspam556-debug/LedgerForge/actions/runs/51970667423): 87 Windows / 88 Linux distinct registered CTest entries under Debug and Release (350 profile-test executions, not 350 distinct suites). The extra Linux test instruments native SQLite recovery data barriers. Suites exercise multiple seeded and fault scenarios internally. See [the concrete lost-acknowledgment walkthrough and crash boundaries](docs/DURABILITY.md#verified-recovery-walkthrough).
 
 Routine CI runs four native aggregate profiles. Focused standalone checks are available when they address a concrete build concern; a full standalone matrix is optional, not routinely repeated. No claim is made that every standalone was separately run on final Windows source.
 

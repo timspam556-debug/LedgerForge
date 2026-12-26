@@ -88,5 +88,42 @@
     "name": "concurrent",
     "path": "src/engine/concurrent",
     "tests": "admission_queue_allocation admission_queue_unit concurrent.cancel concurrent.drain concurrent.failure concurrent.grace concurrent.lifecycle concurrent.producers domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "http-transport",
+    "path": "src/transport/http",
+    "tests": "domain_allocation_failure domain_property domain_unit http_transport.contract http_transport.deadline http_transport.fatal http_transport.lifecycle http_transport.limits http_transport.overload protocol_fuzz protocol_unit"
+  },
+  {
+    "name": "bench-workload",
+    "path": "src/bench/workload",
+    "tests": "bench_workload_unit domain_allocation_failure domain_property domain_unit"
+  },
+  {
+    "name": "concurrent-reads",
+    "path": "tests/integration/concurrent_reads",
+    "tests": "admission_queue_allocation admission_queue_unit concurrent.cancel concurrent.drain concurrent.failure concurrent.grace concurrent.lifecycle concurrent.producers concurrent_reads.after_sync_failure concurrent_reads.failed_sync concurrent_reads.simultaneous_shutdown concurrent_reads.stop_admission concurrent_reads.visibility domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "group-crash",
+    "path": "tests/crash/group",
+    "tests": "admission_queue_allocation admission_queue_unit concurrent.cancel concurrent.drain concurrent.failure concurrent.grace concurrent.lifecycle concurrent.producers domain_allocation_failure domain_property domain_unit durable_cli_streams durable_cli_subprocess durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native group_crash_process_deterministic journal.faults journal.lifecycle journal.preflight journal.recovery line_reader_unit protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "http-command",
+    "path": "src/transport/http_command",
+    "tests": "admission_queue_allocation admission_queue_unit concurrent.cancel concurrent.drain concurrent.failure concurrent.grace concurrent.lifecycle concurrent.producers domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native http_transport.contract http_transport.deadline http_transport.fatal http_transport.lifecycle http_transport.limits http_transport.overload journal.faults journal.lifecycle journal.preflight journal.recovery protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "ledgerhttp",
+    "path": "apps/ledgerhttp",
+    "tests": "admission_queue_allocation admission_queue_unit concurrent.cancel concurrent.drain concurrent.failure concurrent.grace concurrent.lifecycle concurrent.producers domain_allocation_failure domain_property domain_unit durable_cli_streams durable_cli_subprocess durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native http_engine.barrier http_engine.cancel http_engine.failure http_engine.restart http_engine.startup http_engine.timeout http_transport.contract http_transport.deadline http_transport.fatal http_transport.lifecycle http_transport.limits http_transport.overload journal.faults journal.lifecycle journal.preflight journal.recovery line_reader_unit protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "sqlite-baseline",
+    "path": "benchmarks/sqlite",
+    "tests": "bench_workload_unit domain_allocation_failure domain_property domain_unit durable_file_native sqlite_baseline_parity",
+    "linux_tests": "sqlite_recovery_data_barrier",
+    "needs_sqlite": true
   }
 ]

@@ -40,13 +40,15 @@ jobs:
           expected = os.environ['EXPECTED_SHA'];
           print('Testing commit:', actual);
           sys.exit(0 if actual == expected else 1)"
+      - name: Provision verified SQLite amalgamation
+        run: python benchmarks/sqlite/provision_sqlite.py --output "${{ runner.temp }}/ledgerforge-sqlite-3550000"
       - name: Configure
-        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DBUILD_TESTING=ON
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DBUILD_TESTING=ON -DLEDGERFORGE_BUILD_SQLITE_BASELINE=ON "-DLEDGERFORGE_SQLITE_AMALGAMATION_DIR=${{ runner.temp }}/ledgerforge-sqlite-3550000"
       - name: Build
         run: cmake --build build --config ${{ matrix.build_type }} --parallel
       - name: Verify CTest registration
         env:
-          EXPECTED_TESTS: admission_queue_allocation admission_queue_unit concurrent.cancel concurrent.drain concurrent.failure concurrent.grace concurrent.lifecycle concurrent.producers domain_allocation_failure domain_property domain_unit durable_cli_streams durable_cli_subprocess durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native foundation_smoke journal.faults journal.lifecycle journal.preflight journal.recovery line_reader_unit memory_cli_streams memory_cli_subprocess protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations recovery_faults.namespace recovery_faults.reads recovery_faults.repair recovery_faults.snapshot serial.allocation_failure serial.capacity serial.lifecycle serial.native_history serial_crash_process_deterministic serial_crash_process_randomized serial_fault_gate.applied serial_fault_gate.no_io serial_fault_gate.rejected serial_group.allocation serial_group.bounds serial_group.caps serial_group.faults serial_group.order wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream
+          EXPECTED_TESTS: admission_queue_allocation admission_queue_unit bench_workload_unit concurrent.cancel concurrent.drain concurrent.failure concurrent.grace concurrent.lifecycle concurrent.producers concurrent_reads.after_sync_failure concurrent_reads.failed_sync concurrent_reads.simultaneous_shutdown concurrent_reads.stop_admission concurrent_reads.visibility domain_allocation_failure domain_property domain_unit durable_cli_streams durable_cli_subprocess durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native foundation_smoke group_crash_process_deterministic http_engine.barrier http_engine.cancel http_engine.failure http_engine.restart http_engine.startup http_engine.timeout http_transport.contract http_transport.deadline http_transport.fatal http_transport.lifecycle http_transport.limits http_transport.overload journal.faults journal.lifecycle journal.preflight journal.recovery line_reader_unit memory_cli_streams memory_cli_subprocess protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations recovery_faults.namespace recovery_faults.reads recovery_faults.repair recovery_faults.snapshot serial.allocation_failure serial.capacity serial.lifecycle serial.native_history serial_crash_process_deterministic serial_crash_process_randomized serial_fault_gate.applied serial_fault_gate.no_io serial_fault_gate.rejected serial_group.allocation serial_group.bounds serial_group.caps serial_group.faults serial_group.order sqlite_baseline_parity wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream ${{ matrix.os == 'ubuntu-latest' && 'sqlite_recovery_data_barrier' || '' }}
         run: >-
           ctest --test-dir build -C ${{ matrix.build_type }} --show-only=json-v1 |
           python -c "import json, os, sys;
@@ -108,13 +110,20 @@ jobs:
           actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip();
           print('Testing commit:', actual);
           sys.exit(0 if actual == os.environ['EXPECTED_SHA'] else 1)"
+      - name: Provision verified SQLite amalgamation
+        if: matrix.component.needs_sqlite
+        run: python benchmarks/sqlite/provision_sqlite.py --output "${{ runner.temp }}/ledgerforge-sqlite-3550000"
       - name: Configure
+        if: "!matrix.component.needs_sqlite"
         run: cmake -S ${{ matrix.component.path }} -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DBUILD_TESTING=ON
+      - name: Configure SQLite comparator
+        if: matrix.component.needs_sqlite
+        run: cmake -S ${{ matrix.component.path }} -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DBUILD_TESTING=ON "-DLEDGERFORGE_SQLITE_AMALGAMATION_DIR=${{ runner.temp }}/ledgerforge-sqlite-3550000"
       - name: Build
         run: cmake --build build --config ${{ matrix.build_type }} --parallel
       - name: Verify CTest registration
         env:
-          EXPECTED_TESTS: ${{ matrix.component.tests }}
+          EXPECTED_TESTS: ${{ matrix.component.tests }} ${{ matrix.os == 'ubuntu-latest' && matrix.component.linux_tests || '' }}
         run: >-
           ctest --test-dir build -C ${{ matrix.build_type }} --show-only=json-v1 |
           python -c "import json, os, sys;

@@ -1,0 +1,722 @@
+[
+  {
+    "attempts_per_second": {
+      "max": 1301.9253940740366,
+      "median": 999.6215356228481,
+      "min": 782.568645285996
+    },
+    "backend": "ledgerforge",
+    "close_ns": {
+      "max": 72327,
+      "median": 41321,
+      "min": 41291
+    },
+    "fresh_applied_transfer_count": {
+      "max": 265,
+      "median": 265,
+      "min": 265
+    },
+    "fresh_applied_transfers_per_second": {
+      "max": 115.00340980987322,
+      "median": 88.29990231335158,
+      "min": 69.12689700026299
+    },
+    "group": 1,
+    "init_ns": {
+      "max": 13563074,
+      "median": 3453972,
+      "min": 2103641
+    },
+    "logical_fresh_commit_groups": {
+      "max": 2099,
+      "median": 2099,
+      "min": 2099
+    },
+    "p50_ns": {
+      "max": 1532474,
+      "median": 1042690,
+      "min": 909328
+    },
+    "p95_ns": {
+      "max": 2512700,
+      "median": 2434861,
+      "min": 1510070
+    },
+    "p99_ns": {
+      "max": 4660542,
+      "median": 4317046,
+      "min": 2326226
+    },
+    "peak_process_rss_bytes": {
+      "max": 31842304,
+      "median": 31842304,
+      "min": 26083328
+    },
+    "post_close_bytes": {
+      "max": 183528,
+      "median": 183528,
+      "min": 183528
+    },
+    "post_warmup_bytes": {
+      "max": 24004,
+      "median": 24004,
+      "min": 24004
+    },
+    "pre_close_bytes": {
+      "max": 183528,
+      "median": 183528,
+      "min": 183528
+    },
+    "recovery_ns": {
+      "max": 7334257,
+      "median": 6552346,
+      "min": 5300587
+    },
+    "repetitions": 3,
+    "setup_ns": {
+      "max": 265051132,
+      "median": 169443906,
+      "min": 129756764
+    },
+    "timed_wall_ns": {
+      "max": 3833529516,
+      "median": 3001135823,
+      "min": 2304279503
+    },
+    "warmup_ns": {
+      "max": 344803995,
+      "median": 261553870,
+      "min": 216140621
+    }
+  },
+  {
+    "attempts_per_second": {
+      "max": 904.8161607991169,
+      "median": 802.0998402723243,
+      "min": 592.8391109625258
+    },
+    "backend": "sqlite",
+    "close_ns": {
+      "max": 10923262,
+      "median": 8637354,
+      "min": 6058371
+    },
+    "fresh_applied_transfer_count": {
+      "max": 265,
+      "median": 265,
+      "min": 265
+    },
+    "fresh_applied_transfers_per_second": {
+      "max": 79.92542753725533,
+      "median": 70.85215255738865,
+      "min": 52.367454801689775
+    },
+    "group": 1,
+    "init_ns": {
+      "max": 20213282,
+      "median": 13336356,
+      "min": 8621994
+    },
+    "logical_fresh_commit_groups": {
+      "max": 2099,
+      "median": 2099,
+      "min": 2099
+    },
+    "p50_ns": {
+      "max": 1901793,
+      "median": 1393393,
+      "min": 1327711
+    },
+    "p95_ns": {
+      "max": 3477235,
+      "median": 2950959,
+      "min": 2021135
+    },
+    "p99_ns": {
+      "max": 6169261,
+      "median": 4367129,
+      "min": 3384799
+    },
+    "peak_process_rss_bytes": {
+      "max": 31973376,
+      "median": 31711232,
+      "min": 28839936
+    },
+    "post_close_bytes": {
+      "max": 212992,
+      "median": 212992,
+      "min": 212992
+    },
+    "post_warmup_bytes": {
+      "max": 6274576,
+      "median": 6274576,
+      "min": 6274576
+    },
+    "pre_close_bytes": {
+      "max": 43980432,
+      "median": 43980432,
+      "min": 43980432
+    },
+    "recovery_ns": {
+      "max": 9636039,
+      "median": 7260081,
+      "min": 7145293
+    },
+    "repetitions": 3,
+    "setup_ns": {
+      "max": 249377187,
+      "median": 246902931,
+      "min": 163208720
+    },
+    "timed_wall_ns": {
+      "max": 5060394877,
+      "median": 3740182767,
+      "min": 3315590647
+    },
+    "warmup_ns": {
+      "max": 435222533,
+      "median": 348931460,
+      "min": 296355413
+    }
+  },
+  {
+    "attempts_per_second": {
+      "max": 6150.420703844674,
+      "median": 5251.094922868426,
+      "min": 3248.771145004667
+    },
+    "backend": "ledgerforge",
+    "close_ns": {
+      "max": 43304,
+      "median": 42162,
+      "min": 40910
+    },
+    "fresh_applied_transfer_count": {
+      "max": 265,
+      "median": 265,
+      "min": 265
+    },
+    "fresh_applied_transfers_per_second": {
+      "max": 543.2871621729462,
+      "median": 463.846718186711,
+      "min": 286.97478447541226
+    },
+    "group": 8,
+    "init_ns": {
+      "max": 4151271,
+      "median": 2626248,
+      "min": 1940095
+    },
+    "logical_fresh_commit_groups": {
+      "max": 515,
+      "median": 515,
+      "min": 515
+    },
+    "p50_ns": {
+      "max": 1639742,
+      "median": 956943,
+      "min": 831848
+    },
+    "p95_ns": {
+      "max": 2332640,
+      "median": 1684177,
+      "min": 1398646
+    },
+    "p99_ns": {
+      "max": 3540058,
+      "median": 2979490,
+      "min": 2084258
+    },
+    "peak_process_rss_bytes": {
+      "max": 31842304,
+      "median": 31711232,
+      "min": 30875648
+    },
+    "post_close_bytes": {
+      "max": 183528,
+      "median": 183528,
+      "min": 183528
+    },
+    "post_warmup_bytes": {
+      "max": 24004,
+      "median": 24004,
+      "min": 24004
+    },
+    "pre_close_bytes": {
+      "max": 183528,
+      "median": 183528,
+      "min": 183528
+    },
+    "recovery_ns": {
+      "max": 6004468,
+      "median": 5907604,
+      "min": 5261440
+    },
+    "repetitions": 3,
+    "setup_ns": {
+      "max": 131967133,
+      "median": 77296211,
+      "min": 66857616
+    },
+    "timed_wall_ns": {
+      "max": 923426079,
+      "median": 571309421,
+      "min": 487771511
+    },
+    "warmup_ns": {
+      "max": 94385181,
+      "median": 62002421,
+      "min": 43531930
+    }
+  },
+  {
+    "attempts_per_second": {
+      "max": 4193.900763148465,
+      "median": 3539.079205062127,
+      "min": 2527.626317423797
+    },
+    "backend": "sqlite",
+    "close_ns": {
+      "max": 5529817,
+      "median": 3357308,
+      "min": 3285968
+    },
+    "fresh_applied_transfer_count": {
+      "max": 265,
+      "median": 265,
+      "min": 265
+    },
+    "fresh_applied_transfers_per_second": {
+      "max": 370.4612340781144,
+      "median": 312.61866311382124,
+      "min": 223.27365803910206
+    },
+    "group": 8,
+    "init_ns": {
+      "max": 11191739,
+      "median": 8507403,
+      "min": 7651530
+    },
+    "logical_fresh_commit_groups": {
+      "max": 515,
+      "median": 515,
+      "min": 515
+    },
+    "p50_ns": {
+      "max": 2042005,
+      "median": 1465955,
+      "min": 1296294
+    },
+    "p95_ns": {
+      "max": 3277490,
+      "median": 2407505,
+      "min": 1744557
+    },
+    "p99_ns": {
+      "max": 5112010,
+      "median": 3397722,
+      "min": 2366435
+    },
+    "peak_process_rss_bytes": {
+      "max": 31842304,
+      "median": 31711232,
+      "min": 29974528
+    },
+    "post_close_bytes": {
+      "max": 212992,
+      "median": 212992,
+      "min": 212992
+    },
+    "post_warmup_bytes": {
+      "max": 2459456,
+      "median": 2459456,
+      "min": 2459456
+    },
+    "pre_close_bytes": {
+      "max": 13406296,
+      "median": 13406296,
+      "min": 13406296
+    },
+    "recovery_ns": {
+      "max": 9382296,
+      "median": 7466808,
+      "min": 7295174
+    },
+    "repetitions": 3,
+    "setup_ns": {
+      "max": 125951940,
+      "median": 98607770,
+      "min": 87389684
+    },
+    "timed_wall_ns": {
+      "max": 1186884303,
+      "median": 847678118,
+      "min": 715324508
+    },
+    "warmup_ns": {
+      "max": 115095671,
+      "median": 75395064,
+      "min": 67325448
+    }
+  },
+  {
+    "attempts_per_second": {
+      "max": 7788.835206332709,
+      "median": 6553.021688950908,
+      "min": 4486.281002044838
+    },
+    "backend": "ledgerforge",
+    "close_ns": {
+      "max": 173937,
+      "median": 42042,
+      "min": 41922
+    },
+    "fresh_applied_transfer_count": {
+      "max": 265,
+      "median": 265,
+      "min": 265
+    },
+    "fresh_applied_transfers_per_second": {
+      "max": 688.0137765593893,
+      "median": 578.8502491906636,
+      "min": 396.28815518062737
+    },
+    "group": 32,
+    "init_ns": {
+      "max": 4996590,
+      "median": 2227129,
+      "min": 2036908
+    },
+    "logical_fresh_commit_groups": {
+      "max": 369,
+      "median": 369,
+      "min": 369
+    },
+    "p50_ns": {
+      "max": 1643637,
+      "median": 1092373,
+      "min": 947959
+    },
+    "p95_ns": {
+      "max": 3232198,
+      "median": 1888549,
+      "min": 1541416
+    },
+    "p99_ns": {
+      "max": 4133034,
+      "median": 3328094,
+      "min": 2542975
+    },
+    "peak_process_rss_bytes": {
+      "max": 31973376,
+      "median": 31711232,
+      "min": 31318016
+    },
+    "post_close_bytes": {
+      "max": 183528,
+      "median": 183528,
+      "min": 183528
+    },
+    "post_warmup_bytes": {
+      "max": 24004,
+      "median": 24004,
+      "min": 24004
+    },
+    "pre_close_bytes": {
+      "max": 183528,
+      "median": 183528,
+      "min": 183528
+    },
+    "recovery_ns": {
+      "max": 5554283,
+      "median": 5372425,
+      "min": 4995285
+    },
+    "repetitions": 3,
+    "setup_ns": {
+      "max": 132650651,
+      "median": 73017433,
+      "min": 65622571
+    },
+    "timed_wall_ns": {
+      "max": 668705326,
+      "median": 457804070,
+      "min": 385166706
+    },
+    "warmup_ns": {
+      "max": 76574568,
+      "median": 42937752,
+      "min": 41522617
+    }
+  },
+  {
+    "attempts_per_second": {
+      "max": 5396.191005764096,
+      "median": 5080.583111800998,
+      "min": 4016.6649877230166
+    },
+    "backend": "sqlite",
+    "close_ns": {
+      "max": 5416389,
+      "median": 4471262,
+      "min": 3615564
+    },
+    "fresh_applied_transfer_count": {
+      "max": 265,
+      "median": 265,
+      "min": 265
+    },
+    "fresh_applied_transfers_per_second": {
+      "max": 476.66353884249514,
+      "median": 448.78484154242153,
+      "min": 354.80540724886646
+    },
+    "group": 32,
+    "init_ns": {
+      "max": 13404092,
+      "median": 9421593,
+      "min": 8255740
+    },
+    "logical_fresh_commit_groups": {
+      "max": 369,
+      "median": 369,
+      "min": 369
+    },
+    "p50_ns": {
+      "max": 1892144,
+      "median": 1505753,
+      "min": 1298928
+    },
+    "p95_ns": {
+      "max": 2678166,
+      "median": 2518098,
+      "min": 2291294
+    },
+    "p99_ns": {
+      "max": 6493248,
+      "median": 4865066,
+      "min": 3601639
+    },
+    "peak_process_rss_bytes": {
+      "max": 31973376,
+      "median": 31711232,
+      "min": 31711232
+    },
+    "post_close_bytes": {
+      "max": 212992,
+      "median": 212992,
+      "min": 212992
+    },
+    "post_warmup_bytes": {
+      "max": 2241096,
+      "median": 2241096,
+      "min": 2241096
+    },
+    "pre_close_bytes": {
+      "max": 10435776,
+      "median": 10435776,
+      "min": 10435776
+    },
+    "recovery_ns": {
+      "max": 10080879,
+      "median": 9273940,
+      "min": 7279279
+    },
+    "repetitions": 3,
+    "setup_ns": {
+      "max": 136885394,
+      "median": 105092042,
+      "min": 91376952
+    },
+    "timed_wall_ns": {
+      "max": 746888279,
+      "median": 590483402,
+      "min": 555947704
+    },
+    "warmup_ns": {
+      "max": 81295270,
+      "median": 63686756,
+      "min": 63518920
+    }
+  },
+  {
+    "attempts_per_second": {
+      "max": 8595.289955875076,
+      "median": 6497.5001496265995,
+      "min": 6464.4887746522745
+    },
+    "backend": "ledgerforge",
+    "close_ns": {
+      "max": 43014,
+      "median": 42273,
+      "min": 36444
+    },
+    "fresh_applied_transfer_count": {
+      "max": 265,
+      "median": 265,
+      "min": 265
+    },
+    "fresh_applied_transfers_per_second": {
+      "max": 759.2506127689651,
+      "median": 573.9458465503496,
+      "min": 571.0298417609508
+    },
+    "group": 64,
+    "init_ns": {
+      "max": 3226004,
+      "median": 2583825,
+      "min": 2009287
+    },
+    "logical_fresh_commit_groups": {
+      "max": 368,
+      "median": 368,
+      "min": 368
+    },
+    "p50_ns": {
+      "max": 1104461,
+      "median": 1099554,
+      "min": 837717
+    },
+    "p95_ns": {
+      "max": 1960836,
+      "median": 1727911,
+      "min": 1351436
+    },
+    "p99_ns": {
+      "max": 3468998,
+      "median": 2687308,
+      "min": 1544501
+    },
+    "peak_process_rss_bytes": {
+      "max": 31842304,
+      "median": 31711232,
+      "min": 31711232
+    },
+    "post_close_bytes": {
+      "max": 183528,
+      "median": 183528,
+      "min": 183528
+    },
+    "post_warmup_bytes": {
+      "max": 24004,
+      "median": 24004,
+      "min": 24004
+    },
+    "pre_close_bytes": {
+      "max": 183528,
+      "median": 183528,
+      "min": 183528
+    },
+    "recovery_ns": {
+      "max": 7498685,
+      "median": 5662852,
+      "min": 5270123
+    },
+    "repetitions": 3,
+    "setup_ns": {
+      "max": 72651471,
+      "median": 66942515,
+      "min": 56778271
+    },
+    "timed_wall_ns": {
+      "max": 464073820,
+      "median": 461716034,
+      "min": 349028365
+    },
+    "warmup_ns": {
+      "max": 46332151,
+      "median": 45901349,
+      "min": 34535660
+    }
+  },
+  {
+    "attempts_per_second": {
+      "max": 5199.9687953339235,
+      "median": 5153.245178165173,
+      "min": 4560.709892007817
+    },
+    "backend": "sqlite",
+    "close_ns": {
+      "max": 21941877,
+      "median": 4365487,
+      "min": 4329535
+    },
+    "fresh_applied_transfer_count": {
+      "max": 265,
+      "median": 265,
+      "min": 265
+    },
+    "fresh_applied_transfers_per_second": {
+      "max": 459.33057692116324,
+      "median": 455.20332407125693,
+      "min": 402.86270712735717
+    },
+    "group": 64,
+    "init_ns": {
+      "max": 8764834,
+      "median": 8525382,
+      "min": 7883673
+    },
+    "logical_fresh_commit_groups": {
+      "max": 368,
+      "median": 368,
+      "min": 368
+    },
+    "p50_ns": {
+      "max": 1508448,
+      "median": 1492124,
+      "min": 1480606
+    },
+    "p95_ns": {
+      "max": 2703001,
+      "median": 2045280,
+      "min": 2012161
+    },
+    "p99_ns": {
+      "max": 8786506,
+      "median": 3695707,
+      "min": 2430540
+    },
+    "peak_process_rss_bytes": {
+      "max": 31842304,
+      "median": 31711232,
+      "min": 31711232
+    },
+    "post_close_bytes": {
+      "max": 212992,
+      "median": 212992,
+      "min": 212992
+    },
+    "post_warmup_bytes": {
+      "max": 2241096,
+      "median": 2241096,
+      "min": 2241096
+    },
+    "pre_close_bytes": {
+      "max": 10402816,
+      "median": 10402816,
+      "min": 10402816
+    },
+    "recovery_ns": {
+      "max": 16787405,
+      "median": 8079601,
+      "min": 7781673
+    },
+    "repetitions": 3,
+    "setup_ns": {
+      "max": 110954954,
+      "median": 97161761,
+      "min": 93643513
+    },
+    "timed_wall_ns": {
+      "max": 657792333,
+      "median": 582157436,
+      "min": 576926539
+    },
+    "warmup_ns": {
+      "max": 69927263,
+      "median": 68516041,
+      "min": 63258721
+    }
+  }
+]

@@ -1,15 +1,24 @@
 {
-  "schema": 2,
-  "gate": "LF-INT-02",
+  "schema": 3,
+  "gate": "LF-INT-03",
   "selected_standalone": [
     "serial",
     "recovery-faults",
     "durable-cli",
-    "serial-fault-gate"
+    "serial-fault-gate",
+    "serial-crash",
+    "serial-group",
+    "concurrent"
   ],
   "aggregate_tests": [
     "admission_queue_allocation",
     "admission_queue_unit",
+    "concurrent.cancel",
+    "concurrent.drain",
+    "concurrent.failure",
+    "concurrent.grace",
+    "concurrent.lifecycle",
+    "concurrent.producers",
     "domain_allocation_failure",
     "domain_property",
     "domain_unit",
@@ -47,9 +56,16 @@
     "serial.capacity",
     "serial.lifecycle",
     "serial.native_history",
+    "serial_crash_process_deterministic",
+    "serial_crash_process_randomized",
     "serial_fault_gate.applied",
     "serial_fault_gate.no_io",
     "serial_fault_gate.rejected",
+    "serial_group.allocation",
+    "serial_group.bounds",
+    "serial_group.caps",
+    "serial_group.faults",
+    "serial_group.order",
     "wal_codec.boundaries",
     "wal_codec.corruption",
     "wal_codec.crc",
@@ -59,29 +75,21 @@
     "wal_codec.stream"
   ],
   "expected_aggregate_jobs": 4,
-  "expected_standalone_jobs": 16,
-  "expected_total_jobs": 20,
-  "expected_total_ctest_executions": 676,
+  "expected_standalone_jobs": 28,
+  "expected_total_jobs": 32,
+  "expected_total_ctest_executions": 1160,
   "source_pins": [
     {
-      "commit": "63a6979c226613bc311cd63ddb8655c08b948efd",
-      "tree": "b83288141d84a701fe6bbee2b57d3d9204f65b5a"
+      "commit": "86cf12806c029726c49c28f2a201ede8534e7c30",
+      "tree": "bc6822093d26dd83fc3960939e952d7ada3a3cf2"
     },
     {
-      "commit": "7c498e84fc98fa464e48988780b309179ee454af",
-      "tree": "72ac1766e673c8a726f7fd06123d1bb8a6732670"
+      "commit": "cf51f27e4f956d16b84f05c2e9eae359b1fa608a",
+      "tree": "c8fac7bcac5fb9c0aeae32eb7fd8f714e58fe6cf"
     },
     {
-      "commit": "4caabbf904865666a8c374fd5fd9196c07aef2b5",
-      "tree": "1f66ae6efc24c895bd41215b2a68e52cb38120cb"
-    },
-    {
-      "commit": "e2ae5963f75aefac001df6f48c7ccb03bad696f2",
-      "tree": "06919083451c8d0b560c7b7004d8766af47bff38"
-    },
-    {
-      "commit": "1d1d7c6f9dda0d2f90c350fa638dc79f0fd41b96",
-      "tree": "fca1a8f4a02917a736e4fb7bfea6e4aa97d1a666"
+      "commit": "73fe136f495e20562e66ed1ef8c4e00d70aa78e1",
+      "tree": "5a402a6e91a886a1f2beff60d939ce0a38a41eb4"
     }
   ],
   "image_profiles": {
@@ -208,7 +216,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "ubuntu-latest",
@@ -240,7 +249,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -272,7 +282,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -304,7 +315,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         }
       ],
       "closure_sha256": "3ed50e9e6fba80fda0c37e68e221fc09d72047a4a208d1d95b8e576ac176f570",
@@ -405,7 +417,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "ubuntu-latest",
@@ -441,7 +454,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -477,7 +491,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -513,7 +528,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         }
       ],
       "closure_sha256": "3acdf3ced570b7f6bba6f97d2640351dec06cf3beb15a98f30db0933e9702eb4",
@@ -607,7 +623,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "ubuntu-latest",
@@ -637,7 +654,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -667,7 +685,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -697,7 +716,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         }
       ],
       "closure_sha256": "b72280a5ea5749edcb359d96a29b74f68e9af78783734ff7d721022968fddc4d",
@@ -814,7 +834,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "ubuntu-latest",
@@ -845,7 +866,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -876,7 +898,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -907,7 +930,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         }
       ],
       "closure_sha256": "d37366f912686c07844330667c9085643a8852346189325ff86d36a9c5197d14",
@@ -1030,7 +1054,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "ubuntu-latest",
@@ -1064,7 +1089,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -1098,7 +1124,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -1132,7 +1159,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         }
       ],
       "closure_sha256": "1d69816b4375e2f9bb47f4bdda933b7caef381138cfe7044c9b34a1ac9e433aa",
@@ -1323,7 +1351,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "ubuntu-latest",
@@ -1365,7 +1394,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -1407,7 +1437,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -1449,7 +1480,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         }
       ],
       "closure_sha256": "903abb5bcc8fdc3d45c7e2e87f0859c7da2e713519d7fa1c498fdb1e3f383545",
@@ -1599,7 +1631,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "ubuntu-latest",
@@ -1633,7 +1666,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -1667,7 +1701,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -1701,7 +1736,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         }
       ],
       "closure_sha256": "aa386bcfd147dbfdd49db59577f4e8c3312b96d8a817768e2d9485dc1058ff33",
@@ -1853,7 +1889,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "ubuntu-latest",
@@ -1892,7 +1929,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -1931,7 +1969,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -1970,7 +2009,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         }
       ],
       "closure_sha256": "e7e9510e3a89c3d19100558029cdc00aa7953f820563779d8e365eb87d363cb5",
@@ -2061,7 +2101,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "ubuntu-latest",
@@ -2091,7 +2132,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -2121,7 +2163,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -2151,7 +2194,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         }
       ],
       "closure_sha256": "8f3f73b9a925b228fbc5e75abe3d2ab4ba054c1eb37a7f22f2e072df6be04ab0",
@@ -2354,7 +2398,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -2391,7 +2436,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -2428,7 +2474,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "ubuntu-latest",
@@ -2465,7 +2512,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         }
       ],
       "closure_sha256": "01e6f5780fc1494fbbbb5d81162cb43349a63b6b1adedadcc3375a528b5190d0",
@@ -2722,7 +2770,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -2771,7 +2820,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "ubuntu-latest",
@@ -2820,7 +2870,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         },
         {
           "os": "windows-latest",
@@ -2869,7 +2920,8 @@
             "Build",
             "Verify CTest registration",
             "Test"
-          ]
+          ],
+          "checkout_action_sha": "11d5960a326750d5838078e36cf38b85af677262"
         }
       ],
       "closure_sha256": "2e4069d290dd2a728aa1986e3b9184f2d44fe45fcd1a45fb3241fbcb9a1310ac",
@@ -2936,7 +2988,7 @@
         {
           "path": "include/ledgerforge/engine/serial_ledger.hpp",
           "mode": "100644",
-          "blob": "167e70dcce719fe9385657669e20892f23ba5b68"
+          "blob": "c6cc28c493de7da3e008644c0385b3ef0fc5a9bb"
         },
         {
           "path": "include/ledgerforge/storage/crc32c.hpp",
@@ -2991,7 +3043,7 @@
         {
           "path": "src/engine/serial/serial_ledger.cpp",
           "mode": "100644",
-          "blob": "6c927cd4a02ac6b7bffbdf156b63fe25195ac250"
+          "blob": "e9c335b73cdb5103e81f3576f425cd67620b3034"
         },
         {
           "path": "src/storage/codec/CMakeLists.txt",
@@ -3110,7 +3162,7 @@
         }
       ],
       "prior_jobs": [],
-      "closure_sha256": "f3033d1c204ab15d2660ecdf3f066961f67d2250d2f4da8f3c06ef8d2c9ba491"
+      "closure_sha256": "b6881a21d2c24477dcc5f39e119442d41e807b71aff1386a875df2b994ae62dc"
     },
     {
       "name": "recovery-faults",
@@ -3447,7 +3499,7 @@
         {
           "path": "include/ledgerforge/engine/serial_ledger.hpp",
           "mode": "100644",
-          "blob": "167e70dcce719fe9385657669e20892f23ba5b68"
+          "blob": "c6cc28c493de7da3e008644c0385b3ef0fc5a9bb"
         },
         {
           "path": "include/ledgerforge/storage/crc32c.hpp",
@@ -3517,7 +3569,7 @@
         {
           "path": "src/engine/serial/serial_ledger.cpp",
           "mode": "100644",
-          "blob": "6c927cd4a02ac6b7bffbdf156b63fe25195ac250"
+          "blob": "e9c335b73cdb5103e81f3576f425cd67620b3034"
         },
         {
           "path": "src/storage/codec/CMakeLists.txt",
@@ -3701,7 +3753,7 @@
         }
       ],
       "prior_jobs": [],
-      "closure_sha256": "26625310ff1b92d8610a890d4c1c607347dc8e3c694fb80de88c7d76f4cc19fa"
+      "closure_sha256": "72049e7b21ea24ca781edd9937ee1b39f965028bc25b4c52345aaa5a0c8120e9"
     },
     {
       "name": "serial-fault-gate",
@@ -3774,7 +3826,7 @@
         {
           "path": "include/ledgerforge/engine/serial_ledger.hpp",
           "mode": "100644",
-          "blob": "167e70dcce719fe9385657669e20892f23ba5b68"
+          "blob": "c6cc28c493de7da3e008644c0385b3ef0fc5a9bb"
         },
         {
           "path": "include/ledgerforge/storage/crc32c.hpp",
@@ -3829,7 +3881,7 @@
         {
           "path": "src/engine/serial/serial_ledger.cpp",
           "mode": "100644",
-          "blob": "6c927cd4a02ac6b7bffbdf156b63fe25195ac250"
+          "blob": "e9c335b73cdb5103e81f3576f425cd67620b3034"
         },
         {
           "path": "src/storage/codec/CMakeLists.txt",
@@ -3978,7 +4030,988 @@
         }
       ],
       "prior_jobs": [],
-      "closure_sha256": "972433c3d717d2588ac5c0a1b5a37939250fd2b90f87d341fea73bb8089bea41"
+      "closure_sha256": "21b6b238a279c47c305d6a1357154619b10b9d2968bac600d5eaa4e24bd3cc2d"
+    },
+    {
+      "name": "serial-crash",
+      "configure_path": "tests/crash/serial",
+      "owned_dirs": [
+        "tests/crash/serial",
+        "tests/support/process"
+      ],
+      "owned_files": [],
+      "build_dependencies": [
+        "domain",
+        "wal-codec",
+        "durable-file",
+        "file-ops",
+        "journal",
+        "recovery",
+        "serial",
+        "protocol",
+        "line-reader",
+        "durable-cli"
+      ],
+      "header_only_paths": [],
+      "expected_tests": [
+        "domain_allocation_failure",
+        "domain_property",
+        "domain_unit",
+        "durable_cli_streams",
+        "durable_cli_subprocess",
+        "durable_file_native",
+        "file_ops_native",
+        "journal.faults",
+        "journal.lifecycle",
+        "journal.preflight",
+        "journal.recovery",
+        "line_reader_unit",
+        "protocol_fuzz",
+        "protocol_unit",
+        "recovery.corruption",
+        "recovery.limits",
+        "recovery.native_history",
+        "recovery.truncations",
+        "serial.allocation_failure",
+        "serial.capacity",
+        "serial.lifecycle",
+        "serial.native_history",
+        "serial_crash_process_deterministic",
+        "serial_crash_process_randomized",
+        "wal_codec.boundaries",
+        "wal_codec.corruption",
+        "wal_codec.crc",
+        "wal_codec.goldens",
+        "wal_codec.prefixes",
+        "wal_codec.semantic",
+        "wal_codec.stream"
+      ],
+      "mode": "run",
+      "history_key": null,
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "apps/ledgerd/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "ac3a14a6440ae87ccc205e587cde77f8b245111c"
+        },
+        {
+          "path": "apps/ledgerd/durable_runner.cpp",
+          "mode": "100644",
+          "blob": "9ab1212b9c552c0c60d9ec8d9b59d0ce568319d7"
+        },
+        {
+          "path": "apps/ledgerd/durable_runner.hpp",
+          "mode": "100644",
+          "blob": "fbc39508ea2b8d79b6f69a2fb69e5c41dbbe0b35"
+        },
+        {
+          "path": "apps/ledgerd/main.cpp",
+          "mode": "100644",
+          "blob": "7d4ea28b7e8d86e3da9656c66c0396731a9a3970"
+        },
+        {
+          "path": "include/ledgerforge/domain/ledger.hpp",
+          "mode": "100644",
+          "blob": "6378b7eb935a1ccd3f4bf96808957439e8c79a07"
+        },
+        {
+          "path": "include/ledgerforge/engine/serial_ledger.hpp",
+          "mode": "100644",
+          "blob": "c6cc28c493de7da3e008644c0385b3ef0fc5a9bb"
+        },
+        {
+          "path": "include/ledgerforge/storage/crc32c.hpp",
+          "mode": "100644",
+          "blob": "578fdd42173fd2ac2c449c184f698907a9e1c5dd"
+        },
+        {
+          "path": "include/ledgerforge/storage/durable_file.hpp",
+          "mode": "100644",
+          "blob": "9d9cea8458b36753e276b2b2a59d0a6e3a595c7a"
+        },
+        {
+          "path": "include/ledgerforge/storage/file_ops.hpp",
+          "mode": "100644",
+          "blob": "6968415444ec407e614a36937b79f545b35edd06"
+        },
+        {
+          "path": "include/ledgerforge/storage/journal.hpp",
+          "mode": "100644",
+          "blob": "26b90f4e28ba0493964615286a724cf0d441fc43"
+        },
+        {
+          "path": "include/ledgerforge/storage/ledger_lock.hpp",
+          "mode": "100644",
+          "blob": "6f5d598a03184a2cc24d790be0219a20b1fef9d5"
+        },
+        {
+          "path": "include/ledgerforge/storage/recovery.hpp",
+          "mode": "100644",
+          "blob": "d41e4d00a8c4923dde0b44461c22278b4ef8b851"
+        },
+        {
+          "path": "include/ledgerforge/storage/wal_codec.hpp",
+          "mode": "100644",
+          "blob": "3c5c819ae0db3ab06dfebe0a4401d1f053b1bc51"
+        },
+        {
+          "path": "include/ledgerforge/transport/command_codec.hpp",
+          "mode": "100644",
+          "blob": "eb2431071a19068ecb99636f53d75b4f0a670e04"
+        },
+        {
+          "path": "include/ledgerforge/transport/line_reader.hpp",
+          "mode": "100644",
+          "blob": "6c0b682c3fb1701a4b4a386579eb017cf6766505"
+        },
+        {
+          "path": "include/ledgerforge/transport/response_codec.hpp",
+          "mode": "100644",
+          "blob": "64cd4059cda6717347aaad24efebf1ae48043bc3"
+        },
+        {
+          "path": "src/domain/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "de2b6129c497f7d18891d215b7c36321f70bdd69"
+        },
+        {
+          "path": "src/domain/ledger.cpp",
+          "mode": "100644",
+          "blob": "f08dfb61f536a35375887c7d03b85147c5becb30"
+        },
+        {
+          "path": "src/engine/serial/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "fd50e9f7ef8bdfbcb3773f6bd927d3a644180404"
+        },
+        {
+          "path": "src/engine/serial/serial_ledger.cpp",
+          "mode": "100644",
+          "blob": "e9c335b73cdb5103e81f3576f425cd67620b3034"
+        },
+        {
+          "path": "src/storage/codec/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3d331afa463c554cfa6bb1db09bc73a14a7f7d3c"
+        },
+        {
+          "path": "src/storage/codec/crc32c.cpp",
+          "mode": "100644",
+          "blob": "50d4969e92880e7a117c39c6751f051df1d6e2b2"
+        },
+        {
+          "path": "src/storage/codec/wal_codec.cpp",
+          "mode": "100644",
+          "blob": "e10cabe625904df1c33ea37a442384e192ea8f1d"
+        },
+        {
+          "path": "src/storage/file_ops/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "460503a10112e9300a9d7fe7df122f894e4756fd"
+        },
+        {
+          "path": "src/storage/file_ops/file_ops.cpp",
+          "mode": "100644",
+          "blob": "98328a848289bc99db1a72557b28f09cac5dd53b"
+        },
+        {
+          "path": "src/storage/journal/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "b16915a034b133724e371f71e77d40388d3e0d0e"
+        },
+        {
+          "path": "src/storage/journal/journal.cpp",
+          "mode": "100644",
+          "blob": "945586392de08e63eb794d96430628acf67fb064"
+        },
+        {
+          "path": "src/storage/platform/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3db472437b384c3bccec53aa344c877216646ce0"
+        },
+        {
+          "path": "src/storage/platform/durable_file.cpp",
+          "mode": "100644",
+          "blob": "f6d46686d0878267d8c50fe992e56426ad9aea80"
+        },
+        {
+          "path": "src/storage/platform/ledger_lock.cpp",
+          "mode": "100644",
+          "blob": "a482b920d6308610859c1fad5a57d181fb027b46"
+        },
+        {
+          "path": "src/storage/platform/native_io.hpp",
+          "mode": "100644",
+          "blob": "1d5473795a05050703da18cb098cd5be8c7b6c21"
+        },
+        {
+          "path": "src/storage/recovery/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "0be1cc59b7423efba845ea45405db6aea512ae3b"
+        },
+        {
+          "path": "src/storage/recovery/recovery.cpp",
+          "mode": "100644",
+          "blob": "8c440817a13cecaf7a60d54588e1b29f91fe5988"
+        },
+        {
+          "path": "src/transport/json/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "00dc3d0a111672fa7696018f99c06068b9c61442"
+        },
+        {
+          "path": "src/transport/json/command_codec.cpp",
+          "mode": "100644",
+          "blob": "4c8543eefc7ab6e663919c4d02ef585cc8ee285e"
+        },
+        {
+          "path": "src/transport/json/response_codec.cpp",
+          "mode": "100644",
+          "blob": "ffea0db8d87edb70f2c14609e07675cc8a507575"
+        },
+        {
+          "path": "src/transport/lines/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3234b29b7346df66420c0376be5b4569c828bd49"
+        },
+        {
+          "path": "src/transport/lines/line_reader.cpp",
+          "mode": "100644",
+          "blob": "af5da513e101d1c55a8ac32be0b30f7bb2e4d01e"
+        },
+        {
+          "path": "tests/crash/serial/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "27ef115637c6631a9a225568e84f72ca11889288"
+        },
+        {
+          "path": "tests/crash/serial/crash_child.cpp",
+          "mode": "100644",
+          "blob": "25e644cfa18af9426348d76fa762a97d7f2eddd4"
+        },
+        {
+          "path": "tests/crash/serial/random_crash_child.cpp",
+          "mode": "100644",
+          "blob": "3879a88cda39cae992ace75496180ef580610ff5"
+        },
+        {
+          "path": "tests/crash/serial/test_crash_serial.py",
+          "mode": "100644",
+          "blob": "4d981e599e5cda29ac8623b5927b3455fdfd8a33"
+        },
+        {
+          "path": "tests/crash/serial/test_random_crash_serial.py",
+          "mode": "100644",
+          "blob": "dd5c0fd49fd916c8f94884ce1582a01d0c0a44b3"
+        },
+        {
+          "path": "tests/integration/cli/durable_stream_tests.cpp",
+          "mode": "100644",
+          "blob": "deacb20765fbb2f86c64186428ee86066a519186"
+        },
+        {
+          "path": "tests/integration/cli/test_durable_cli.py",
+          "mode": "100644",
+          "blob": "7279fbb577b535c744313c803fac09e5078bd32c"
+        },
+        {
+          "path": "tests/integration/serial/serial_allocation.cpp",
+          "mode": "100644",
+          "blob": "a9f3bbb9fc55e8a9408e44b1dae2bcacdaddae41"
+        },
+        {
+          "path": "tests/integration/serial/serial_tests.cpp",
+          "mode": "100644",
+          "blob": "3185390584064a97daed71e12c341fbabe92f922"
+        },
+        {
+          "path": "tests/property/domain/domain_property.cpp",
+          "mode": "100644",
+          "blob": "886b6ecac7f6cc15a5c4a56bae1cdd20297a105e"
+        },
+        {
+          "path": "tests/support/process/kill_at_barrier.py",
+          "mode": "100644",
+          "blob": "b7289b548908fcb6747c02803100650449c80f85"
+        },
+        {
+          "path": "tests/unit/domain/allocation_failure.cpp",
+          "mode": "100644",
+          "blob": "1d12dc9bd20b93e2bc104b7360cebb51b3c44753"
+        },
+        {
+          "path": "tests/unit/domain/domain_tests.cpp",
+          "mode": "100644",
+          "blob": "df8c157babc2251dcf40d0bb3b56cf4960868774"
+        },
+        {
+          "path": "tests/unit/durable_file/durable_file_tests.cpp",
+          "mode": "100644",
+          "blob": "20d7eeb7f2bb3124126881cd055931fd10e9be38"
+        },
+        {
+          "path": "tests/unit/file_ops/file_ops_tests.cpp",
+          "mode": "100644",
+          "blob": "02e28548e272f4545f1e1ca7c058052389b9ccac"
+        },
+        {
+          "path": "tests/unit/journal/journal_tests.cpp",
+          "mode": "100644",
+          "blob": "ddfa717c8504395e37c006543293e90e222e0cd9"
+        },
+        {
+          "path": "tests/unit/line_reader/line_reader_tests.cpp",
+          "mode": "100644",
+          "blob": "4f8cb6365109deef6b4215bc2dd993a60dcd5b43"
+        },
+        {
+          "path": "tests/unit/protocol/protocol_fuzz.cpp",
+          "mode": "100644",
+          "blob": "07bc4c12bc86adaa1d9d4ce36b5be671a73e38f6"
+        },
+        {
+          "path": "tests/unit/protocol/protocol_tests.cpp",
+          "mode": "100644",
+          "blob": "6e4b131c07002c1edd4dea1628407f630deadbda"
+        },
+        {
+          "path": "tests/unit/recovery/recovery_tests.cpp",
+          "mode": "100644",
+          "blob": "19d4a568510e502cc3387b8d7c20a7cf401659e4"
+        },
+        {
+          "path": "tests/unit/wal_codec/wal_codec_tests.cpp",
+          "mode": "100644",
+          "blob": "43b1be846cd4b9ceaf47f783fb7face30d60c12b"
+        },
+        {
+          "path": "third_party/nlohmann/LICENSE.MIT",
+          "mode": "100644",
+          "blob": "a1dacc8dbbd907c4b622ff1f08e279c27465dcbc"
+        },
+        {
+          "path": "third_party/nlohmann/README.md",
+          "mode": "100644",
+          "blob": "5efe16e6594bbcfde4f4ae618c56482970d9f815"
+        },
+        {
+          "path": "third_party/nlohmann/nlohmann/json.hpp",
+          "mode": "100644",
+          "blob": "82d69f7c5d044c9887c96b90c97f5639083ecd14"
+        }
+      ],
+      "prior_jobs": [],
+      "closure_sha256": "b296034cc74db45eda5cbe48a728223060c94373beef0c3f4fad1775f73bdcf8"
+    },
+    {
+      "name": "serial-group",
+      "configure_path": "tests/integration/serial_group",
+      "owned_dirs": [
+        "tests/integration/serial_group"
+      ],
+      "owned_files": [],
+      "build_dependencies": [
+        "domain",
+        "wal-codec",
+        "durable-file",
+        "file-ops",
+        "journal",
+        "recovery",
+        "serial",
+        "fault-file"
+      ],
+      "header_only_paths": [],
+      "expected_tests": [
+        "domain_allocation_failure",
+        "domain_property",
+        "domain_unit",
+        "durable_file_native",
+        "fault_file.barrier",
+        "fault_file.close",
+        "fault_file.effects",
+        "fault_file.forward",
+        "fault_file.limits",
+        "fault_file.mismatch",
+        "fault_file.reads",
+        "fault_file.writes",
+        "file_ops_native",
+        "journal.faults",
+        "journal.lifecycle",
+        "journal.preflight",
+        "journal.recovery",
+        "recovery.corruption",
+        "recovery.limits",
+        "recovery.native_history",
+        "recovery.truncations",
+        "serial.allocation_failure",
+        "serial.capacity",
+        "serial.lifecycle",
+        "serial.native_history",
+        "serial_group.allocation",
+        "serial_group.bounds",
+        "serial_group.caps",
+        "serial_group.faults",
+        "serial_group.order",
+        "wal_codec.boundaries",
+        "wal_codec.corruption",
+        "wal_codec.crc",
+        "wal_codec.goldens",
+        "wal_codec.prefixes",
+        "wal_codec.semantic",
+        "wal_codec.stream"
+      ],
+      "mode": "run",
+      "history_key": null,
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "include/ledgerforge/domain/ledger.hpp",
+          "mode": "100644",
+          "blob": "6378b7eb935a1ccd3f4bf96808957439e8c79a07"
+        },
+        {
+          "path": "include/ledgerforge/engine/serial_ledger.hpp",
+          "mode": "100644",
+          "blob": "c6cc28c493de7da3e008644c0385b3ef0fc5a9bb"
+        },
+        {
+          "path": "include/ledgerforge/storage/crc32c.hpp",
+          "mode": "100644",
+          "blob": "578fdd42173fd2ac2c449c184f698907a9e1c5dd"
+        },
+        {
+          "path": "include/ledgerforge/storage/durable_file.hpp",
+          "mode": "100644",
+          "blob": "9d9cea8458b36753e276b2b2a59d0a6e3a595c7a"
+        },
+        {
+          "path": "include/ledgerforge/storage/file_ops.hpp",
+          "mode": "100644",
+          "blob": "6968415444ec407e614a36937b79f545b35edd06"
+        },
+        {
+          "path": "include/ledgerforge/storage/journal.hpp",
+          "mode": "100644",
+          "blob": "26b90f4e28ba0493964615286a724cf0d441fc43"
+        },
+        {
+          "path": "include/ledgerforge/storage/ledger_lock.hpp",
+          "mode": "100644",
+          "blob": "6f5d598a03184a2cc24d790be0219a20b1fef9d5"
+        },
+        {
+          "path": "include/ledgerforge/storage/recovery.hpp",
+          "mode": "100644",
+          "blob": "d41e4d00a8c4923dde0b44461c22278b4ef8b851"
+        },
+        {
+          "path": "include/ledgerforge/storage/wal_codec.hpp",
+          "mode": "100644",
+          "blob": "3c5c819ae0db3ab06dfebe0a4401d1f053b1bc51"
+        },
+        {
+          "path": "src/domain/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "de2b6129c497f7d18891d215b7c36321f70bdd69"
+        },
+        {
+          "path": "src/domain/ledger.cpp",
+          "mode": "100644",
+          "blob": "f08dfb61f536a35375887c7d03b85147c5becb30"
+        },
+        {
+          "path": "src/engine/serial/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "fd50e9f7ef8bdfbcb3773f6bd927d3a644180404"
+        },
+        {
+          "path": "src/engine/serial/serial_ledger.cpp",
+          "mode": "100644",
+          "blob": "e9c335b73cdb5103e81f3576f425cd67620b3034"
+        },
+        {
+          "path": "src/storage/codec/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3d331afa463c554cfa6bb1db09bc73a14a7f7d3c"
+        },
+        {
+          "path": "src/storage/codec/crc32c.cpp",
+          "mode": "100644",
+          "blob": "50d4969e92880e7a117c39c6751f051df1d6e2b2"
+        },
+        {
+          "path": "src/storage/codec/wal_codec.cpp",
+          "mode": "100644",
+          "blob": "e10cabe625904df1c33ea37a442384e192ea8f1d"
+        },
+        {
+          "path": "src/storage/file_ops/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "460503a10112e9300a9d7fe7df122f894e4756fd"
+        },
+        {
+          "path": "src/storage/file_ops/file_ops.cpp",
+          "mode": "100644",
+          "blob": "98328a848289bc99db1a72557b28f09cac5dd53b"
+        },
+        {
+          "path": "src/storage/journal/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "b16915a034b133724e371f71e77d40388d3e0d0e"
+        },
+        {
+          "path": "src/storage/journal/journal.cpp",
+          "mode": "100644",
+          "blob": "945586392de08e63eb794d96430628acf67fb064"
+        },
+        {
+          "path": "src/storage/platform/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3db472437b384c3bccec53aa344c877216646ce0"
+        },
+        {
+          "path": "src/storage/platform/durable_file.cpp",
+          "mode": "100644",
+          "blob": "f6d46686d0878267d8c50fe992e56426ad9aea80"
+        },
+        {
+          "path": "src/storage/platform/ledger_lock.cpp",
+          "mode": "100644",
+          "blob": "a482b920d6308610859c1fad5a57d181fb027b46"
+        },
+        {
+          "path": "src/storage/platform/native_io.hpp",
+          "mode": "100644",
+          "blob": "1d5473795a05050703da18cb098cd5be8c7b6c21"
+        },
+        {
+          "path": "src/storage/recovery/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "0be1cc59b7423efba845ea45405db6aea512ae3b"
+        },
+        {
+          "path": "src/storage/recovery/recovery.cpp",
+          "mode": "100644",
+          "blob": "8c440817a13cecaf7a60d54588e1b29f91fe5988"
+        },
+        {
+          "path": "tests/integration/serial/serial_allocation.cpp",
+          "mode": "100644",
+          "blob": "a9f3bbb9fc55e8a9408e44b1dae2bcacdaddae41"
+        },
+        {
+          "path": "tests/integration/serial/serial_tests.cpp",
+          "mode": "100644",
+          "blob": "3185390584064a97daed71e12c341fbabe92f922"
+        },
+        {
+          "path": "tests/integration/serial_group/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "a42bf4182efff4e54687a6844d6582bb39e22321"
+        },
+        {
+          "path": "tests/integration/serial_group/serial_group_allocation.cpp",
+          "mode": "100644",
+          "blob": "2b2f6d6613f12b279c391a4e2398747bfa700fe1"
+        },
+        {
+          "path": "tests/integration/serial_group/serial_group_tests.cpp",
+          "mode": "100644",
+          "blob": "1b6741dc886f6785b4b375c724719a3b501e931e"
+        },
+        {
+          "path": "tests/property/domain/domain_property.cpp",
+          "mode": "100644",
+          "blob": "886b6ecac7f6cc15a5c4a56bae1cdd20297a105e"
+        },
+        {
+          "path": "tests/support/fault_file/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "a150f8733df4ae3752905cf32b023b8aa32eae79"
+        },
+        {
+          "path": "tests/support/fault_file/fault_file_ops.cpp",
+          "mode": "100644",
+          "blob": "9e2c05810465209f22e2feb3e1f33e6c533823bf"
+        },
+        {
+          "path": "tests/support/fault_file/fault_file_ops.hpp",
+          "mode": "100644",
+          "blob": "66e11e5d77c86163419980228a7298c8347c459d"
+        },
+        {
+          "path": "tests/unit/domain/allocation_failure.cpp",
+          "mode": "100644",
+          "blob": "1d12dc9bd20b93e2bc104b7360cebb51b3c44753"
+        },
+        {
+          "path": "tests/unit/domain/domain_tests.cpp",
+          "mode": "100644",
+          "blob": "df8c157babc2251dcf40d0bb3b56cf4960868774"
+        },
+        {
+          "path": "tests/unit/durable_file/durable_file_tests.cpp",
+          "mode": "100644",
+          "blob": "20d7eeb7f2bb3124126881cd055931fd10e9be38"
+        },
+        {
+          "path": "tests/unit/fault_file/fault_file_tests.cpp",
+          "mode": "100644",
+          "blob": "e6564e8403853043ec5ba4d7640b854cecc39baf"
+        },
+        {
+          "path": "tests/unit/file_ops/file_ops_tests.cpp",
+          "mode": "100644",
+          "blob": "02e28548e272f4545f1e1ca7c058052389b9ccac"
+        },
+        {
+          "path": "tests/unit/journal/journal_tests.cpp",
+          "mode": "100644",
+          "blob": "ddfa717c8504395e37c006543293e90e222e0cd9"
+        },
+        {
+          "path": "tests/unit/recovery/recovery_tests.cpp",
+          "mode": "100644",
+          "blob": "19d4a568510e502cc3387b8d7c20a7cf401659e4"
+        },
+        {
+          "path": "tests/unit/wal_codec/wal_codec_tests.cpp",
+          "mode": "100644",
+          "blob": "43b1be846cd4b9ceaf47f783fb7face30d60c12b"
+        }
+      ],
+      "prior_jobs": [],
+      "closure_sha256": "d1526f170ac81e9d172a558b544f056d43dcf774f88511a7c85331c364262f6f"
+    },
+    {
+      "name": "concurrent",
+      "configure_path": "src/engine/concurrent",
+      "owned_dirs": [
+        "src/engine/concurrent",
+        "tests/integration/concurrent"
+      ],
+      "owned_files": [
+        "include/ledgerforge/engine/concurrent_ledger.hpp"
+      ],
+      "build_dependencies": [
+        "domain",
+        "wal-codec",
+        "durable-file",
+        "file-ops",
+        "journal",
+        "recovery",
+        "serial",
+        "admission-queue",
+        "fault-file"
+      ],
+      "header_only_paths": [],
+      "expected_tests": [
+        "admission_queue_allocation",
+        "admission_queue_unit",
+        "concurrent.cancel",
+        "concurrent.drain",
+        "concurrent.failure",
+        "concurrent.grace",
+        "concurrent.lifecycle",
+        "concurrent.producers",
+        "domain_allocation_failure",
+        "domain_property",
+        "domain_unit",
+        "durable_file_native",
+        "fault_file.barrier",
+        "fault_file.close",
+        "fault_file.effects",
+        "fault_file.forward",
+        "fault_file.limits",
+        "fault_file.mismatch",
+        "fault_file.reads",
+        "fault_file.writes",
+        "file_ops_native",
+        "journal.faults",
+        "journal.lifecycle",
+        "journal.preflight",
+        "journal.recovery",
+        "recovery.corruption",
+        "recovery.limits",
+        "recovery.native_history",
+        "recovery.truncations",
+        "serial.allocation_failure",
+        "serial.capacity",
+        "serial.lifecycle",
+        "serial.native_history",
+        "wal_codec.boundaries",
+        "wal_codec.corruption",
+        "wal_codec.crc",
+        "wal_codec.goldens",
+        "wal_codec.prefixes",
+        "wal_codec.semantic",
+        "wal_codec.stream"
+      ],
+      "mode": "run",
+      "history_key": null,
+      "closure_entries": [
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "blob": "36132cc3ed2c7cd744aeaff5a37a1ee7fd6d43bf"
+        },
+        {
+          "path": "include/ledgerforge/domain/ledger.hpp",
+          "mode": "100644",
+          "blob": "6378b7eb935a1ccd3f4bf96808957439e8c79a07"
+        },
+        {
+          "path": "include/ledgerforge/engine/admission_queue.hpp",
+          "mode": "100644",
+          "blob": "801e0f5feeee2ba18e97200d270d02c9d18e7451"
+        },
+        {
+          "path": "include/ledgerforge/engine/concurrent_ledger.hpp",
+          "mode": "100644",
+          "blob": "f532d94f4b35bdff000dd5c218e836a3d8a5f4be"
+        },
+        {
+          "path": "include/ledgerforge/engine/serial_ledger.hpp",
+          "mode": "100644",
+          "blob": "c6cc28c493de7da3e008644c0385b3ef0fc5a9bb"
+        },
+        {
+          "path": "include/ledgerforge/storage/crc32c.hpp",
+          "mode": "100644",
+          "blob": "578fdd42173fd2ac2c449c184f698907a9e1c5dd"
+        },
+        {
+          "path": "include/ledgerforge/storage/durable_file.hpp",
+          "mode": "100644",
+          "blob": "9d9cea8458b36753e276b2b2a59d0a6e3a595c7a"
+        },
+        {
+          "path": "include/ledgerforge/storage/file_ops.hpp",
+          "mode": "100644",
+          "blob": "6968415444ec407e614a36937b79f545b35edd06"
+        },
+        {
+          "path": "include/ledgerforge/storage/journal.hpp",
+          "mode": "100644",
+          "blob": "26b90f4e28ba0493964615286a724cf0d441fc43"
+        },
+        {
+          "path": "include/ledgerforge/storage/ledger_lock.hpp",
+          "mode": "100644",
+          "blob": "6f5d598a03184a2cc24d790be0219a20b1fef9d5"
+        },
+        {
+          "path": "include/ledgerforge/storage/recovery.hpp",
+          "mode": "100644",
+          "blob": "d41e4d00a8c4923dde0b44461c22278b4ef8b851"
+        },
+        {
+          "path": "include/ledgerforge/storage/wal_codec.hpp",
+          "mode": "100644",
+          "blob": "3c5c819ae0db3ab06dfebe0a4401d1f053b1bc51"
+        },
+        {
+          "path": "src/domain/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "de2b6129c497f7d18891d215b7c36321f70bdd69"
+        },
+        {
+          "path": "src/domain/ledger.cpp",
+          "mode": "100644",
+          "blob": "f08dfb61f536a35375887c7d03b85147c5becb30"
+        },
+        {
+          "path": "src/engine/concurrent/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "529a11765e6bba980d6d325854ff5a4731c1b796"
+        },
+        {
+          "path": "src/engine/concurrent/concurrent_ledger.cpp",
+          "mode": "100644",
+          "blob": "4b7b8e6185252550e22d807eedcc1e49d5530ec4"
+        },
+        {
+          "path": "src/engine/queue/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "9007a5bc3a13f58e5cb506e1a7c944293b94ea38"
+        },
+        {
+          "path": "src/engine/queue/admission_queue.cpp",
+          "mode": "100644",
+          "blob": "3fc83b05df7ed0e5cda53e9d61e8c0a95e97a2b7"
+        },
+        {
+          "path": "src/engine/serial/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "fd50e9f7ef8bdfbcb3773f6bd927d3a644180404"
+        },
+        {
+          "path": "src/engine/serial/serial_ledger.cpp",
+          "mode": "100644",
+          "blob": "e9c335b73cdb5103e81f3576f425cd67620b3034"
+        },
+        {
+          "path": "src/storage/codec/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3d331afa463c554cfa6bb1db09bc73a14a7f7d3c"
+        },
+        {
+          "path": "src/storage/codec/crc32c.cpp",
+          "mode": "100644",
+          "blob": "50d4969e92880e7a117c39c6751f051df1d6e2b2"
+        },
+        {
+          "path": "src/storage/codec/wal_codec.cpp",
+          "mode": "100644",
+          "blob": "e10cabe625904df1c33ea37a442384e192ea8f1d"
+        },
+        {
+          "path": "src/storage/file_ops/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "460503a10112e9300a9d7fe7df122f894e4756fd"
+        },
+        {
+          "path": "src/storage/file_ops/file_ops.cpp",
+          "mode": "100644",
+          "blob": "98328a848289bc99db1a72557b28f09cac5dd53b"
+        },
+        {
+          "path": "src/storage/journal/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "b16915a034b133724e371f71e77d40388d3e0d0e"
+        },
+        {
+          "path": "src/storage/journal/journal.cpp",
+          "mode": "100644",
+          "blob": "945586392de08e63eb794d96430628acf67fb064"
+        },
+        {
+          "path": "src/storage/platform/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "3db472437b384c3bccec53aa344c877216646ce0"
+        },
+        {
+          "path": "src/storage/platform/durable_file.cpp",
+          "mode": "100644",
+          "blob": "f6d46686d0878267d8c50fe992e56426ad9aea80"
+        },
+        {
+          "path": "src/storage/platform/ledger_lock.cpp",
+          "mode": "100644",
+          "blob": "a482b920d6308610859c1fad5a57d181fb027b46"
+        },
+        {
+          "path": "src/storage/platform/native_io.hpp",
+          "mode": "100644",
+          "blob": "1d5473795a05050703da18cb098cd5be8c7b6c21"
+        },
+        {
+          "path": "src/storage/recovery/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "0be1cc59b7423efba845ea45405db6aea512ae3b"
+        },
+        {
+          "path": "src/storage/recovery/recovery.cpp",
+          "mode": "100644",
+          "blob": "8c440817a13cecaf7a60d54588e1b29f91fe5988"
+        },
+        {
+          "path": "tests/integration/concurrent/concurrent_tests.cpp",
+          "mode": "100644",
+          "blob": "4fdfc83540d85e895d3d92ba0c564064fa70d289"
+        },
+        {
+          "path": "tests/integration/serial/serial_allocation.cpp",
+          "mode": "100644",
+          "blob": "a9f3bbb9fc55e8a9408e44b1dae2bcacdaddae41"
+        },
+        {
+          "path": "tests/integration/serial/serial_tests.cpp",
+          "mode": "100644",
+          "blob": "3185390584064a97daed71e12c341fbabe92f922"
+        },
+        {
+          "path": "tests/property/domain/domain_property.cpp",
+          "mode": "100644",
+          "blob": "886b6ecac7f6cc15a5c4a56bae1cdd20297a105e"
+        },
+        {
+          "path": "tests/support/fault_file/CMakeLists.txt",
+          "mode": "100644",
+          "blob": "a150f8733df4ae3752905cf32b023b8aa32eae79"
+        },
+        {
+          "path": "tests/support/fault_file/fault_file_ops.cpp",
+          "mode": "100644",
+          "blob": "9e2c05810465209f22e2feb3e1f33e6c533823bf"
+        },
+        {
+          "path": "tests/support/fault_file/fault_file_ops.hpp",
+          "mode": "100644",
+          "blob": "66e11e5d77c86163419980228a7298c8347c459d"
+        },
+        {
+          "path": "tests/unit/admission_queue/queue_allocation.cpp",
+          "mode": "100644",
+          "blob": "30ecd0b3b3f2a9fb2342a7c888de55ba6a3b4de1"
+        },
+        {
+          "path": "tests/unit/admission_queue/queue_tests.cpp",
+          "mode": "100644",
+          "blob": "dce0a79fa08673addc91ab83e5e38638753611b8"
+        },
+        {
+          "path": "tests/unit/domain/allocation_failure.cpp",
+          "mode": "100644",
+          "blob": "1d12dc9bd20b93e2bc104b7360cebb51b3c44753"
+        },
+        {
+          "path": "tests/unit/domain/domain_tests.cpp",
+          "mode": "100644",
+          "blob": "df8c157babc2251dcf40d0bb3b56cf4960868774"
+        },
+        {
+          "path": "tests/unit/durable_file/durable_file_tests.cpp",
+          "mode": "100644",
+          "blob": "20d7eeb7f2bb3124126881cd055931fd10e9be38"
+        },
+        {
+          "path": "tests/unit/fault_file/fault_file_tests.cpp",
+          "mode": "100644",
+          "blob": "e6564e8403853043ec5ba4d7640b854cecc39baf"
+        },
+        {
+          "path": "tests/unit/file_ops/file_ops_tests.cpp",
+          "mode": "100644",
+          "blob": "02e28548e272f4545f1e1ca7c058052389b9ccac"
+        },
+        {
+          "path": "tests/unit/journal/journal_tests.cpp",
+          "mode": "100644",
+          "blob": "ddfa717c8504395e37c006543293e90e222e0cd9"
+        },
+        {
+          "path": "tests/unit/recovery/recovery_tests.cpp",
+          "mode": "100644",
+          "blob": "19d4a568510e502cc3387b8d7c20a7cf401659e4"
+        },
+        {
+          "path": "tests/unit/wal_codec/wal_codec_tests.cpp",
+          "mode": "100644",
+          "blob": "43b1be846cd4b9ceaf47f783fb7face30d60c12b"
+        }
+      ],
+      "prior_jobs": [],
+      "closure_sha256": "5ddddfeed9d6b4435b60de30049f6bb0ecb7d4d3561644bad38eec2673dab95c"
     }
   ],
   "historicals": {
@@ -4004,7 +5037,9 @@
       },
       "profile_policy": "Historical CMake version from exact official image inventory, not directly logged. Current native aggregate must report actual image version, compiler id/version, CMake version, generator, default configure/build flags and BUILD_TESTING; mismatch or unverifiable requires native rerun of affected standalone closure in fresh isolated build on respective exact current head OS/config, exact registered tests and all pass; report actual fallback. No silent reuse.",
       "prior_standalone_log_evidence": "Independently fetched 32/32 exact-head logs, registered names/counts, all exact checkout SHA, all 100% passed counts; 184 historical standalone executions.",
-      "recipe_sha256": "3bf8c767852635bdb0653f4afdfdcb5e61cb88ec8e88d5510328aba4ade78a6b"
+      "recipe_sha256": "3bf8c767852635bdb0653f4afdfdcb5e61cb88ec8e88d5510328aba4ade78a6b",
+      "checkout_resolved_commit": "11d5960a326750d5838078e36cf38b85af677262",
+      "checkout_pin_evidence": "Every direct standalone historical job log reports this resolved actions/checkout@v4 SHA; the official v4 ref was independently verified to resolve to the same backport commit at INT03 preparation."
     },
     "int01d": {
       "commit": "63a6979c226613bc311cd63ddb8655c08b948efd",
@@ -4139,7 +5174,16 @@
             36
           ]
         }
-      ]
+      ],
+      "checkout_resolved_commit": "11d5960a326750d5838078e36cf38b85af677262",
+      "checkout_pin_evidence": "Every direct standalone historical job log reports this resolved actions/checkout@v4 SHA; the official v4 ref was independently verified to resolve to the same backport commit at INT03 preparation."
     }
+  },
+  "candidate_source_tree": "22fcad314be613ac07479a3e9d47bb9e4ebf8f37",
+  "current_checkout": {
+    "action_sha": "11d5960a326750d5838078e36cf38b85af677262",
+    "official_ref": "v4",
+    "persist_credentials": false,
+    "note": "Exact official v4 backport commit and all 44 historical direct job logs match. Disabling persisted credentials changes no offline build/test inputs; if any profile/recipe evidence differs rerun affected standalone."
   }
 }

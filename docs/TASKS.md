@@ -1,6 +1,6 @@
 # LedgerForge task catalog and dependency graph
 
-**Planning baseline:** `4f5551c08531c09c63eac600c36231b1865b700f` (foundation only). Owners D1–D3, reviewers R1–R2 and planner P are roles, not names. Current dispatch snapshot: 2026-12-26 15:35 UTC (final feature/evidence review, before final native integration CI). LedgerForge is public by explicit owner authorization; original code redistribution license not chosen; main remains foundation unless root separately authorizes merge. Older status/evidence tables below are explicitly historical as of their former snapshots. Root assigns work and integrates; see [WORKFLOW.md](WORKFLOW.md).
+**Planning baseline:** `4f5551c08531c09c63eac600c36231b1865b700f` (foundation only). Owners D1–D3, reviewers R1–R2 and planner P are roles, not names. Final integration snapshot: 2026-12-26 15:54 UTC. LedgerForge is public by explicit owner authorization; original code redistribution license not chosen. Main contains the reviewed final revision. Older status/evidence tables below are explicitly historical as of their former snapshots. Root assigns work and integrates; see [WORKFLOW.md](WORKFLOW.md).
 
 Normative requirements: [ARCHITECTURE.md](ARCHITECTURE.md), [PROTOCOL.md](PROTOCOL.md), [DURABILITY.md](DURABILITY.md), [VALIDATION.md](VALIDATION.md). Clarifications below resolve assignment boundaries, not authorize silent changes to normative docs. Where a clarification may change public semantics, P files a reviewed contract correction before release.
 
@@ -36,25 +36,31 @@ Priority P0 = money, storage, lifecycle correctness/release blocker; P1 = concur
 | LF-INT-03A | P0 | INT-02, M2-08B, M3-02B | D2 | S | INTEGRATED | Native crash/group/worker intermediate integration |
 | LF-M3-03 | P0 | M3-02B | D3 | S | INTEGRATED | Linearizable reader facade and shutdown races |
 | LF-M3-04A | P0 | M2-08B, M3-03 | D3 | M | INTEGRATED | Actual concurrent group process-kill/reopen |
-| LF-M3-04B | P0 | M3-03, M3-04A | D3 | M | VERIFIED | Multi-producer independent reference/stress gate |
-| LF-INT-03 | P0 | INT-03A, M3-03, M3-04A, M3-04B | Root | S | IN_PROGRESS | Complete concurrent engine integration |
+| LF-M3-04B | P0 | M3-03, M3-04A | D3 | M | INTEGRATED | Multi-producer independent reference/stress gate |
+| LF-INT-03 | P0 | INT-03A, M3-03, M3-04A, M3-04B | Root | S | INTEGRATED | Complete concurrent engine integration |
 | LF-M4-01 | P1 | M1-02B | D2 | M | INTEGRATED | Reviewed bounded loopback HTTP transport |
 | LF-M4-02 | P1 | M4-01, INT-03 | D2 | M | INTEGRATED | Wire HTTP to actual concurrent engine |
-| LF-M4-03 | P1 | M1-02B, M2-07 | D2 | S | VERIFIED | CLI client and portable demo |
-| LF-M4-05 | P1 | M4-02, M4-03 | D2 | S | VERIFIED | HTTP client retained identity |
-| LF-M4-04 | P0 | M4-02, M4-03, M4-05 | D3 | S | VERIFIED | Real transport E2E/lost response gate |
-| LF-INT-04 | P1 | M4-04 | Root | S | IN_PROGRESS | Delivery integration |
+| LF-M4-03 | P1 | M1-02B, M2-07 | D2 | S | INTEGRATED | CLI client and portable demo |
+| LF-M4-05 | P1 | M4-02, M4-03 | D2 | S | INTEGRATED | HTTP client retained identity |
+| LF-M4-04 | P0 | M4-02, M4-03, M4-05 | D3 | S | INTEGRATED | Real transport E2E/lost response gate |
+| LF-INT-04 | P1 | M4-04 | Root | S | INTEGRATED | Delivery integration |
 | LF-M5-01 | P2 | M1-01, M1-02B | D1 | S | INTEGRATED | Seeded workload and latency collector |
 | LF-M5-02 | P2 | M5-01, INT-03 | D1 | M | INTEGRATED | SQLite WAL+FULL reference baseline |
-| LF-M5-03 | P2 | M5-01, M5-02, M3-02A | D1 | M | VERIFIED | Ledger benchmark runner |
-| LF-M5-04 | P2 | M5-02, M5-03 | D1 | S | VERIFIED | Fair paired measurements/raw evidence |
-| LF-M5-05 | P0 | INT-04, M5-04 | D1 | S | IN_PROGRESS | Verified demo/report/limitations |
+| LF-M5-03 | P2 | M5-01, M5-02, M3-02A | D1 | M | INTEGRATED | Ledger benchmark runner |
+| LF-M5-04 | P2 | M5-02, M5-03 | D1 | S | INTEGRATED | Fair paired measurements/raw evidence |
+| LF-M5-05 | P0 | INT-04, M5-04 | D1 | S | INTEGRATED | Verified demo/report/limitations |
 | LF-CI-01 | P1 | INT-03A | Root-assigned next free developer | S | INTEGRATED | Routine aggregate-only CI plus focused manual standalone |
-| LF-INT-05 | P0 | M5-05, CI-01 | Root + R1/R2 | S | IN_PROGRESS | Final independent audit, complete native release gates |
+| LF-INT-05 | P0 | M5-05, CI-01 | Root + R1/R2 | S | INTEGRATED | Final independent audit, complete native release gates |
 
 `LF-` prefix omitted in dependency cells only for readability. M0 means exact planning baseline plus verified current foundation build; integration tasks do not allow bypassing constituent reviews. M1 and M2 are intentionally parallel after design freeze; M3 queue and M4 transport preparation, M5 workload generation may proceed before full previous milestone integration when their explicit deps are met.
 
-## Latest exact integration and release gate
+## Final integration result
+
+- [Merged PR #5](https://github.com/timspam556-debug/LedgerForge/pull/5) preserved reviewed feature ancestry at `4d5728529b09f07966ddd79deb0b22eaa62d72ca`, tree `47fabd40f593b6c9b1a8057fd3e9572759b70455`; main advanced to exactly that tested commit.
+- [Final integration CI](https://github.com/timspam556-debug/LedgerForge/actions/runs/51969916472) and [automatic main CI](https://github.com/timspam556-debug/LedgerForge/actions/runs/51970667423) passed 4/4 aggregate profiles each: 88 Linux / 87 Windows named entries, 350 executions per workflow. No automatic standalone repeats. The earlier statuses in the snapshots below are historical.
+- Educational MVP gate passed; no production or hardware-power-loss guarantee.
+
+## Historical final-candidate evidence (15:35 UTC, before merge)
 
 - Exact compact integration #5 `e70d681dcb5fb9e40f8306e11c47f86b9f2e7a1f`, tree `cf2860771382a7cccc81dd20c2908f1f93243a8b`, actual routine native run `51965836125`, 4/4 aggregate profiles PASS (82 Windows and 83 Linux unique named CTest entries; 330 executions). Linux extra test is intentional native SQLite recovery data-barrier coverage; Windows parity is covered, not claimed equivalent instrumentation.
 - Reduced routine CI published in `fde7051830feb451cc2b5f4d8b0753e7151330c8`. Explicit manual line-reader run `51966922291` verified native four profiles 1/1 each, selector PASS and aggregate skipped; same registered workflow route works. Final routine four aggregate profiles are required. Manual all-components is available but not automatically required: owner explicitly requested avoiding hundreds of repeated standalone executions; focused standalone only for a concrete build/configuration concern. No claim that every standalone was rebuilt on final Windows source.

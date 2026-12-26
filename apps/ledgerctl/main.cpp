@@ -1,4 +1,5 @@
 #include "request_file.hpp"
+#include "http/http_client.hpp"
 
 #include <csignal>
 #include <filesystem>
@@ -20,7 +21,9 @@ void usage() noexcept {
     std::cerr << "usage: ledgerctl prepare-create --account <id> --out <newfile> [--request-id <32 lowercase hex>]\n"
                  "       ledgerctl prepare-transfer --from <id> --to <id> --amount <units> --out <newfile> [--request-id <32 lowercase hex>]\n"
                  "       ledgerctl emit --request-file <file>\n"
-                 "       ledgerctl outcome --request-file <file>\n";
+                 "       ledgerctl outcome --request-file <file>\n"
+                 "       ledgerctl send-http --request-file <file> --port <1..65535>\n"
+                 "       ledgerctl outcome-http --request-file <file> --port <1..65535>\n";
 }
 
 bool configure_output() {
@@ -75,6 +78,9 @@ int run(int argc, Char** argv) {
     const bool transfer = matches(argv[1], "prepare-transfer");
     const bool emit = matches(argv[1], "emit");
     const bool outcome = matches(argv[1], "outcome");
+    const bool send_http = matches(argv[1], "send-http");
+    const bool outcome_http = matches(argv[1], "outcome-http");
+    const bool http = send_http || outcome_http;
     if (!configure_output()) {
         std::cerr << "ledgerctl: cannot configure binary output\n";
         return 1;
@@ -130,14 +136,34 @@ int run(int argc, Char** argv) {
         }
     }
 
-    if ((!emit && !outcome) || argc != 4 || !matches(argv[2], "--request-file") ||
+    if ((!emit && !outcome && !http) || argc != (http ? 6 : 4) || !matches(argv[2], "--request-file") ||
         View(argv[3]).empty()) {
         usage(); return 2;
+    }
+    std::uint16_t port = 0;
+    if (http) {
+        const auto value = number(argv[5]);
+        if (!matches(argv[4], "--port") || !value || *value == 0 || *value > 65535) {
+            usage(); return 2;
+        }
+        port = static_cast<std::uint16_t>(*value);
     }
     try {
         storage::DirectorySyncResult sync{};
         const auto retained = client::load_request(std::filesystem::path(argv[3]), sync);
         namespace_caveat(sync);
+        if (http) {
+            const auto response = client::send_http(retained, port, outcome_http);
+            if (response.kind == client::HttpResultKind::unknown) {
+                std::cerr << "ledgerctl: UNKNOWN; retained file unchanged, retry only the same file and request ID\n";
+                return 4;
+            }
+            if (!output(response.json_line)) {
+                std::cerr << "ledgerctl: response output failed; retained file unchanged, retry only the same file\n";
+                return 4;
+            }
+            return response.kind == client::HttpResultKind::verified_refusal ? 3 : 0;
+        }
         const auto line = emit ? retained.line : client::outcome_line(retained.mutation.request_id);
         if (!output(line)) {
             // The caller may pipe stdout to a host; output failure does not

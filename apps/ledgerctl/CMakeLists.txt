@@ -16,8 +16,21 @@ target_compile_features(ledgerforge_request_file PUBLIC cxx_std_20)
 if(WIN32)
     target_link_libraries(ledgerforge_request_file PRIVATE bcrypt)
 endif()
+find_package(Threads REQUIRED)
+add_library(ledgerforge_http_client STATIC http/http_client.cpp)
+target_link_libraries(ledgerforge_http_client PUBLIC ledgerforge_request_file PRIVATE Threads::Threads)
+target_include_directories(ledgerforge_http_client SYSTEM PRIVATE
+    "${ledgerforge_client_root}/third_party/cpp-httplib"
+    "${ledgerforge_client_root}/third_party/nlohmann")
+target_compile_definitions(ledgerforge_http_client PRIVATE
+    CPPHTTPLIB_MAX_LINE_LENGTH=512 CPPHTTPLIB_HEADER_MAX_LENGTH=512
+    CPPHTTPLIB_RESPONSE_HEADER_MAX_LENGTH=512 CPPHTTPLIB_HEADER_MAX_COUNT=16
+    CPPHTTPLIB_INTERIM_RESPONSE_MAX_COUNT=0 CPPHTTPLIB_EXPECT_100_THRESHOLD=0)
+if(WIN32)
+    target_link_libraries(ledgerforge_http_client PRIVATE ws2_32)
+endif()
 add_executable(ledgerctl main.cpp)
-target_link_libraries(ledgerctl PRIVATE ledgerforge_request_file)
+target_link_libraries(ledgerctl PRIVATE ledgerforge_http_client)
 if(MINGW)
     target_link_options(ledgerctl PRIVATE -municode)
 endif()
@@ -30,6 +43,7 @@ function(ledgerforge_client_warnings target)
     endif()
 endfunction()
 ledgerforge_client_warnings(ledgerforge_request_file)
+ledgerforge_client_warnings(ledgerforge_http_client)
 ledgerforge_client_warnings(ledgerctl)
 if(BUILD_TESTING)
     if(NOT TARGET ledgerd)
@@ -58,4 +72,17 @@ if(BUILD_TESTING)
         COMMAND "${Python3_EXECUTABLE}" "${ledgerforge_client_root}/tests/integration/client/test_retained.py"
                 "$<TARGET_FILE:ledgerctl>" "$<TARGET_FILE:ledgerd>")
     set_tests_properties(client.retained_file_demo PROPERTIES TIMEOUT 90)
+    if(NOT TARGET ledgerhttp)
+        # Standalone client requires an actual host binary, not a second
+        # registration of the engine/HTTP host test suites.
+        function(ledgerforge_client_fixture_host)
+            set(BUILD_TESTING OFF)
+            add_subdirectory("${ledgerforge_client_root}/apps/ledgerhttp" http_host_dependency)
+        endfunction()
+        ledgerforge_client_fixture_host()
+    endif()
+    add_test(NAME client.http_retained_id
+        COMMAND "${Python3_EXECUTABLE}" "${ledgerforge_client_root}/tests/integration/http_client/test_http_client.py"
+                "$<TARGET_FILE:ledgerctl>" "$<TARGET_FILE:ledgerd>" "$<TARGET_FILE:ledgerhttp>")
+    set_tests_properties(client.http_retained_id PROPERTIES TIMEOUT 90)
 endif()

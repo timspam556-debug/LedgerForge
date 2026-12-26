@@ -6,9 +6,11 @@ LedgerForge is a single-node educational double-entry ledger for simulated money
 
 > **Educational MVP, not production-ready.** The reviewed implementation is available on `main`. [PR #5](https://github.com/timspam556-debug/LedgerForge/pull/5) merged commit [4d572852](https://github.com/timspam556-debug/LedgerForge/commit/4d5728529b09f07966ddd79deb0b22eaa62d72ca); its [native main CI](https://github.com/timspam556-debug/LedgerForge/actions/runs/51970667423) passed on Linux and Windows (Debug and Release). Do not use for real funds or financial records.
 
-## Why this project exists
+## Engineering highlights
 
-A server may durably commit a transfer and then crash or disconnect before the client receives an answer. Retrying with a new request ID could duplicate the debit. LedgerForge persists the original operation and its terminal outcome; retrying the same ID and exact payload returns the original commit sequence without applying it again.
+- **Safe retries across client and server failures.** A lost reply does not tell the client whether a debit committed. [`ledgerctl` retains and syncs the request file before dispatch](apps/ledgerctl/request_file.cpp); the [ledger records the exact payload and terminal outcome](src/domain/ledger.cpp), including business refusals. Same ID and payload replay the original receipt; a changed payload yields `ID_CONFLICT`. In the [lost-reply recovery test](docs/DURABILITY.md#verified-recovery-walkthrough), a transfer of 25 is applied once even after the HTTP process is killed and the client retries. Retrying with a new ID is not safe.
+- **Durable visibility and fail-closed recovery.** The [single writer stages decisions behind the state gate, appends frames and syncs before releasing results](src/engine/concurrent/concurrent_ledger.cpp). On uncertain I/O it stops serving; [recovery](src/storage/recovery/recovery.cpp) revalidates the sequence, checksums and domain decisions, truncating only a provably incomplete canonical tail. [Process-kill and injected-failure tests](docs/DURABILITY.md#verified-recovery-walkthrough) cover these boundaries; they are not physical power-cut tests.
+- **Bounded group commit, measured rather than assumed.** [Admission counts queued and in-flight work](src/engine/queue/admission_queue.cpp); each nonempty group shares one persistence barrier, and abandoning a writer-owned job does not imply rollback. At group cap 32, the [paired SQLite WAL+FULL experiment](benchmarks/README.md) measured a median 6,553 mixed attempts/s (579 fresh applied transfers/s) versus 5,081 attempts/s (449 fresh applied transfers/s) for SQLite. These are three repetitions of a synthetic single-caller workload per backend on a shared host, not production throughput.
 
 ## Architecture and invariants
 

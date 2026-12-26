@@ -38,7 +38,7 @@ jobs:
         run: cmake --build build --config ${{ matrix.build_type }} --parallel
       - name: Verify CTest registration
         env:
-          EXPECTED_TESTS: foundation_smoke domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native
+          EXPECTED_TESTS: foundation_smoke domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native admission_queue_unit admission_queue_allocation
         run: >-
           ctest --test-dir build -C ${{ matrix.build_type }} --show-only=json-v1 |
           python -c "import json, os, sys;
@@ -66,6 +66,12 @@ jobs:
           - name: durable-file
             path: src/storage/platform
             tests: durable_file_native
+          - name: file-ops
+            path: src/storage/file_ops
+            tests: durable_file_native file_ops_native
+          - name: admission-queue
+            path: src/engine/queue
+            tests: domain_unit domain_property domain_allocation_failure admission_queue_unit admission_queue_allocation
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout exact commit

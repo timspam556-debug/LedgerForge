@@ -125,5 +125,27 @@
     "tests": "bench_workload_unit domain_allocation_failure domain_property domain_unit durable_file_native sqlite_baseline_parity",
     "linux_tests": "sqlite_recovery_data_barrier",
     "needs_sqlite": true
+  },
+  {
+    "name": "concurrent-property",
+    "path": "tests/property/concurrency",
+    "tests": "admission_queue_allocation admission_queue_unit concurrent.cancel concurrent.drain concurrent.failure concurrent.grace concurrent.lifecycle concurrent.producers concurrent_property domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "ledgerctl",
+    "path": "apps/ledgerctl",
+    "tests": "client.http_retained_id client.retained_file_demo domain_allocation_failure domain_property domain_unit durable_cli_streams durable_cli_subprocess durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery line_reader_unit protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "ledgerbench",
+    "path": "apps/ledgerbench",
+    "tests": "bench_paired_smoke bench_workload_unit domain_allocation_failure domain_property domain_unit durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history sqlite_baseline_parity wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream",
+    "linux_tests": "sqlite_recovery_data_barrier",
+    "needs_sqlite": true
+  },
+  {
+    "name": "cross-interface-e2e",
+    "path": "tests/integration/e2e",
+    "tests": "e2e.cross_interface"
   }
 ]

@@ -17,7 +17,7 @@ If documents disagree, stop implementation of the affected contract, describe th
 - No real funds, third-party payment providers, bank credentials, customer information, production deployment, internet-facing listener, or compliance claims.
 - Do not use secrets, local personal data, datasets, or files from unrelated repositories.
 - Do not modify the user's task bridge, ULB, global tooling, Git configuration, installed skills, or other projects.
-- Do not add a license, change visibility, publish, push, merge, delete branches, rewrite history or deploy without applicable owner authorization. Publishing this private foundation is not publishing the eventual product.
+- Do not add a license, change visibility, publish, push, merge, delete branches, rewrite history or deploy without applicable owner authorization. Public repository visibility is not release approval. Only reviewed, public-safe commits may be published; preserve pre-review candidates privately.
 
 ## Development workflow
 

@@ -43,13 +43,13 @@ and parent barriers before any output. Windows directory metadata is not
 power-loss certified. If output fails, do not infer another process observed
 nothing, and do not generate a replacement ID. Retain the file.
 
-The client emits no fictional financial result and performs no HTTP in this
-milestone. Demo only, not for real money or external deployment.
+The serial emit/outcome commands emit no fictional financial result. Demo only, not for real money or external deployment.
 
 ## Local HTTP transport
 
-With the aggregate build, initialize a new demo directory using `ledgerd init`
-as above and start `ledgerhttp serve --data-dir <directory> --port 0`.
+After completing the serial steps above, close the serial host at EOF and start
+`ledgerhttp serve --data-dir demo-ledger --port 0` on that same existing ledger.
+Do not initialize it again; a second concurrent ledger owner is rejected.
 Use the actual loopback port printed as `LISTENING 127.0.0.1:<port>`.
 Then use the already prepared request file:
 

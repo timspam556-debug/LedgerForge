@@ -1,6 +1,6 @@
 # LedgerForge task catalog and dependency graph
 
-**Planning baseline:** `4f5551c08531c09c63eac600c36231b1865b700f` (foundation only). Owners D1–D3, reviewers R1–R2 and planner P are roles, not names. State below is a point-in-time dispatch snapshot as of 2026-12-26 13:42 UTC (cloud continuation). Later agent/CI events are recorded in the next reviewed board update, not treated as contradictions of this snapshot. The previous reviewed plan is commit `75f60fc7a63a135e1966068361206342b2404851` (PR #3). All first-wave component branches are independently reviewed and published privately; first aggregate integration d6ef06f8 (CI 16/16), second d846431e (CI 24/24), and third 33f86a9a (CI 36/36) are accepted on the private integration branch only; next INT01D is under preparation. This snapshot records verified evidence at the pinned integration head and the next assigned tasks; never alter earlier reviewed PR trees. Root assigns work and integrates; see [WORKFLOW.md](WORKFLOW.md).
+**Planning baseline:** `4f5551c08531c09c63eac600c36231b1865b700f` (foundation only). Owners D1–D3, reviewers R1–R2 and planner P are roles, not names. Current dispatch snapshot as of 2026-12-26 14:48 UTC: LedgerForge is public by explicit owner authorization; original code redistribution license not chosen; main remains foundation. Public integration PR #5 head `d14efdba67728412705579cd68afc11f5572c90a`, tree `0ef2d166b4c464beb24a3e75e3c70038955b3ff4`, exact native CI run `51962093682` 32/32 success. This is the intermediate group/worker gate **LF-INT-03A**, not final LF-INT-03 reader/group-crash/property completion. The previous reviewed board commit `944613f09c6b944dc8ba8439e0c2b3f8c3550491` is preserved in history; older status/evidence tables below are explicitly historical as of their former snapshots. No main merge or release approval. Root assigns work and integrates; see [WORKFLOW.md](WORKFLOW.md).
 
 Normative requirements: [ARCHITECTURE.md](ARCHITECTURE.md), [PROTOCOL.md](PROTOCOL.md), [DURABILITY.md](DURABILITY.md), [VALIDATION.md](VALIDATION.md). Clarifications below resolve assignment boundaries, not authorize silent changes to normative docs. Where a clarification may change public semantics, P files a reviewed contract correction before release.
 
@@ -13,43 +13,70 @@ Priority P0 = money, storage, lifecycle correctness/release blocker; P1 = concur
 | LF-M1-01 | P0 | M0 | D1 | M | INTEGRATED | Domain DTO, pure decision/reducer, identity and limits |
 | LF-M2-01 | P0 | M0 | D2 | M | INTEGRATED | CRC32C and typed WAL byte codec |
 | LF-M2-02 | P0 | M0 | D3 | M | INTEGRATED | Native durable file and exclusive ownership |
-| LF-INT-01 | P0 | M1-01, M2-01, M2-02 | D2 (root-authorized integrator) | S | INTEGRATED | Integrate standalone components + aggregate CI |
-| LF-M1-02A | P0 | M1-01, INT-01 | D1 | M | INTEGRATED | Strict protocol codec and pinned JSON dependency |
-| LF-M1-02B | P0 | M1-02A | D1 | S | VERIFIED | Bounded JSON-lines non-durable CLI demo |
-| LF-M2-03A | P0 | M2-02, INT-01 | D3 | S | INTEGRATED | Native forwarding FileOps seam |
-| LF-INT-01B | P0 | INT-01, M2-03A, M3-01 | D2 (root-authorized integrator) | S | INTEGRATED | Import reviewed FileOps and queue, native CI matrix |
-| LF-M2-03B | P0 | M2-01, M2-02, M2-03A, INT-01B | D3 | M | INTEGRATED | WAL file lifecycle and append primitive |
-| LF-INT-01C | P0 | INT-01B, M1-02A, M2-03B, M2-06 | D2 (root-authorized integrator) | S | INTEGRATED | Protocol, journal, fault adapter native integration |
-| LF-M2-04A | P0 | M1-01, M2-03B | D3 | M | VERIFIED | Strict native startup scanner and semantic replay |
-| LF-INT-01D | P0 | INT-01C, M1-02B, M2-04A | D2 (root-authorized integrator) | S | IN_PROGRESS | Memory CLI, scanner and evidence-bounded native matrix |
-| LF-M2-04B | P0 | M2-04A, M2-06, INT-01D | D3 | S | VERIFIED | Actual scanner fault-recovery gate |
-| LF-M2-05 | P0 | M1-01, M2-03B, M2-04B, M2-06 | D1 | M | VERIFIED | Synchronous durable command coordinator |
+| LF-INT-01 | P0 | M1-01, M2-01, M2-02 | D2 | S | INTEGRATED | First-wave standalone plus aggregate |
+| LF-M1-02A | P0 | M1-01, INT-01 | D1 | M | INTEGRATED | Strict protocol codec and pinned JSON |
+| LF-M1-02B | P0 | M1-02A | D1 | S | INTEGRATED | Bounded non-durable memory CLI |
+| LF-M2-03A | P0 | M2-02, INT-01 | D3 | S | INTEGRATED | Native FileOps seam |
+| LF-INT-01B | P0 | INT-01, M2-03A, M3-01 | D2 | S | INTEGRATED | FileOps and queue integration |
+| LF-M2-03B | P0 | M2-01, M2-02, M2-03A, INT-01B | D3 | M | INTEGRATED | WAL lifecycle and append |
+| LF-INT-01C | P0 | INT-01B, M1-02A, M2-03B, M2-06 | D2 | S | INTEGRATED | Protocol, journal and fault adapter |
+| LF-M2-04A | P0 | M1-01, M2-03B | D3 | M | INTEGRATED | Strict native scanner and semantic replay |
+| LF-INT-01D | P0 | INT-01C, M1-02B, M2-04A | D2 | S | INTEGRATED | Memory CLI and scanner integration |
+| LF-M2-04B | P0 | M2-04A, M2-06, INT-01D | D3 | S | INTEGRATED | Actual scanner fault recovery |
+| LF-M2-05 | P0 | M1-01, M2-03B, M2-04B, M2-06 | D1 | M | INTEGRATED | Serial durable coordinator |
 | LF-M2-06 | P0 | M2-03A, INT-01B | D2 | S | INTEGRATED | Test-only deterministic fault boundary |
-| LF-M2-07 | P0 | M1-02B, M2-05 | D1 | S | READY* | Durable CLI host and explicit init/open |
-| LF-M2-09 | P0 | M2-04B, M2-05, M2-06 | D3 or root-reassigned | S | READY* | Integrated serial fail-stop fault gate |
-| LF-INT-02 | P0 | M2-04B, M2-05, M2-06, M2-07, M2-09 | Root | S | BLOCKED | Integrated recovery and serial durable gate |
-| LF-M2-08 | P0 | INT-02 | D3 | M | BLOCKED | Native child-process crash harness |
-| LF-M3-01 | P1 | M1-01, INT-01 | D1 | S | INTEGRATED | Bounded admission queue and ownership |
-| LF-M3-02 | P0 | M2-05, M2-06, M3-01, INT-02 | D2 | M | BLOCKED | Single writer batched durability and staged duplicate logic |
-| LF-M3-03 | P0 | M3-02 | D1 | M | BLOCKED | Linearizable reads, shutdown and cancellation lifecycle |
-| LF-M3-04 | P0 | M2-08, M3-03 | D3 | M | BLOCKED | Concurrent consistency + crash group gate |
-| LF-INT-03 | P0 | M3-04 | Root | S | BLOCKED | Aggregate sanitizers/CI, engine gate |
-| LF-M4-01 | P1 | M1-02B | D3 | S | BLOCKED | Loopback HTTP library choice & bounded transport skeleton |
-| LF-M4-02 | P1 | M4-01, INT-03 | D1 | M | BLOCKED | Wire HTTP to same engine, bounded lifecycle |
-| LF-M4-03 | P1 | M1-02B, M2-07 | D2 | S | BLOCKED | CLI client and portable demo commands |
-| LF-M4-05 | P1 | M4-02, M4-03 | D2 | S | BLOCKED | HTTP client with retained identity |
-| LF-M4-04 | P0 | M4-02, M4-03, M4-05 | D3 | S | BLOCKED | E2E lost-response, malformed request and loopback tests |
-| LF-INT-04 | P1 | M4-04 | Root | S | BLOCKED | Aggregate delivery and native CI gate |
-| LF-M5-01 | P2 | M1-01, M1-02B | D2 | S | BLOCKED | Seeded workload generator and percentile collector |
-| LF-M5-02 | P2 | M5-01, INT-03 | D1 | M | BLOCKED | SQLite reference runner with parity |
-| LF-M5-03 | P2 | M5-01, M4-03, INT-04 | D3 | M | BLOCKED | Ledger benchmark executable |
-| LF-M5-04 | P2 | M5-02, M5-03 | D2 | S | BLOCKED | Fair paired measurements and raw evidence |
-| LF-M5-05 | P0 | INT-04, M5-04 | D1 | S | BLOCKED | Verified demo docs, report, release limitations |
-| LF-INT-05 | P0 | M5-05 | Root + R1/R2 | S | BLOCKED | Final independent audit and release readiness |
+| LF-M2-07 | P0 | M1-02B, M2-05 | D1 | S | INTEGRATED | Durable CLI host |
+| LF-M2-09 | P0 | M2-04B, M2-05, M2-06 | D3 | S | INTEGRATED | Actual serial fail-stop gate |
+| LF-INT-02 | P0 | M2-04B, M2-05, M2-06, M2-07, M2-09 | Root | S | INTEGRATED via INT-03A | Serial gate; original CI allocation failure superseded |
+| LF-M2-08A | P0 | INT-02 | D1 | S | INTEGRATED | Deterministic native child-process crash |
+| LF-M2-08B | P0 | M2-08A | D1 | S | INTEGRATED | Seeded random serial crash and model |
+| LF-M3-01 | P1 | M1-01, INT-01 | D1 | S | INTEGRATED | Bounded queue and leases |
+| LF-M3-02A | P0 | M2-05, M2-06, INT-02 | D3 | M | INTEGRATED | Single-caller bounded FIFO group commit |
+| LF-M3-02B | P0 | M3-02A, M3-01 | D3 | M | INTEGRATED | Single writer runtime with safe lifetime |
+| LF-INT-03A | P0 | INT-02, M2-08B, M3-02B | D2 | S | INTEGRATED | Native crash/group/worker intermediate integration |
+| LF-M3-03 | P0 | M3-02B | D3 | S | VERIFIED | Linearizable reader facade and shutdown races |
+| LF-M3-04A | P0 | M2-08B, M3-03 | D3 | M | REVIEW* | Actual concurrent group process-kill/reopen |
+| LF-M3-04B | P0 | M3-03, M3-04A | D3 | M | BLOCKED | Multi-producer independent reference/stress gate |
+| LF-INT-03 | P0 | INT-03A, M3-03, M3-04A, M3-04B | Root | S | BLOCKED | Complete concurrent engine integration |
+| LF-M4-01 | P1 | M1-02B | D2 | M | VERIFIED | Reviewed bounded loopback HTTP transport |
+| LF-M4-02 | P1 | M4-01, INT-03 | D2 | M | IN_PROGRESS* | Wire HTTP to actual concurrent engine |
+| LF-M4-03 | P1 | M1-02B, M2-07 | D2 | S | READY | CLI client and portable demo |
+| LF-M4-05 | P1 | M4-02, M4-03 | D2 | S | BLOCKED | HTTP client retained identity |
+| LF-M4-04 | P0 | M4-02, M4-03, M4-05 | D3 | S | BLOCKED | Real transport E2E/lost response gate |
+| LF-INT-04 | P1 | M4-04 | Root | S | BLOCKED | Delivery integration |
+| LF-M5-01 | P2 | M1-01, M1-02B | D1 | S | VERIFIED | Seeded workload and latency collector |
+| LF-M5-02 | P2 | M5-01, INT-03 | D1 | M | REVIEW* | SQLite WAL+FULL reference baseline |
+| LF-M5-03 | P2 | M5-01, M4-03, INT-04 | D3 | M | BLOCKED | Ledger benchmark runner |
+| LF-M5-04 | P2 | M5-02, M5-03 | D2 | S | BLOCKED | Fair paired measurements/raw evidence |
+| LF-M5-05 | P0 | INT-04, M5-04 | D1 | S | BLOCKED | Verified demo/report/limitations |
+| LF-CI-01 | P1 | INT-03A | Root-assigned next free developer | S | REVIEW | Routine aggregate-only CI plus focused manual standalone |
+| LF-INT-05 | P0 | M5-05, CI-01 | Root + R1/R2 | S | BLOCKED | Final independent audit, complete native release gates |
 
 `LF-` prefix omitted in dependency cells only for readability. M0 means exact planning baseline plus verified current foundation build; integration tasks do not allow bypassing constituent reviews. M1 and M2 are intentionally parallel after design freeze; M3 queue and M4 transport preparation, M5 workload generation may proceed before full previous milestone integration when their explicit deps are met.
 
-## Dispatch snapshot
+## Current verification and dispatch (14:48 UTC)
+
+The intermediate integration is genuinely native CI green; it is not the final product claim. Previous INT01D `63a6979c226613bc311cd63ddb8655c08b948efd` run `51956693767`: 16/16 jobs, 352 actual executions including 92 fail-closed Windows fallback repeats. INT02 `86cf12806c029726c49c28f2a201ede8534e7c30`, tree `bc6822093d26dd83fc3960939e952d7ada3a3cf2`: all20 original GitHub jobs failed before runner allocation, later single exact Linux Debug aggregate succeeded (job `160653164183`); independent native Windows MinGW GCC16.2.0/CMake4.4.2 Debug/Release 49/49 each (98 total) and Linux direct 49/49 each were verified. Do not claim original INT02 official MSVC run green. Its full component coverage is superseded by exact INT03A selected native CI, which included changed/unverified serial/CLI/recovery fault closures.
+
+| Task | Exact reviewed commit | Actual evidence and state |
+|---|---|---|
+| M2-07 | #15 `e2ae5963f75aefac001df6f48c7ccb03bad696f2` | Native durable CLI, startup diagnostics correction both reviewers PASS; integrated via INT03A. |
+| M2-09 | #16 `1d1d7c6f9dda0d2f90c350fa638dc79f0fd41b96` | Actual native serial failures/unknown outcome/zero-I/O gates, both PASS; integrated via INT03A. |
+| M2-08A | #17 `e8e1ee3f5bfa37a5f0e588ec7322c90093f1b03f` | 18 actual deterministic external kill scenarios per local configuration; both PASS; integrated INT03A. |
+| M2-08B | #19 `cf51f27e4f956d16b84f05c2e9eae359b1fa608a` | 36 actual seeded process-kill scenarios per local configuration, model/reopen same IDs; both PASS; integrated INT03A. |
+| M3-02A | #18 `27120501bb2e9b76690b71be8cf651108a3234f5` | Shared serial/group path, one write/flush, native mixed/failure tests, R1 3,149 independent jobs/100 groups; both PASS; integrated INT03A. |
+| M3-02B | #20 `73fe136f495e20562e66ed1ef8c4e00d70aa78e1` | Actual single worker/queue/lifecycle tests, native 20/20 per local config, TSan and independent races; integrated INT03A. |
+| INT-03A | #5 `d14efdba67728412705579cd68afc11f5572c90a` | Exact 32/32 native jobs run51962093682; **62 distinct registered aggregate CTest entries**, 248 aggregate executions across four configurations; 912 standalone repetitions (seven explicit component builds across four configurations), total1160 executions, not 1160 distinct scenarios. All11 unchanged historic closures reused without fallback. Native MSVC/Linux Debug/Release accepted. Current user prefers only routine aggregate profiles and focused manual standalone when justified; see CI-01. |
+| M3-03 | #23 `0d036d62d3f884cc14c586ddaa34d047c8bb07da` | Both reviewers PASS, actual reader gate/new5 cases per local mode, TSan; not yet integrated. |
+| M4-01 | #21 `400689c19ffbbfc716ff61a9bb476c89c54b5716` | Pinned cpp-httplib MIT, raw socket6/6 per local mode, both PASS. Transport skeleton only, no ledger host acceptance. |
+| M5-01 | #22 `383fbb39cd2ac86d6b62d108d4e71e22762359d2` | Both PASS, independent seeded workload/model/collector including sequence uniqueness; no performance measurement. |
+| M3-04A | exact #23 + #19 helper union | D3 local exact group crash candidate in dual review, actual mixed target after warmup sync barrier. |
+| M4-02 | exact INT03A + #21 + #23 union | D2 reviewed preflight, actual concurrent HTTP bridge/host; final INT03 gate required before accepted product integration. |
+| M5-02 | exact #22 + reviewed platform/serial deps | D1 local exact SQLite candidate in dual review (R2 PASS; R1 pending), official pinned SQLite3.55.0 source and actual FULL/WAL semantics; no fabricated benchmark. |
+
+`IN_PROGRESS*` records explicitly reviewed frozen-base exceptions before the full upstream gate, not permission to integrate unfinished dependencies. No unreviewed Git uploads to the now-public repository. Candidate checkpoint local/private Library only; exact reviewed commit before public PR. The historical dispatch records below are retained for auditability and should not be read as the current status.
+
+## Historical dispatch snapshot (through 13:42 UTC)
 
 Verified via GitHub private repo and independent reviewers. The four initial PRs remain historical reviewed sources incorporated into private integration branch PR #5; main remains foundation as of snapshot. Every PR workflow run listed below succeeded but is named C++ foundation CI; its smoke-only workflow is not evidence that new component tests ran natively in GitHub CI.
 
@@ -184,29 +211,41 @@ D3 or root-reassigned owner; `tests/integration/serial_fault_gate/**`, standalon
 ### LF-INT-02 — serial durable integration gate
 Root, shared root CMake integration, independent R1/R2 verify exact aggregate commit. Native CTest unit/integration suites run serial durable CLI, domain/replay/fault behavior including actual LF-M2-09 fail-stop evidence. Mock adapter tests alone are insufficient. Any failure fixes on affected branch independent review. No durable claim beyond OS flush contract. Native Debug and Release both execute newly registered CTest suites (verify test names/counts; smoke only is insufficient).
 
-### LF-M2-08 — process-kill harness
-D3; `tests/crash/serial/**`, `tests/support/process/**`. Parent tracks observed complete acknowledgments; child process killed abruptly at scripted boundaries (test-only harness, no public API), reopen actual WAL. Compare all acknowledged terminal results and balances, complete unacknowledged prefix allowed, repeated logical IDs converge exactly once. Native Linux SIGKILL and Windows TerminateProcess. Mandatory deterministic parent-controlled barriers before append; after actual native partial header, payload or trailer writes; after complete record append and before sync; after sync; after publication; before response and after observed response. Test-only fixture/host hooks wrap actual native file writes and synchronization; parent kills paused child rather than calling graceful shutdown; no production flag. The parent records observed acknowledgments before kill and verifies all on reopen. Repeated seeded random schedules across the same boundaries; preserve exact seed and event trace. Split into focused subtasks if implementation exceeds a single reviewable change, but LF-M2-08 cannot pass until every listed boundary is proved. Distinguish process-kill from power cut; don't require no unacknowledged commits. Preserve seed/report, no production dirs.
+### LF-M2-08A — deterministic process-kill harness
+D1; `tests/crash/serial/**`, `tests/support/process/**`. Actual production ledgerd prior acknowledgments, test-only child real locked NativeFileOps/Journal/SerialLedger, explicit positive barriers at nine process boundaries: before write, native partial header/payload/trailer, full record/before sync, after native sync, after submit/before serialization, before response, after actual response. Parent external abrupt SIGKILL or TerminateProcess and bounded IPC, exact physical bytes and actual production reopen, same ID and exact prior receipt/balance/supply/seq; never claim arbitrary power-loss proof. Partial physical tail repaired; complete unacknowledged prefix may be present; synced/ack result must replay.
+
+### LF-M2-08B — seeded random serial process-kill schedule
+D1, same test-only scope, original deterministic child and helper unchanged. Separate generalized child and independent integer model, two fixed seeds × nine boundaries × two target outcomes = 36 shuffled real external kills; vary preceding history and cut offset where relevant. Exact raw bytes/control and actual restart, all prior receipts, same ID retry twice and conflict no extra records, sticky rejection after later conditions change. Native CI integrated INT03A; no hardware power claim.
 
 ### LF-M3-01 — bounded admission queue
 D1; `include/ledgerforge/engine/admission_queue.hpp`, `src/engine/queue/**`, `tests/unit/admission_queue/**`; standalone `ledgerforge_admission_queue` target. Cloud exception pinned to reviewed domain head and canonical `Mutation`/`Decision` API. Typed queue design: `QueueLimits{max_queued=1024,max_in_flight=64,max_outstanding=1024}` bounds **combined queued+leased jobs** including payload/promise storage, validated hard ceilings 65,536 outstanding and 1,024 in-flight. Allocate only after reservation; release on exception. `try_submit(domain::Mutation)` returns admission status OK with one future (enqueue, not terminal), BUSY or UNAVAILABLE/INVALID_REQUEST with no admitted effect; shape prevalidate. Move-owned immutable FIFO jobs and one promise, no unbounded wait for capacity. `try_pop/wait_pop/wait_pop_until` or equivalent bounded dequeue with condition variables and max total job/in-flight limit (including duplicates). Move-only completion lease owns immutable job and shared queue state; complete with typed response only from writer after future durable barrier; cancellation only for never-dequeued job (`cancelled_no_effect`); dequeued abandonment resolves explicitly as unknown, never rollback. Slot release exactly once at completion/cancellation/abandon; dropping caller-held future does not free capacity. Do not invoke user continuations under mutex; no dangling raw pointers or detached threads. Close admission, wake waiters, drain queued or explicit pending cancel, in-flight work may finish; no destructor racing active calls, outstanding lease lifetime safe. Tests: cap incl in-flight, concurrent producers and FIFO by admitted order, continuous duplicate pop bound, move/abandon exact-once, close after pop with dropped caller future, allocation failure immediately after reservation releases it, closed submit/wakeup, no lost completion, destructor RAII. No funds, flush or group commit in this task.
 
-### LF-M3-02 — batched single writer commit
-D2; `include/ledgerforge/engine/group_commit.hpp`, `src/engine/group_commit/**`, `tests/integration/group_commit/**`. Dequeue ordered group, max 64 fresh unique records/default <=1ms collect wait with independent bound on ALL dequeued jobs including duplicates/conflicts and in-flight promise count; stage domain decisions against earlier jobs, including duplicate/conflict depending on unstaged result. Hard caps known before writes; encode records/reserve before appending, no public state while staged. Sync once per nonempty group, never early response; all duplicates/conflicts referencing staged entries wait for barrier. No sync for duplicate-only committed group. Fail-stop latch if uncertain append/sync/exception; no readers admitted to dirty state. Test interleaved accepted/rejected/duplicate/conflicting jobs, scripted failure and event timeline, flush count by group, full caps and partial write recovery prefix.
+### LF-M3-02A — bounded atomic group commit
+D3; reviewed serial header/source and dedicated `tests/integration/serial_group/**`. Fixed GroupResult, total jobs ≤ min(64, configured journal bound), existing submit delegates singleton through same path. FIFO pure prepare against hidden staged state; fresh records pre-encoded exact cumulative byte/sequence caps; strong-guarantee per-job allocation refusal no record; one group append and one sync, no results prior barrier. Any uncertain exception poison/no group results, duplicate-only/cap-only zero native I/O. Actual native multi-frame prefix and failure/reopen tests, no state shadow.
+
+### LF-M3-02B — concurrent single writer runtime
+D3; `include/ledgerforge/engine/concurrent_ledger.hpp`, `src/engine/concurrent/**`, `tests/integration/concurrent/**`, minimal cached serial max_group_jobs accessor. Owns one SerialLedger, bounded AdmissionQueue and one worker. Fixed group job count incl aliases; first wait_pop then fixed monotonic deadline no indefinite lease wait or busy spin. Exclusive state gate around group until synced result, release before resolving leases. Fatal latch before exposing gate, active leases unknown and queued no-effect cancel, no rollback. Safe request_stop drain/cancel, serialized join, grace cancels pending not active native I/O, no detach. Actual barrier/backpressure/race/fault and TSan checks.
 
 ### LF-M3-03 — consistent reads and shutdown
-D1; `include/ledgerforge/engine/ledger_engine.hpp`, `src/engine/runtime/**`, `tests/integration/engine_runtime/**`. Wrap admission and group worker with read-only facade, shared lock and lifecycle. get_account/outcome/status expose committed snapshot sequence under lock, readers may observe before/after entire group, never partial transfer. Writer fatal latch checked under reader lock before accessing state. Stop accepting, drain queued jobs with bounded grace, join worker; a native sync may block indefinitely so never claim finite join deadline or detach/unsafe timed termination. Operator-forced OS process kill is separate abrupt case; client timeout/disconnect ambiguous, not rollback. Ensure POSIX/Windows shutdown behavior without detached threads or deadlocks. Deterministic barrier tests reader during pre-sync staging, post-ack read monotonic visibility, shutdown with pending jobs, failed flush cannot expose staged state, safe cancellation. Preserve serial coordinator as reference path or facade; no divergent ledger semantics.
+D3; same ConcurrentLedger state gate, unique lock even reads because SerialLedger invariant path may latch poison. Runtime running-only reads, legitimate invalid input no poison; unexpected reader failure latches first fatal under gate then cancels queued after unlock; worker denies poison before group even if serial object still ready. No raw state escape, native sync barrier reader waits, after successful group reads whole balances/receipts/observed sequence, fail-after-sync reader denied, actual simultaneous shutdown and admission/reopen checks. Exact #23 both reviewed, pending integration.
 
-### LF-M3-04 — concurrent consistency and group crash gate
-D3; `tests/property/concurrency/**`, `tests/crash/group/**`. Independent reference model checks terminal history sorted by seq; multi-thread hotspot transfers, mixed repeats/conflicts, reader monotonicity and checked sum. Barrier-driven pre/post-sync child kill with groups, reconcile complete confirmed decisions and unknown unconfirmed prefix. Repeat seeds, log diagnostics; TSAN Linux (separate ASan/UBSan) where supported, Windows native tests. Defect reports become tasks, not silent weakening.
+### LF-M3-04A — actual concurrent group crash/reopen
+D3; test-only `tests/crash/group/**`, existing process helper unchanged. Freeze exact #23 runtime/reader plus #19 helper. Actual native warmup group paused at sync while five target jobs admitted; release and verify actual warmup acknowledgment before target write. Target mixed applied transfer, durable rejection, replay, conflict, create = three fresh frames in one actual write and one sync. Positive marker cuts before write, within first/second frame, complete first+partial next and complete group, after native sync before group return, all futures ready/before actual response and post-response. Parent external SIGKILL or TerminateProcess, finite IPC, independent model/control bytes and production reopen; reconcile every prior acknowledgment, complete physical prefix may survive unacked, true torn tail repaired, same-ID retries give original result/no double effect; sticky rejection after funding. No hardware power claim, no production flags.
+
+### LF-M3-04B — concurrent consistency/reference stress
+D3; `tests/property/concurrency/**`. Independent reference model of terminal history sorted by seq; multi-thread hotspot transfers, mixed repeats/conflicts, reader observed_seq monotonicity and checked sum. Bounded queue/lease and shutdown outcomes accounted, independent seeds/trace. Native Windows/Linux, TSan separate ASan/UBSan where supported. Do not report a model-only test as group crash proof.
+
+### LF-INT-03A — intermediate group/worker native integration
+Exact run51962093682 passed #17–20 with INT02 base; this gate integrates serial crash, group commit and worker. It is not complete reader/group-crash/property acceptance. See current evidence.
 
 ### LF-INT-03 — complete engine integration
-Root only shared CMake/CI aggregate. Verify all P0 gates and native Linux/Windows tests, separate sanitizer jobs, real CLI and group crash evidence. Fail stop and exact outcomes required before HTTP use.
+Root only shared CMake/CI aggregate. Verify all P0 gates and native Linux/Windows tests, separate sanitizer checks, real CLI and group crash/property evidence. Requires M3-03 and both M3-04A/B. Fail-stop and exact outcomes required before actual HTTP product acceptance.
 
 ### LF-M4-01 — HTTP transport skeleton/library
-D3; `include/ledgerforge/transport/http_listener.hpp`, `src/transport/http/**`, `tests/unit/http/**`. Evaluate reviewed HTTP library (pin/license/dependency and build compatibility; R1/R2 approval before adoption), implement local listener restricted 127.0.0.1 and reject external bind, bounded 64 connections, 8 KiB request body/header, deadlines, one request per connection. No general handwritten HTTP; reject unsupported streaming/pipeline/chunked and wrong content type. Tests real loopback sockets and limits, cancellation handles, no public listener. Placeholder handler does not report implemented finances; wiring next.
+D2; `include/ledgerforge/transport/http_server.hpp`, `src/transport/http/**`, `tests/integration/http_transport/**`, official cpp-httplib v0.72.0 MIT exact vendor. Loopback IPv4 only, bounded 64 accepted/queued workers, 8KiB body and bounded header/URI/read deadlines, one request per connection close. Strict pre-routing Host/Origin/Content-Length/encoding/TE/Expect/Upgrade/method/path and malformed raw parser tests, no handwritten generic HTTP. Typed callback no fake durable results, incompatible reply/exception fatal nonsemantic close. Verified #21, pending native integration.
 
-### LF-M4-02 — HTTP to real engine
-D1; `src/transport/http_command/**`, `apps/ledgerd/http/**`, existing ledgerd entry-point/dispatch only as explicitly coordinated, `tests/integration/http_engine/**`. POST /v1/command uses identical DTO validation, engine admission/results and response mapping (200 terminal, 400 invalid/version, 503 busy/unavailable, 507 capacity, 413 oversized). Ensure disconnect/timeouts never convert unknown outcome to rollback; close sessions on fatal I/O. Native concurrent clients, valid and malformed requests, queue backpressure, shutdown and duplicate result after restart; verify no alternate funds mutation path.
+### LF-M4-02 — HTTP to real concurrent engine
+D2; `src/transport/http_command/**`, `apps/ledgerhttp/**` separate host (reuse stable ledgerd init/serve), `tests/integration/http_engine/**`. Explicit existing directory/port0..65535 only 127.0.0.1; recovery before listener. Existing typed commands, actual admission/future/reads and exact response codec; BUSY/nonterminal statuses no seq; known never-dequeued cancellation safe UNAVAILABLE, accepted timeout/abandoned/exception unknown => generic nonsemantic failure/close and fatal latch, never fake rollback/new ID. Owner-only stop flag; stop admissions then listener join then runtime shutdown, no finite native I/O join claim. Actual raw TCP, deterministic BUSY via native barrier, after-sync failure unknown/reopen, real same-ID/lost response and corruption/missing/lock startup. Frozen verified #21+#23 on INT03A may implement while final INT03 gate pending; cannot accept product integration before gates.
 
 ### LF-M4-03 — client and demonstration
 D2; `apps/ledgerctl/**`, `examples/local_demo/**`, `tests/integration/client/**`. Utility can generate/retain request IDs, send/read via JSON-lines, use exact canonical payload on retry, query outcomes. Deterministic create/fund/transfer/rejected CLI demo in temp ledger, no network external. Document invocation and results in local demo README. Do not claim HTTP support until LF-M4-05. Client never silently generates new logical ID after timeout.
@@ -221,10 +260,10 @@ D3; `tests/integration/e2e/**`. Drive real init→serve→client→kill/restart;
 Root shared CMake/CI only, exact branch aggregate native suites, both reviewers verify CLI and HTTP entrypoints with documented demo, no API exposed outside loopback. No merge on failed checks.
 
 ### LF-M5-01 — seeded workload and reporting utilities
-D2; `include/ledgerforge/bench/workload.hpp`, `src/bench/workload/**`, `tests/unit/bench/**`. Deterministic synthetic command trace with accounts/treasury funding, controlled read/write/reject/duplicate/hotspot mix; stable seeds and expected classifications. Collect latency distribution robust percentile definition, attempted/applied/terminal/error counts, per-operation results and metadata, raw CSV/JSON; unit edge tests empty/single samples, percentile monotonicity, deterministic replay, sequence. No invented measurements or performance goal.
+D1; `include/ledgerforge/bench/workload.hpp`, `src/bench/workload/**`, `tests/unit/bench/**`. Stable seeded typed trace with phase/predecessor metadata, setup/funding, mix read/write/reject/duplicate/conflict/hotspot; integer bounds and exact canonical IDs. Attempt accounting includes unknown/cancelled/blocked; fresh applied transfers separately from replay, exact nearest-rank p50/p95/p99, no duplicate sample/seq, deterministic raw output and caller-supplied metadata. Verified #22; no measured benchmark claim.
 
 ### LF-M5-02 — SQLite semantics-equivalent baseline
-D1; `benchmarks/sqlite/**`, `tests/integration/sqlite_baseline/**`. Pin/verify dependency and license; one DB transaction per same-size group, integer amounts, durable idempotency/rejection with exact canonical payload and seq. PRAGMA journal_mode=WAL, synchronous=FULL verified after opening every connection, identical workload, one writer and comparable batch policies, no unsafe comparison. Tests reference same synthetic domain trace, duplicates/conflicts/limits and rejected identity, reopen; baseline errors/flush claims accurately documented. If inability to match semantics, report mismatch and do not claim relative speed.
+D1; `benchmarks/sqlite/**`, `tests/integration/sqlite_baseline/**`. Official SQLite3.55.0 public-domain amalgamation, explicit bounded provisioning outside build, archive/C/header hashes verified, CMake requires pinned source directory, no auto network/system fallback. Actual file DB and native ownership, explicit init/no reinit/reopen, WAL+FULL checked per connection, autocheckpoint disabled during timed run, full integrity/schema/supply/receipt/seq validation outside timed. Parameterized SQL, one BEGIN IMMEDIATE/COMMIT per same-size group, integer amounts, durable idempotency/rejection exact canonical payload/seq, invalid→dedup/conflict→mutation cap→business/account cap; no shadow ledger timed path. Any unexpected SQL/commit error poison/no terminal/rollback inference. Same workload, logical caps and batch policy, disclose physical DB/WAL cap/checkpoint/close differences; capture actual SQLite compile/runtime source/version/options/VFS and byte sizes, never infer flush count. Exact #22 independent reviewed-base exception while INT03 final pending. Test full reference parity/semantic corruption/reopen/lock/limits, no relative speed claim until paired measured runs.
 
 ### LF-M5-03 — LedgerForge benchmark runner
 D3; `apps/ledgerbench/**`, `benchmarks/ledgerforge/**`, `tests/integration/bench_smoke/**`. Run same workload, batch size and producer counts, collect latency end-to-end, throughput attempts/applied, flush count, errors, disk growth, RSS (qualified platform metrics), recovery time, observed seq. Warm-up/reset separate synthetic temp dirs; tests short reproducible runs, injected failure expressed as error. Include I/O guard, no accidental writes outside test output.
@@ -235,8 +274,11 @@ D2; `benchmarks/results/**`, `benchmarks/README.md`. Same hardware/OS/filesystem
 ### LF-M5-05 — verified product demonstration and report
 D1; root README, demo instructions in `docs/DEMO.md`, `docs/RESULTS.md`; coordinate planner to avoid overlap. Summarize actual artifacts and limitations, quickstart on Linux and Windows, durable lost-response demo and benchmark reproduction. Do not assert unresolved features or production certification. Recheck all links and commands on exact code commit. No dataset, funds, credentials, or public deployment.
 
+### LF-CI-01 — reduce routine test repetition
+Root assigns next free developer; `.github/workflows/ci.yml` routine only four aggregate profiles Linux/Windows Debug/Release, exact pinned HEAD/registration and all actual CTests. Remove inactive historic standalone evidence guard from routine execution but retain previously verified evidence/guard file unchanged as archive. Existing default-registered CI workflow optional manual components input (empty aggregate, nonempty standalone only) selected by whitelist and expected test names, no heuristic/transitive repetition for ordinary source changes; directly added/edited standalone CMake entry points/direct build configurations get focused standalone once, final full standalone manual release gate once. Exact checkout SHA and persist-credentials:false/contents:read, no public secrets, self-hosted or paid runners. No distinct case removal; separate named test entries and repeated profile executions in evidence. Candidate tree `9bf04bdeaff702c0f3c9e0cef536a2a881467e50` local-only, final review before commit.
+
 ### LF-INT-05 — independent final gate
-Root + reviewers, inspect combined changes, all P0 tasks integrated and evidence complete; native Linux and Windows CI, domain/property/codec/recovery/fault/crash/concurrency/transport tests and reproducible benchmark proof. Record exact candidate commit and unresolved items. A broken or unverified requirement blocks release or must be explicitly classified as deferred non-MVP scope by root and owner; not silently declared done. No public visibility change/license/release without separate authorization.
+Root + reviewers, inspect combined changes, all P0 tasks integrated and evidence complete; native Linux and Windows aggregate CI plus explicit final full standalone manual matrix, domain/property/codec/recovery/fault/crash/concurrency/transport tests and reproducible benchmark proof. Record exact candidate commit and unresolved items. A broken or unverified requirement blocks release or must be explicitly classified as deferred non-MVP scope by root and owner; not silently declared done. No public visibility change/license/release without separate authorization.
 
 ## Planning correction records
 

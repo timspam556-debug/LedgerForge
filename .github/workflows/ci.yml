@@ -1,4 +1,4 @@
-name: C++ foundation CI
+name: LedgerForge C++ CI
 
 on:
   push:
@@ -10,7 +10,8 @@ permissions:
   contents: read
 
 jobs:
-  build-test:
+  aggregate:
+    name: Aggregate (${{ matrix.os }}, ${{ matrix.build_type }})
     strategy:
       fail-fast: false
       matrix:
@@ -18,11 +19,81 @@ jobs:
         build_type: [Debug, Release]
     runs-on: ${{ matrix.os }}
     steps:
-      - name: Checkout
+      - name: Checkout exact commit
         uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify checked-out commit
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: >-
+          python -c "import os, subprocess, sys;
+          actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip();
+          expected = os.environ['EXPECTED_SHA'];
+          print('Testing commit:', actual);
+          sys.exit(0 if actual == expected else 1)"
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DBUILD_TESTING=ON
       - name: Build
         run: cmake --build build --config ${{ matrix.build_type }} --parallel
+      - name: Verify CTest registration
+        env:
+          EXPECTED_TESTS: foundation_smoke domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native
+        run: >-
+          ctest --test-dir build -C ${{ matrix.build_type }} --show-only=json-v1 |
+          python -c "import json, os, sys;
+          names = [t['name'] for t in json.load(sys.stdin)['tests']];
+          expected = os.environ['EXPECTED_TESTS'].split();
+          print('Registered tests:', len(names), sorted(names));
+          sys.exit(0 if sorted(names) == sorted(expected) else 1)"
       - name: Test
-        run: ctest --test-dir build -C ${{ matrix.build_type }} --output-on-failure
+        run: ctest --test-dir build -C ${{ matrix.build_type }} --output-on-failure --no-tests=error
+
+  standalone:
+    name: Standalone ${{ matrix.component.name }} (${{ matrix.os }}, ${{ matrix.build_type }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        build_type: [Debug, Release]
+        component:
+          - name: domain
+            path: src/domain
+            tests: domain_unit domain_property domain_allocation_failure
+          - name: wal-codec
+            path: src/storage/codec
+            tests: wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream
+          - name: durable-file
+            path: src/storage/platform
+            tests: durable_file_native
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout exact commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Verify checked-out commit
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: >-
+          python -c "import os, subprocess, sys;
+          actual = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip();
+          expected = os.environ['EXPECTED_SHA'];
+          print('Testing commit:', actual);
+          sys.exit(0 if actual == expected else 1)"
+      - name: Configure
+        run: cmake -S ${{ matrix.component.path }} -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DBUILD_TESTING=ON
+      - name: Build
+        run: cmake --build build --config ${{ matrix.build_type }} --parallel
+      - name: Verify CTest registration
+        env:
+          EXPECTED_TESTS: ${{ matrix.component.tests }}
+        run: >-
+          ctest --test-dir build -C ${{ matrix.build_type }} --show-only=json-v1 |
+          python -c "import json, os, sys;
+          names = [t['name'] for t in json.load(sys.stdin)['tests']];
+          expected = os.environ['EXPECTED_TESTS'].split();
+          print('Registered tests:', len(names), sorted(names));
+          sys.exit(0 if sorted(names) == sorted(expected) else 1)"
+      - name: Test
+        run: ctest --test-dir build -C ${{ matrix.build_type }} --output-on-failure --no-tests=error

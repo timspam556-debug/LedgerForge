@@ -19,8 +19,14 @@ add_subdirectory(apps/ledgerd)
 
 if(BUILD_TESTING)
     add_subdirectory(tests/support/fault_file)
+endif()
+add_subdirectory(src/engine/concurrent)
+
+if(BUILD_TESTING)
     add_subdirectory(tests/integration/recovery_faults)
     add_subdirectory(tests/integration/serial_fault_gate)
+    add_subdirectory(tests/integration/serial_group)
+    add_subdirectory(tests/crash/serial)
     add_executable(ledgerforge_foundation_smoke tests/foundation_smoke.cpp)
     target_compile_features(ledgerforge_foundation_smoke PRIVATE cxx_std_20)
     set_target_properties(ledgerforge_foundation_smoke PROPERTIES

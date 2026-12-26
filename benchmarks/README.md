@@ -40,8 +40,10 @@ Seed 42, 64 funded accounts, 1,000 initial minor units/account, 300 warmup
 attempts, 3,000 timed attempts per run, 80% hotspot sampling, and one caller.
 Four group limits (1/8/32/64) × two backends × three independent processes
 each = **24 valid runs / 72,000 timed attempts**. Every run had 265 fresh
-applied transfers; the remaining attempts include business rejections,
-replays, conflicts and reads. These are valid workload outcomes, not
+applied transfers, 1,834 fresh business rejections, 299 terminal replays
+(including 250 replayed rejections), 164 conflicts and 438 successful reads.
+These disjoint categories sum to 3,000 attempts; replayed rejections are a
+subset of the 299 replays. These are valid workload outcomes, not
 infrastructure errors. The same full ordered outcomes, final and reopened
 state and (within each group limit) actual group histogram were validated
 across all runs by an independent integer-map reference and raw log check.
@@ -65,7 +67,7 @@ ranges as cloud variability, not dedicated hardware measurements.
 ### Timed throughput and latency
 
 Medians of three runs. Throughput means all timed attempts per second;
-p95 and p99 are medians of the per-run nearest-rank percentiles. Each
+p50, p95 and p99 are medians of the per-run nearest-rank percentiles. Each
 mutation latency includes forming its actual group and waiting for the
 real durable group API response. Wall time includes scheduler and collection.
 Setup/warmup, validation, startup/recovery and close are separate.
@@ -76,6 +78,13 @@ Setup/warmup, validation, startup/recovery and close are separate.
 | 8 | 5,251 [3,249–6,150] | 3,539 [2,528–4,194] | 1.48× | 1.68 | 2.41 |
 | 32 | 6,553 [4,486–7,789] | 5,081 [4,017–5,396] | 1.29× | 1.89 | 2.52 |
 | 64 | 6,498 [6,464–8,595] | 5,153 [4,561–5,200] | 1.26× | 1.73 | 2.05 |
+
+| Group cap | LF p50 ms median [min–max] | SQLite p50 ms median [min–max] |
+|---:|---:|---:|
+| 1 | 1.043 [0.909–1.532] | 1.393 [1.328–1.902] |
+| 8 | 0.957 [0.832–1.640] | 1.466 [1.296–2.042] |
+| 32 | 1.092 [0.948–1.644] | 1.506 [1.299–1.892] |
+| 64 | 1.100 [0.838–1.104] | 1.492 [1.481–1.508] |
 
 | Group cap | LF fresh applied transfers/s | SQLite fresh applied transfers/s | LF p99 ms | SQLite p99 ms |
 |---:|---:|---:|---:|---:|

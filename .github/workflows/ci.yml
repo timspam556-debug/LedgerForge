@@ -42,7 +42,7 @@ jobs:
         run: cmake --build build --config ${{ matrix.build_type }} --parallel
       - name: Verify CTest registration
         env:
-          EXPECTED_TESTS: foundation_smoke domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native admission_queue_unit admission_queue_allocation journal.lifecycle journal.preflight journal.recovery journal.faults protocol_unit protocol_fuzz fault_file.forward fault_file.writes fault_file.reads fault_file.effects fault_file.close fault_file.mismatch fault_file.limits fault_file.barrier line_reader_unit memory_cli_streams memory_cli_subprocess recovery.native_history recovery.truncations recovery.corruption recovery.limits
+          EXPECTED_TESTS: foundation_smoke domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native admission_queue_unit admission_queue_allocation journal.lifecycle journal.preflight journal.recovery journal.faults protocol_unit protocol_fuzz fault_file.forward fault_file.writes fault_file.reads fault_file.effects fault_file.close fault_file.mismatch fault_file.limits fault_file.barrier line_reader_unit memory_cli_streams memory_cli_subprocess recovery.native_history recovery.truncations recovery.corruption recovery.limits serial.native_history serial.capacity serial.lifecycle serial.allocation_failure recovery_faults.reads recovery_faults.repair recovery_faults.namespace recovery_faults.snapshot durable_cli_streams durable_cli_subprocess serial_fault_gate.applied serial_fault_gate.rejected serial_fault_gate.no_io
         run: >-
           ctest --test-dir build -C ${{ matrix.build_type }} --show-only=json-v1 |
           python -c "import json, os, sys;
@@ -63,15 +63,18 @@ jobs:
         # Historical unchanged standalone closures are proven (or rerun)
         # by the aggregate guard. New components always run explicitly.
         component:
-          - name: line-reader
-            path: src/transport/lines
-            tests: line_reader_unit
-          - name: memory-cli
-            path: apps/ledgerctl_memory
-            tests: domain_unit domain_property domain_allocation_failure protocol_unit protocol_fuzz line_reader_unit memory_cli_streams memory_cli_subprocess
-          - name: recovery
-            path: src/storage/recovery
-            tests: domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native journal.lifecycle journal.preflight journal.recovery journal.faults recovery.native_history recovery.truncations recovery.corruption recovery.limits
+          - name: serial
+            path: src/engine/serial
+            tests: domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native journal.lifecycle journal.preflight journal.recovery journal.faults recovery.native_history recovery.truncations recovery.corruption recovery.limits serial.native_history serial.capacity serial.lifecycle serial.allocation_failure
+          - name: recovery-faults
+            path: tests/integration/recovery_faults
+            tests: domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native journal.lifecycle journal.preflight journal.recovery journal.faults recovery.native_history recovery.truncations recovery.corruption recovery.limits fault_file.forward fault_file.writes fault_file.reads fault_file.effects fault_file.close fault_file.mismatch fault_file.limits fault_file.barrier recovery_faults.reads recovery_faults.repair recovery_faults.namespace recovery_faults.snapshot
+          - name: durable-cli
+            path: apps/ledgerd
+            tests: domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native journal.lifecycle journal.preflight journal.recovery journal.faults recovery.native_history recovery.truncations recovery.corruption recovery.limits serial.native_history serial.capacity serial.lifecycle serial.allocation_failure protocol_unit protocol_fuzz line_reader_unit durable_cli_streams durable_cli_subprocess
+          - name: serial-fault-gate
+            path: tests/integration/serial_fault_gate
+            tests: domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native journal.lifecycle journal.preflight journal.recovery journal.faults recovery.native_history recovery.truncations recovery.corruption recovery.limits serial.native_history serial.capacity serial.lifecycle serial.allocation_failure fault_file.forward fault_file.writes fault_file.reads fault_file.effects fault_file.close fault_file.mismatch fault_file.limits fault_file.barrier serial_fault_gate.applied serial_fault_gate.rejected serial_fault_gate.no_io
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout exact commit

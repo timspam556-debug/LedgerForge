@@ -111,6 +111,11 @@ void SerialLedger::require_ready() const {
     }
 }
 
+std::size_t SerialLedger::max_group_jobs() const {
+    require_ready();
+    return journal_->limits().max_group_records;
+}
+
 domain::Decision SerialLedger::submit(const domain::Mutation& mutation) {
     return submit_group(std::span<const domain::Mutation>(&mutation, 1)).view().front();
 }

@@ -75,6 +75,10 @@ public:
 
     [[nodiscard]] SerialState state() const noexcept { return state_; }
 
+    // Healthy cached bound, without native I/O. Used before sole ownership
+    // is transferred to a concurrent worker.
+    [[nodiscard]] std::size_t max_group_jobs() const;
+
     // Nonfresh outcomes allocate no record and perform no native I/O. A
     // predictable capacity failure has no effect; strong-guarantee domain
     // allocation failure before any append returns UNAVAILABLE without seq.

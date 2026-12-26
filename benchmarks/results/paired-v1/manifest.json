@@ -1,0 +1,874 @@
+{
+  "build": {
+    "binary_sha256": "5460e949f2029011a00c77d5c48059e97a8faa30ae0ca6c1647cf7252119013b",
+    "c_command_template": [
+      "gcc",
+      "-std=c99",
+      "-O2",
+      "-DSQLITE_THREADSAFE=1",
+      "-DSQLITE_OMIT_LOAD_EXTENSION",
+      "-c",
+      "<sqlite>/sqlite3.c",
+      "-o",
+      "<build>/sqlite3.o"
+    ],
+    "cxx_command_template": [
+      "g++",
+      "-std=c++20",
+      "-O2",
+      "-DNDEBUG",
+      "-Wall",
+      "-Wextra",
+      "-Wpedantic",
+      "-Werror",
+      "-Iinclude",
+      "-Ibenchmarks/ledgerforge",
+      "-Ibenchmarks/sqlite",
+      "-isystem",
+      "<sqlite>",
+      "-isystem",
+      "third_party/nlohmann",
+      "src/domain/ledger.cpp",
+      "src/storage/platform/durable_file.cpp",
+      "src/storage/platform/ledger_lock.cpp",
+      "src/storage/codec/crc32c.cpp",
+      "src/storage/codec/wal_codec.cpp",
+      "src/storage/file_ops/file_ops.cpp",
+      "src/storage/journal/journal.cpp",
+      "src/storage/recovery/recovery.cpp",
+      "src/engine/serial/serial_ledger.cpp",
+      "src/bench/workload/workload.cpp",
+      "src/bench/workload/latency.cpp",
+      "benchmarks/sqlite/baseline.cpp",
+      "benchmarks/ledgerforge/paired_runner.cpp",
+      "apps/ledgerbench/main.cpp",
+      "<build>/sqlite3.o",
+      "-pthread",
+      "-ldl",
+      "-lm",
+      "-o",
+      "<build>/ledgerbench"
+    ],
+    "g++": "g++ (Debian 14.2.0-19) 14.2.0",
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "revision": "6352f9462e60e9df30456aa18974f064a678e49f",
+    "source_verification": "exact clean staged tree; revision independently pinned by coordinator",
+    "sqlite_object_sha256": "6ad85b94c4c87d8689309eacfd8f4bd4dbdb7df7f4f8b2bd4ddd9be3e2da0b06",
+    "sqlite_source_sha3_256": {
+      "sqlite3.c": "0ec0baba5c3f7d2a1b50193495f90d4336bf218d7d10ee29af0c7dedf16d3156",
+      "sqlite3.h": "f821ac60994e722952dafe717d3a6c46cb10092e4d2ae426f96b5012408dcbf2"
+    },
+    "tree": "857f37eb0485b2d419f7283d85a17fd495413d5a"
+  },
+  "config": {
+    "accounts": 64,
+    "funding": 1000,
+    "hotspot": 80,
+    "seed": 42,
+    "timed": 3000,
+    "warmup": 300
+  },
+  "environment": {
+    "affinity_cpu_count": 9,
+    "architecture": "x86_64",
+    "available_bytes_before_runs": 19410907136,
+    "cgroup_cpu_max": null,
+    "cgroup_memory_max": null,
+    "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+    "filesystem_type": "ext2/ext3",
+    "isolation": "not a dedicated hardware benchmark; concurrent host activity may affect timings",
+    "kernel_release": "6.18.64",
+    "logical_cpus_reported": 9,
+    "os": "Linux",
+    "storage_hardware": "not independently identified; virtual/shared cloud environment"
+  },
+  "group_histograms": {
+    "1": {
+      "setup": {
+        "1": 129
+      },
+      "timed": {
+        "1": 2562
+      },
+      "warmup": {
+        "1": 244
+      }
+    },
+    "8": {
+      "setup": {
+        "1": 1,
+        "2": 64
+      },
+      "timed": {
+        "1": 83,
+        "2": 72,
+        "3": 57,
+        "4": 51,
+        "5": 31,
+        "6": 34,
+        "7": 23,
+        "8": 180
+      },
+      "warmup": {
+        "1": 12,
+        "2": 8,
+        "3": 8,
+        "4": 7,
+        "5": 3,
+        "6": 5,
+        "7": 1,
+        "8": 14
+      }
+    },
+    "32": {
+      "setup": {
+        "1": 1,
+        "2": 64
+      },
+      "timed": {
+        "1": 62,
+        "10": 14,
+        "11": 13,
+        "12": 11,
+        "13": 4,
+        "14": 10,
+        "15": 4,
+        "16": 5,
+        "17": 4,
+        "18": 3,
+        "19": 4,
+        "2": 55,
+        "20": 2,
+        "21": 7,
+        "22": 3,
+        "23": 2,
+        "24": 3,
+        "27": 2,
+        "29": 1,
+        "3": 39,
+        "32": 2,
+        "4": 37,
+        "5": 19,
+        "6": 21,
+        "7": 17,
+        "8": 20,
+        "9": 18
+      },
+      "warmup": {
+        "1": 10,
+        "10": 3,
+        "11": 1,
+        "12": 2,
+        "13": 2,
+        "2": 5,
+        "3": 7,
+        "30": 1,
+        "4": 5,
+        "5": 1,
+        "6": 4,
+        "7": 1,
+        "8": 1,
+        "9": 2
+      }
+    },
+    "64": {
+      "setup": {
+        "1": 1,
+        "2": 64
+      },
+      "timed": {
+        "1": 62,
+        "10": 13,
+        "11": 13,
+        "12": 11,
+        "13": 4,
+        "14": 10,
+        "15": 4,
+        "16": 5,
+        "17": 4,
+        "18": 3,
+        "19": 4,
+        "2": 55,
+        "20": 2,
+        "21": 7,
+        "22": 3,
+        "23": 2,
+        "24": 3,
+        "27": 2,
+        "29": 1,
+        "3": 39,
+        "32": 1,
+        "4": 37,
+        "42": 1,
+        "5": 19,
+        "6": 21,
+        "7": 17,
+        "8": 20,
+        "9": 18
+      },
+      "warmup": {
+        "1": 10,
+        "10": 3,
+        "11": 1,
+        "12": 2,
+        "13": 2,
+        "2": 5,
+        "3": 7,
+        "30": 1,
+        "4": 5,
+        "5": 1,
+        "6": 4,
+        "7": 1,
+        "8": 1,
+        "9": 2
+      }
+    }
+  },
+  "interpretation": "descriptive medians/ranges in this cloud environment, no significance/general speed or concurrent claim",
+  "measurement_order": [
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "bcd6b10b7dac7009dbb2688747d53bbb1e76d257d04b7582159e8201d19a0360",
+        "observations.csv": "0ee2fd75a61bd23b3b204e9c2b75487b35fbdca07ad2d00e6e441d3b408b1724",
+        "samples.csv": "837b84283be63692b5ef2d076e1ce24567101db5d254154c3b7768f8db0c984c",
+        "summary.json": "b122b11d018877dd044db492809eab57decdc7ca9fc05062cc017ef429e4aa7e"
+      },
+      "backend": "ledgerforge",
+      "driver_process_wall_ns": 4471840291,
+      "group": 1,
+      "load_average_after": [
+        1.869140625,
+        0.8046875,
+        0.30859375
+      ],
+      "load_average_before": [
+        1.7705078125,
+        0.767578125,
+        0.2939453125
+      ],
+      "normalized_group_outcome_sha256": "91e68b4d2f90d746334ac1a9f4a14e9392623131f643341a88686c1c2cd3544c",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 1,
+      "rep": 1
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "3701a1c06478723c029f257a650f88231b62553d0b80ddad17b4a961069d6081",
+        "observations.csv": "a63168d30c60beff26440363ac5e374d4fe7dbee0a72cdb4fb4a81ead70a9d7e",
+        "samples.csv": "9b0cf3965fd8d103aa4bc0cc05841bb3a542dba7b3da183f38e0dc66b778e9e3",
+        "summary.json": "20e9b702895d81356805d52abdcb1a2c35ed434f22c72b2956bbae9252a605db"
+      },
+      "backend": "sqlite",
+      "driver_process_wall_ns": 5815300857,
+      "group": 1,
+      "load_average_after": [
+        1.8798828125,
+        0.82470703125,
+        0.31787109375
+      ],
+      "load_average_before": [
+        1.869140625,
+        0.8046875,
+        0.30859375
+      ],
+      "normalized_group_outcome_sha256": "91e68b4d2f90d746334ac1a9f4a14e9392623131f643341a88686c1c2cd3544c",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 2,
+      "rep": 1
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "54593241b7af43cac146389340770b6a6c071638a827f7f03365156858dbf3cb",
+        "observations.csv": "fcaca050e63c1f1b793f1898d942bc826da6895e6cd97fe0afbbdc20a46add0f",
+        "samples.csv": "9d2e6961e472539622e3115338830dd7ad8d6b490728c06cce687eaae10a0949",
+        "summary.json": "8d1782ef7788655a31a6b554c79924b9b7bfa0c675865be77e8a109b5ee3cc9a"
+      },
+      "backend": "sqlite",
+      "driver_process_wall_ns": 1492858980,
+      "group": 8,
+      "load_average_after": [
+        1.8798828125,
+        0.82470703125,
+        0.31787109375
+      ],
+      "load_average_before": [
+        1.8798828125,
+        0.82470703125,
+        0.31787109375
+      ],
+      "normalized_group_outcome_sha256": "7a3f6773faf0350d15a724fc23cd5c913d95918170fc46d649d013a4061458af",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 3,
+      "rep": 1
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "2e4d03253c97835a1068168d661884a7cb8092663c203db302913e07cbb99500",
+        "observations.csv": "a3fafc7b33b5bde7a26bda4a56adad4ee48972e9fe959ef0dbade71f43a0c7d8",
+        "samples.csv": "12e94e27bfdd486d73b440685420205ff23ba641cccf95b3b263fd43524b6948",
+        "summary.json": "4eca6597a52231d0bd7c12da9e2fecfcfbf5bcd255366b500e72149ff508a5cc"
+      },
+      "backend": "ledgerforge",
+      "driver_process_wall_ns": 1176133755,
+      "group": 8,
+      "load_average_after": [
+        1.8896484375,
+        0.84423828125,
+        0.3271484375
+      ],
+      "load_average_before": [
+        1.8798828125,
+        0.82470703125,
+        0.31787109375
+      ],
+      "normalized_group_outcome_sha256": "7a3f6773faf0350d15a724fc23cd5c913d95918170fc46d649d013a4061458af",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 4,
+      "rep": 1
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "d9d3033904062ff3bd87ae74d7385232b5733903f964bf6e6775519475f29eb6",
+        "observations.csv": "1cad608252073fed4d5c774467a5437abf4f7ac388fd842e86d7dbc30030df1d",
+        "samples.csv": "4408723590f955cf5dcfc1ffa76e120ef2d5cd0899ac0035bd84d36f926c2304",
+        "summary.json": "dadc1e3d21fafc158d9b97764f193940f05c50d3bba16b7ad9226171b47587ed"
+      },
+      "backend": "ledgerforge",
+      "driver_process_wall_ns": 904299603,
+      "group": 32,
+      "load_average_after": [
+        1.8896484375,
+        0.84423828125,
+        0.3271484375
+      ],
+      "load_average_before": [
+        1.8896484375,
+        0.84423828125,
+        0.3271484375
+      ],
+      "normalized_group_outcome_sha256": "d45d06412dce9ceacb89d736b1a926355807c495f68265a8b44e4ef2e547de48",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 5,
+      "rep": 1
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "70445d684b0acad63f3ce73ef84a825b79e4aef4c958eb78e6ba83042a76f800",
+        "observations.csv": "2a253e8330c41271d5931b46f9de4c207cc66bdb6a5868c9682a2ef32cf47578",
+        "samples.csv": "7032bf52448faeaaccd00ece828f3cf4edd694bbdae59c4656211260afc5d950",
+        "summary.json": "8a768092955f4a407fedc07d68fd0a2eec784415018e56e469e5f4e452318039"
+      },
+      "backend": "sqlite",
+      "driver_process_wall_ns": 1034856282,
+      "group": 32,
+      "load_average_after": [
+        1.8896484375,
+        0.84423828125,
+        0.3271484375
+      ],
+      "load_average_before": [
+        1.8896484375,
+        0.84423828125,
+        0.3271484375
+      ],
+      "normalized_group_outcome_sha256": "d45d06412dce9ceacb89d736b1a926355807c495f68265a8b44e4ef2e547de48",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 6,
+      "rep": 1
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "f40cf7441c3e8ad72c2aede05dec448bc8390ffbc4cd5a4043bbff7d0234a264",
+        "observations.csv": "6896dfd79e18e419a2668e8b352cc2b1f554c35c342d71c5654f055347d8c3b2",
+        "samples.csv": "a0068eb65d362e62c5035c361e367766c981fc99ef67ad08bd4fc10239c0b567",
+        "summary.json": "12e232e4362ddfe966736dc774c7443ead6ece9840545c402fd1dff1a6347dd1"
+      },
+      "backend": "sqlite",
+      "driver_process_wall_ns": 814764422,
+      "group": 64,
+      "load_average_after": [
+        1.8896484375,
+        0.84423828125,
+        0.3271484375
+      ],
+      "load_average_before": [
+        1.8896484375,
+        0.84423828125,
+        0.3271484375
+      ],
+      "normalized_group_outcome_sha256": "7d636b26fd208880d6332c0a39aea158a56e42bbecda953376a75d72c17b835e",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 7,
+      "rep": 1
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "f530b6b344e4e42d4515e2066a95f46948e7b9322a2e84706364c2c4bccaa3a1",
+        "observations.csv": "2a82184bed9535fd4c935cab984495a213c4cfcf1a4ca781f13d22933a1d1117",
+        "samples.csv": "547518ba6386d9565aaee1dd1055e5054358900db4897b33339073f80dde5978",
+        "summary.json": "179a903e19fca5fab61f7cb38efd6ec32582511ccf1b080c08a02bef7b654035"
+      },
+      "backend": "ledgerforge",
+      "driver_process_wall_ns": 467251439,
+      "group": 64,
+      "load_average_after": [
+        1.8896484375,
+        0.84423828125,
+        0.3271484375
+      ],
+      "load_average_before": [
+        1.8896484375,
+        0.84423828125,
+        0.3271484375
+      ],
+      "normalized_group_outcome_sha256": "7d636b26fd208880d6332c0a39aea158a56e42bbecda953376a75d72c17b835e",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 8,
+      "rep": 1
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "f530b6b344e4e42d4515e2066a95f46948e7b9322a2e84706364c2c4bccaa3a1",
+        "observations.csv": "82aa5252cb5fff02a991f2fd8a4703a3567b893a4a359e17bd15514439c19c0f",
+        "samples.csv": "ede9caf58627f9a50b2fb1d5f376daef09ad7f17f697ddc4f36e893781efce3c",
+        "summary.json": "bdc9dd45c3df913e0868f64d07b863a49bd8a3dadcc6fd7027ea822cc6ed1e85"
+      },
+      "backend": "ledgerforge",
+      "driver_process_wall_ns": 603467426,
+      "group": 64,
+      "load_average_after": [
+        1.97900390625,
+        0.88037109375,
+        0.341796875
+      ],
+      "load_average_before": [
+        1.8896484375,
+        0.84423828125,
+        0.3271484375
+      ],
+      "normalized_group_outcome_sha256": "7d636b26fd208880d6332c0a39aea158a56e42bbecda953376a75d72c17b835e",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 9,
+      "rep": 2
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "f40cf7441c3e8ad72c2aede05dec448bc8390ffbc4cd5a4043bbff7d0234a264",
+        "observations.csv": "2ec7e9eb86ab58c2817cf0e050b735b9c125cef86cf9fdcf565ccb2ae886c2af",
+        "samples.csv": "6adf4cc01aa783073abcc9b2e591651615ec4cd0cabd3c6b48814977fe08766e",
+        "summary.json": "a5f6f03d0e6b6c4aa3bcfd374b5cd1ea16b4c34475957d7f30e932b23f53c6f6"
+      },
+      "backend": "sqlite",
+      "driver_process_wall_ns": 877133746,
+      "group": 64,
+      "load_average_after": [
+        1.97900390625,
+        0.88037109375,
+        0.341796875
+      ],
+      "load_average_before": [
+        1.97900390625,
+        0.88037109375,
+        0.341796875
+      ],
+      "normalized_group_outcome_sha256": "7d636b26fd208880d6332c0a39aea158a56e42bbecda953376a75d72c17b835e",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 10,
+      "rep": 2
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "70445d684b0acad63f3ce73ef84a825b79e4aef4c958eb78e6ba83042a76f800",
+        "observations.csv": "9f7ce1aca7fab224ca13720b54fcc7da3d3cf93bfaabd79b3c8df13d85df5333",
+        "samples.csv": "cb105fda45c54f92f26b8a2d15ba68c68fe24b3b350ff32c6b62321469303061",
+        "summary.json": "defca025e9d972a69b16b456f8e0f7fb1d7638288ef0de91b81ae9c52c24a01d"
+      },
+      "backend": "sqlite",
+      "driver_process_wall_ns": 818815941,
+      "group": 32,
+      "load_average_after": [
+        1.97900390625,
+        0.88037109375,
+        0.341796875
+      ],
+      "load_average_before": [
+        1.97900390625,
+        0.88037109375,
+        0.341796875
+      ],
+      "normalized_group_outcome_sha256": "d45d06412dce9ceacb89d736b1a926355807c495f68265a8b44e4ef2e547de48",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 11,
+      "rep": 2
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "d9d3033904062ff3bd87ae74d7385232b5733903f964bf6e6775519475f29eb6",
+        "observations.csv": "c792447383d5977944047e41738f5d802b686e60db5c5cf201e5ee02debb03cd",
+        "samples.csv": "00ce47fef4caebb554002527e5418c9d5159df09b0776f40bd160122d59e17fd",
+        "summary.json": "4b2a2326ee38e6db143983c8b103212959e22968dc893c6dfd4eb222390e6b1b"
+      },
+      "backend": "ledgerforge",
+      "driver_process_wall_ns": 517262796,
+      "group": 32,
+      "load_average_after": [
+        1.97900390625,
+        0.88037109375,
+        0.341796875
+      ],
+      "load_average_before": [
+        1.97900390625,
+        0.88037109375,
+        0.341796875
+      ],
+      "normalized_group_outcome_sha256": "d45d06412dce9ceacb89d736b1a926355807c495f68265a8b44e4ef2e547de48",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 12,
+      "rep": 2
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "2e4d03253c97835a1068168d661884a7cb8092663c203db302913e07cbb99500",
+        "observations.csv": "962ea2011bae22d3d02050c8449bd7cd32b4df93f6ed5ef2f585d219ed5e5718",
+        "samples.csv": "921137bdc7c0a4556c0312348bae11ce5f3403cb61ed9d715770b2ec0c3afa69",
+        "summary.json": "df27db48fb601aa8778f6962e2ce166dcfbcc2d120843dc5663045e2a085aea0"
+      },
+      "backend": "ledgerforge",
+      "driver_process_wall_ns": 738432828,
+      "group": 8,
+      "load_average_after": [
+        1.97900390625,
+        0.88037109375,
+        0.341796875
+      ],
+      "load_average_before": [
+        1.97900390625,
+        0.88037109375,
+        0.341796875
+      ],
+      "normalized_group_outcome_sha256": "7a3f6773faf0350d15a724fc23cd5c913d95918170fc46d649d013a4061458af",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 13,
+      "rep": 2
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "54593241b7af43cac146389340770b6a6c071638a827f7f03365156858dbf3cb",
+        "observations.csv": "0db55abd986e64f4a4a5a89a889f49d37d125b8aa5e75944dd8e906337586c5d",
+        "samples.csv": "5309380ab645b902d017d0249cce3ac618b77d2c266522b9d256b84ce8da3b86",
+        "summary.json": "553b417624bb9f39496be4c0f41c47ba0a18610d0bf44e1844cf053963b67a50"
+      },
+      "backend": "sqlite",
+      "driver_process_wall_ns": 930806891,
+      "group": 8,
+      "load_average_after": [
+        1.97900390625,
+        0.88037109375,
+        0.341796875
+      ],
+      "load_average_before": [
+        1.97900390625,
+        0.88037109375,
+        0.341796875
+      ],
+      "normalized_group_outcome_sha256": "7a3f6773faf0350d15a724fc23cd5c913d95918170fc46d649d013a4061458af",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 14,
+      "rep": 2
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "3701a1c06478723c029f257a650f88231b62553d0b80ddad17b4a961069d6081",
+        "observations.csv": "7fa3debcb3fe61975799b1c44330a5d9cf9c2fc96d7304fe1ec5278d12949108",
+        "samples.csv": "a1b1e1cc8eb64ae5e27823f40717e8788cf48a5b0242d643408e8c21118eeb0f",
+        "summary.json": "62e6e6c56b0a24d6e8f669ab8ddc810f145693e60fde7847368ce7539782869d"
+      },
+      "backend": "sqlite",
+      "driver_process_wall_ns": 3838569190,
+      "group": 1,
+      "load_average_after": [
+        1.98095703125,
+        0.8994140625,
+        0.35107421875
+      ],
+      "load_average_before": [
+        1.97900390625,
+        0.88037109375,
+        0.341796875
+      ],
+      "normalized_group_outcome_sha256": "91e68b4d2f90d746334ac1a9f4a14e9392623131f643341a88686c1c2cd3544c",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 15,
+      "rep": 2
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "bcd6b10b7dac7009dbb2688747d53bbb1e76d257d04b7582159e8201d19a0360",
+        "observations.csv": "184632337ca93a976b41c7717d2bbc5a0240767fd61102caf3270b4541a65bca",
+        "samples.csv": "ab5fcc92a498eca448590be5ca79475cc67e5213c13151b7428c22042e175cde",
+        "summary.json": "285633963c6647b6f25b4b0bbf796dfc1ce6759c06f3290db692702242dbee16"
+      },
+      "backend": "ledgerforge",
+      "driver_process_wall_ns": 2689832629,
+      "group": 1,
+      "load_average_after": [
+        1.98291015625,
+        0.91796875,
+        0.3603515625
+      ],
+      "load_average_before": [
+        1.98095703125,
+        0.8994140625,
+        0.35107421875
+      ],
+      "normalized_group_outcome_sha256": "91e68b4d2f90d746334ac1a9f4a14e9392623131f643341a88686c1c2cd3544c",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 16,
+      "rep": 2
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "54593241b7af43cac146389340770b6a6c071638a827f7f03365156858dbf3cb",
+        "observations.csv": "2f436dbaf4bc282c92d1b4c8129e987cfd066227cdff291968cd81a01ab29942",
+        "samples.csv": "a9d197a149436dad98f77d5432d391eeb39a94402f318419d128ad2d2f86c408",
+        "summary.json": "116fa8eb887f3906d05de85fe83b28a298ad0fa6de2affc084a80cb88e243ea8"
+      },
+      "backend": "sqlite",
+      "driver_process_wall_ns": 1077402547,
+      "group": 8,
+      "load_average_after": [
+        1.98291015625,
+        0.91796875,
+        0.3603515625
+      ],
+      "load_average_before": [
+        1.98291015625,
+        0.91796875,
+        0.3603515625
+      ],
+      "normalized_group_outcome_sha256": "7a3f6773faf0350d15a724fc23cd5c913d95918170fc46d649d013a4061458af",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 17,
+      "rep": 3
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "2e4d03253c97835a1068168d661884a7cb8092663c203db302913e07cbb99500",
+        "observations.csv": "12aa39de39c43a636e59547773142b92824efb7a15e8d2d3ac0ff3df2f580eb6",
+        "samples.csv": "959b5344c0877d01bed2e47f392704d6a8b8a6c931a547dd33f8a81cda7cd1e6",
+        "summary.json": "466caf1a0a06da4529bde5f9b4141707181598b7fc2edc1e45136301278a3946"
+      },
+      "backend": "ledgerforge",
+      "driver_process_wall_ns": 635817058,
+      "group": 8,
+      "load_average_after": [
+        1.98291015625,
+        0.91796875,
+        0.3603515625
+      ],
+      "load_average_before": [
+        1.98291015625,
+        0.91796875,
+        0.3603515625
+      ],
+      "normalized_group_outcome_sha256": "7a3f6773faf0350d15a724fc23cd5c913d95918170fc46d649d013a4061458af",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 18,
+      "rep": 3
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "f40cf7441c3e8ad72c2aede05dec448bc8390ffbc4cd5a4043bbff7d0234a264",
+        "observations.csv": "c185386b2aa01a57036ac0617350ea9280823b9ad30bfef484c214f2209b3506",
+        "samples.csv": "ecdb81653c7bab912ae0ad41c1ed2001511f4cef2687a841b49a94567cecf16c",
+        "summary.json": "45ec0531d04e6455ddc8f2029e95c329f127d71d43398e13cfab5848a1ead46b"
+      },
+      "backend": "sqlite",
+      "driver_process_wall_ns": 882664662,
+      "group": 64,
+      "load_average_after": [
+        1.98291015625,
+        0.91796875,
+        0.3603515625
+      ],
+      "load_average_before": [
+        1.98291015625,
+        0.91796875,
+        0.3603515625
+      ],
+      "normalized_group_outcome_sha256": "7d636b26fd208880d6332c0a39aea158a56e42bbecda953376a75d72c17b835e",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 19,
+      "rep": 3
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "f530b6b344e4e42d4515e2066a95f46948e7b9322a2e84706364c2c4bccaa3a1",
+        "observations.csv": "efc71b2b8285bdf0f09b2fe73b0281da5d5c6f4230247fb468fd78a312995b87",
+        "samples.csv": "72e0bcb63d6e7a3c2f05284512e07af3724b6f6585487dd49389af3d81927ae2",
+        "summary.json": "92d18056b944c06d783230e6dfff74b4604339240ff766ae9e1cd078dc4b71f2"
+      },
+      "backend": "ledgerforge",
+      "driver_process_wall_ns": 615327267,
+      "group": 64,
+      "load_average_after": [
+        1.984375,
+        0.93603515625,
+        0.36962890625
+      ],
+      "load_average_before": [
+        1.98291015625,
+        0.91796875,
+        0.3603515625
+      ],
+      "normalized_group_outcome_sha256": "7d636b26fd208880d6332c0a39aea158a56e42bbecda953376a75d72c17b835e",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 20,
+      "rep": 3
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "bcd6b10b7dac7009dbb2688747d53bbb1e76d257d04b7582159e8201d19a0360",
+        "observations.csv": "2081ca4259c167a70dd02a074de0a87a0096e29fc77dd51aad14156c9a1f5984",
+        "samples.csv": "6c8664bed7498acf34e07a8f5b17793c5de1991f656399545ea25cd87cb83939",
+        "summary.json": "7bfb2e39316d360484d78e023c25c216695326ced2920b50f65dbdce4ad23650"
+      },
+      "backend": "ledgerforge",
+      "driver_process_wall_ns": 3467824924,
+      "group": 1,
+      "load_average_after": [
+        1.984375,
+        0.93603515625,
+        0.36962890625
+      ],
+      "load_average_before": [
+        1.984375,
+        0.93603515625,
+        0.36962890625
+      ],
+      "normalized_group_outcome_sha256": "91e68b4d2f90d746334ac1a9f4a14e9392623131f643341a88686c1c2cd3544c",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 21,
+      "rep": 3
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "3701a1c06478723c029f257a650f88231b62553d0b80ddad17b4a961069d6081",
+        "observations.csv": "badae1ac7b70fdd94a736d40a1e2d32c18572ab1d39fb22d547cd270d47b63d8",
+        "samples.csv": "ebe66a2905123bbb2287349685873af5193ac6f60b3666cd2f2b199fdab3ec08",
+        "summary.json": "814f38671fee8c0bf6b861d0ca0bfb8f24bf672c5dfdc4625b6837a0a6beaf21"
+      },
+      "backend": "sqlite",
+      "driver_process_wall_ns": 4413644887,
+      "group": 1,
+      "load_average_after": [
+        1.9052734375,
+        0.9375,
+        0.373046875
+      ],
+      "load_average_before": [
+        1.984375,
+        0.93603515625,
+        0.36962890625
+      ],
+      "normalized_group_outcome_sha256": "91e68b4d2f90d746334ac1a9f4a14e9392623131f643341a88686c1c2cd3544c",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 22,
+      "rep": 3
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "d9d3033904062ff3bd87ae74d7385232b5733903f964bf6e6775519475f29eb6",
+        "observations.csv": "e8a49914b52bc71c8b3124e9497409a6816439772cbac1273193c394cdfaeb10",
+        "samples.csv": "d2770db8937862d9cacec197c120cfe4f979823523680259059e57cf5d1cef5a",
+        "summary.json": "9092574a791850cc69e0a89e6d4932706e4951e10b647c462b8e7af10045fd49"
+      },
+      "backend": "ledgerforge",
+      "driver_process_wall_ns": 598713837,
+      "group": 32,
+      "load_average_after": [
+        1.9052734375,
+        0.9375,
+        0.373046875
+      ],
+      "load_average_before": [
+        1.9052734375,
+        0.9375,
+        0.373046875
+      ],
+      "normalized_group_outcome_sha256": "d45d06412dce9ceacb89d736b1a926355807c495f68265a8b44e4ef2e547de48",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 23,
+      "rep": 3
+    },
+    {
+      "actual_file_sha256": {
+        "comparison.json": "ea914e90c98e050bb796510729b9a18c0fa249b0ef69b00e70d1093a2bddad08",
+        "metadata.json": "70445d684b0acad63f3ce73ef84a825b79e4aef4c958eb78e6ba83042a76f800",
+        "observations.csv": "c63bc0e1d1a3858fbf7a69bc26d6a470e3e4cdb0911de2d17685af2133c27b64",
+        "samples.csv": "493f44eea9cddb2a9bcd710cb78af6d80cdb69c3bf38b45ac118241742190421",
+        "summary.json": "895c0040d7a7b53a26a69f6e1d380f8ad197ff5f16dc1a2148e9928dd7944b66"
+      },
+      "backend": "sqlite",
+      "driver_process_wall_ns": 773774693,
+      "group": 32,
+      "load_average_after": [
+        1.9052734375,
+        0.9375,
+        0.373046875
+      ],
+      "load_average_before": [
+        1.9052734375,
+        0.9375,
+        0.373046875
+      ],
+      "normalized_group_outcome_sha256": "d45d06412dce9ceacb89d736b1a926355807c495f68265a8b44e4ef2e547de48",
+      "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+      "ordinal": 24,
+      "rep": 3
+    }
+  ],
+  "mode": "single_caller_direct_group; separate process per backend",
+  "normalized_group_outcome_sha256": {
+    "1": "91e68b4d2f90d746334ac1a9f4a14e9392623131f643341a88686c1c2cd3544c",
+    "8": "7a3f6773faf0350d15a724fc23cd5c913d95918170fc46d649d013a4061458af",
+    "32": "d45d06412dce9ceacb89d736b1a926355807c495f68265a8b44e4ef2e547de48",
+    "64": "7d636b26fd208880d6332c0a39aea158a56e42bbecda953376a75d72c17b835e"
+  },
+  "normalized_outcome_sha256": "8105d55cd717fa8a2be6b9aae1d411c78dac5989bb24af1bd6dbcbb4950cc6c4",
+  "physical_flush_count": null,
+  "producer_count": 1,
+  "published_artifact_sha256": {
+    "aggregate.json": "c206e325fb7df33068ddc4e187c37fe928edf987bd780cd53fd84b8a0487e063",
+    "group-1-raw.zip": "cb7f5d958f8a62a3b712d021f95f547128bff210d18994bc7d69e5717b85d92b",
+    "group-32-raw.zip": "2be7c78e28b0ec77383397ac4b98ea74720033a562f17b6afaf696caf801b94b",
+    "group-64-raw.zip": "cd76622707b8048b615dc65ca9e86f4c0cbdc0a06fe33a13d3b3a880eb262f2a",
+    "group-8-raw.zip": "afd945f512e13b9302baca02909efce44b35cb814796915643c2d7b58d046c79",
+    "trace.csv": "237814aee1884956b8f40faf4cfad8411ff6e8eafcfbb00f53ae9ff0d22cf15e"
+  },
+  "repetitions": 3,
+  "trace_sha256": "237814aee1884956b8f40faf4cfad8411ff6e8eafcfbb00f53ae9ff0d22cf15e"
+}

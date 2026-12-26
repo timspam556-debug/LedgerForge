@@ -1,0 +1,92 @@
+[
+  {
+    "name": "domain",
+    "path": "src/domain",
+    "tests": "domain_allocation_failure domain_property domain_unit"
+  },
+  {
+    "name": "wal-codec",
+    "path": "src/storage/codec",
+    "tests": "wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "durable-file",
+    "path": "src/storage/platform",
+    "tests": "durable_file_native"
+  },
+  {
+    "name": "file-ops",
+    "path": "src/storage/file_ops",
+    "tests": "durable_file_native file_ops_native"
+  },
+  {
+    "name": "admission-queue",
+    "path": "src/engine/queue",
+    "tests": "admission_queue_allocation admission_queue_unit domain_allocation_failure domain_property domain_unit"
+  },
+  {
+    "name": "journal",
+    "path": "src/storage/journal",
+    "tests": "durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "protocol",
+    "path": "src/transport/json",
+    "tests": "domain_allocation_failure domain_property domain_unit protocol_fuzz protocol_unit"
+  },
+  {
+    "name": "fault-file",
+    "path": "tests/support/fault_file",
+    "tests": "durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native"
+  },
+  {
+    "name": "line-reader",
+    "path": "src/transport/lines",
+    "tests": "line_reader_unit"
+  },
+  {
+    "name": "memory-cli",
+    "path": "apps/ledgerctl_memory",
+    "tests": "domain_allocation_failure domain_property domain_unit line_reader_unit memory_cli_streams memory_cli_subprocess protocol_fuzz protocol_unit"
+  },
+  {
+    "name": "recovery",
+    "path": "src/storage/recovery",
+    "tests": "domain_allocation_failure domain_property domain_unit durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "serial",
+    "path": "src/engine/serial",
+    "tests": "domain_allocation_failure domain_property domain_unit durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "recovery-faults",
+    "path": "tests/integration/recovery_faults",
+    "tests": "domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations recovery_faults.namespace recovery_faults.reads recovery_faults.repair recovery_faults.snapshot wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "durable-cli",
+    "path": "apps/ledgerd",
+    "tests": "domain_allocation_failure domain_property domain_unit durable_cli_streams durable_cli_subprocess durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery line_reader_unit protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "serial-fault-gate",
+    "path": "tests/integration/serial_fault_gate",
+    "tests": "domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history serial_fault_gate.applied serial_fault_gate.no_io serial_fault_gate.rejected wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "serial-crash",
+    "path": "tests/crash/serial",
+    "tests": "domain_allocation_failure domain_property domain_unit durable_cli_streams durable_cli_subprocess durable_file_native file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery line_reader_unit protocol_fuzz protocol_unit recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history serial_crash_process_deterministic serial_crash_process_randomized wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "serial-group",
+    "path": "tests/integration/serial_group",
+    "tests": "domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history serial_group.allocation serial_group.bounds serial_group.caps serial_group.faults serial_group.order wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  },
+  {
+    "name": "concurrent",
+    "path": "src/engine/concurrent",
+    "tests": "admission_queue_allocation admission_queue_unit concurrent.cancel concurrent.drain concurrent.failure concurrent.grace concurrent.lifecycle concurrent.producers domain_allocation_failure domain_property domain_unit durable_file_native fault_file.barrier fault_file.close fault_file.effects fault_file.forward fault_file.limits fault_file.mismatch fault_file.reads fault_file.writes file_ops_native journal.faults journal.lifecycle journal.preflight journal.recovery recovery.corruption recovery.limits recovery.native_history recovery.truncations serial.allocation_failure serial.capacity serial.lifecycle serial.native_history wal_codec.boundaries wal_codec.corruption wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.semantic wal_codec.stream"
+  }
+]

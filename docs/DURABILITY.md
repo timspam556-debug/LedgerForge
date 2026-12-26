@@ -50,6 +50,29 @@ Define DurableFile interface for open-existing/create-new, read_exact-or-EOF, wr
 
 Process-kill testing (SIGKILL on Linux/TerminateProcess on Windows) validates recovery of bytes in kernel page cache; it is not a power-cut test. Report OS/filesystem/drive/cache assumptions and test type. No protection from storage lying about flush, media destruction, malicious filesystem modification, rollback to old copies or multi-node loss. Keep real funds out of scope.
 
+## Verified recovery walkthrough
+
+At [tested revision 4d572852](https://github.com/timspam556-debug/LedgerForge/commit/4d5728529b09f07966ddd79deb0b22eaa62d72ca), the actual [cross-interface test](../tests/integration/e2e/test_e2e.py) creates a synthetic supply of 1,000 (treasury 900, account 7 balance 100 at seq=2), sends a transfer of 25 from account 7 to treasury with ID 3, receives the actual terminal reply inside a relay but drops it before the client sees it, then hard-kills the HTTP process. Reopening through the serial executable finds seq=3, treasury 925/account 7 balance 75. Retrying ID 3 returns the original APPLIED receipt with `replayed=true` without appending another WAL frame. A different payload at that ID returns ID_CONFLICT; a subsequent new ID 5 transfer succeeds. The test verifies both balances, unchanged supply and exact WAL bytes after subsequent reopens.
+
+Follow the real code: [ConcurrentLedger::run](../src/engine/concurrent/concurrent_ledger.cpp) collects bounded FIFO jobs and holds the state gate while [SerialLedger::submit_group](../src/engine/serial/serial_ledger.cpp) stages decisions privately. [Journal::append and Journal::sync](../src/storage/journal/journal.cpp) append complete frames and invoke the durability barrier; only afterwards are waiting promises completed. [RecoveryScanner::recover](../src/storage/recovery/recovery.cpp) validates, replays, repairs permitted tails and invokes the startup barrier before serving.
+
+| Interruption boundary | Admissible recovery / safe client action | Existing executable evidence |
+|---|---|---|
+| Before first WAL write | No new durable receipt; retry original ID. | `serial_crash_process_deterministic`: before_write |
+| Partial header, payload or trailer | Valid prior prefix remains; provably incomplete canonical tail truncated and synced; same ID retry. | `recovery.truncations`, deterministic header/payload/trailer |
+| Complete write, before successful sync | Outcome unknown; under process kill the tested complete frame survives, but a power interruption could lose unsynced bytes. Reopen validates and replays into private state, then syncs before serving; same ID retry. | deterministic full_write |
+| Successful native sync, before client sees reply | Committed decision survives supported persistence assumptions; retry returns original result, does not debit twice. | deterministic native_sync / published / before_response; `e2e.cross_interface` |
+| After client receives terminal reply | Receipt must survive process restart and return the same sequence and outcome. | deterministic after_response |
+| Complete invalid frame / corrupted interior | Fail startup without truncation, skip or reset; operator investigates an offline copy. | `recovery.corruption` |
+
+The [deterministic harness](../tests/crash/serial/test_crash_serial.py) covers 18 process-kill cases (nine stages, applied and rejected), and [native recovery tests](../tests/unit/recovery/recovery_tests.cpp) exercise all final-frame truncation boundaries and complete corruption. The [Linux Release CI log](https://github.com/timspam556-debug/LedgerForge/actions/runs/51970667423/job/160684606494) passed these named entries and `e2e.cross_interface` at the exact tested SHA (88/88). Windows aggregate profiles also passed. These tests are not physical power-cut experiments; loss or partial persistence of unsynced bytes on a power interruption is not excluded.
+
+Reproduce from a fresh checkout with the README CMake configuration/build, then:
+
+```sh
+ctest --test-dir build -C Release --output-on-failure --no-tests=error -R '^(e2e\.cross_interface|serial_crash_process_deterministic|recovery\.(truncations|corruption))$'
+```
+
 ## References (design precedents, not copied implementations)
 
 - https://docs.tigerbeetle.com/coding/reliable-transaction-submission/ — reliable submission and retry identity.

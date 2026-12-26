@@ -35,3 +35,23 @@ if(BUILD_TESTING)
                 "$<TARGET_FILE:ledgerforge_serial_crash_child>" "$<TARGET_FILE:ledgerd>")
     set_tests_properties(serial_crash_process_deterministic PROPERTIES TIMEOUT 180)
 endif()
+
+# Separate seeded workload; do not weaken the deterministic child or test.
+if(BUILD_TESTING)
+    add_executable(ledgerforge_serial_crash_random_child random_crash_child.cpp)
+    target_link_libraries(ledgerforge_serial_crash_random_child PRIVATE ledgerforge_serial ledgerforge_protocol)
+    target_compile_features(ledgerforge_serial_crash_random_child PRIVATE cxx_std_20)
+    set_target_properties(ledgerforge_serial_crash_random_child PROPERTIES CXX_EXTENSIONS OFF)
+    if(MSVC)
+        target_compile_options(ledgerforge_serial_crash_random_child PRIVATE /W4 /permissive-)
+    elseif(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+        target_compile_options(ledgerforge_serial_crash_random_child PRIVATE -Wall -Wextra -Wpedantic)
+    endif()
+    if(MINGW)
+        target_link_options(ledgerforge_serial_crash_random_child PRIVATE -municode)
+    endif()
+    add_test(NAME serial_crash_process_randomized
+        COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_LIST_DIR}/test_random_crash_serial.py"
+                "$<TARGET_FILE:ledgerforge_serial_crash_random_child>" "$<TARGET_FILE:ledgerd>")
+    set_tests_properties(serial_crash_process_randomized PROPERTIES TIMEOUT 180)
+endif()

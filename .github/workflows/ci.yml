@@ -23,6 +23,8 @@ jobs:
         uses: actions/checkout@v4
         with:
           ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          # Required to verify historical parent/tree/standalone closures.
+          fetch-depth: 0
       - name: Verify checked-out commit
         env:
           EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
@@ -34,11 +36,13 @@ jobs:
           sys.exit(0 if actual == expected else 1)"
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=${{ matrix.build_type }} -DBUILD_TESTING=ON
+      - name: Verify or rerun prior standalone evidence
+        run: python ci/verify_standalone_evidence.py --os ${{ matrix.os }} --config ${{ matrix.build_type }} --aggregate-build build
       - name: Build
         run: cmake --build build --config ${{ matrix.build_type }} --parallel
       - name: Verify CTest registration
         env:
-          EXPECTED_TESTS: foundation_smoke domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native admission_queue_unit admission_queue_allocation journal.lifecycle journal.preflight journal.recovery journal.faults protocol_unit protocol_fuzz fault_file.forward fault_file.writes fault_file.reads fault_file.effects fault_file.close fault_file.mismatch fault_file.limits fault_file.barrier
+          EXPECTED_TESTS: foundation_smoke domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native admission_queue_unit admission_queue_allocation journal.lifecycle journal.preflight journal.recovery journal.faults protocol_unit protocol_fuzz fault_file.forward fault_file.writes fault_file.reads fault_file.effects fault_file.close fault_file.mismatch fault_file.limits fault_file.barrier line_reader_unit memory_cli_streams memory_cli_subprocess recovery.native_history recovery.truncations recovery.corruption recovery.limits
         run: >-
           ctest --test-dir build -C ${{ matrix.build_type }} --show-only=json-v1 |
           python -c "import json, os, sys;
@@ -56,31 +60,18 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest]
         build_type: [Debug, Release]
+        # Historical unchanged standalone closures are proven (or rerun)
+        # by the aggregate guard. New components always run explicitly.
         component:
-          - name: domain
-            path: src/domain
-            tests: domain_unit domain_property domain_allocation_failure
-          - name: wal-codec
-            path: src/storage/codec
-            tests: wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream
-          - name: durable-file
-            path: src/storage/platform
-            tests: durable_file_native
-          - name: file-ops
-            path: src/storage/file_ops
-            tests: durable_file_native file_ops_native
-          - name: admission-queue
-            path: src/engine/queue
-            tests: domain_unit domain_property domain_allocation_failure admission_queue_unit admission_queue_allocation
-          - name: journal
-            path: src/storage/journal
-            tests: wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native journal.lifecycle journal.preflight journal.recovery journal.faults
-          - name: protocol
-            path: src/transport/json
-            tests: domain_unit domain_property domain_allocation_failure protocol_unit protocol_fuzz
-          - name: fault-file
-            path: tests/support/fault_file
-            tests: durable_file_native file_ops_native fault_file.forward fault_file.writes fault_file.reads fault_file.effects fault_file.close fault_file.mismatch fault_file.limits fault_file.barrier
+          - name: line-reader
+            path: src/transport/lines
+            tests: line_reader_unit
+          - name: memory-cli
+            path: apps/ledgerctl_memory
+            tests: domain_unit domain_property domain_allocation_failure protocol_unit protocol_fuzz line_reader_unit memory_cli_streams memory_cli_subprocess
+          - name: recovery
+            path: src/storage/recovery
+            tests: domain_unit domain_property domain_allocation_failure wal_codec.crc wal_codec.goldens wal_codec.prefixes wal_codec.corruption wal_codec.semantic wal_codec.boundaries wal_codec.stream durable_file_native file_ops_native journal.lifecycle journal.preflight journal.recovery journal.faults recovery.native_history recovery.truncations recovery.corruption recovery.limits
     runs-on: ${{ matrix.os }}
     steps:
       - name: Checkout exact commit

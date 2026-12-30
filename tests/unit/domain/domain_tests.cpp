@@ -144,6 +144,11 @@ void outcomes_and_idempotency() {
     CHECK(ledger.balance(7) == 40);
     CHECK(ledger.balance(8) == 30);
     CHECK(ledger.info().mutation_count == 8);
+        // Reject a transfer exceeding the balance by one.
+    fresh(ledger, transfer(9, 7, 8, 41),
+          Status::insufficient_funds, 9);
+    CHECK(ledger.balance(7) == 40);
+    CHECK(ledger.balance(8) == 30);
 }
 
 void capacity_policy() {

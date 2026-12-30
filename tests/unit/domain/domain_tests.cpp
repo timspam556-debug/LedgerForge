@@ -144,6 +144,19 @@ void outcomes_and_idempotency() {
     CHECK(ledger.balance(7) == 40);
     CHECK(ledger.balance(8) == 30);
     CHECK(ledger.info().mutation_count == 8);
+
+    // Reject a transfer exceeding the balance by one.
+    const auto overdraw = transfer(9, 7, 8, 41);
+    fresh(ledger, overdraw, Status::insufficient_funds, 9);
+    CHECK(ledger.balance(7) == 40);
+    CHECK(ledger.balance(8) == 30);
+
+    // Correcting the amount requires a new request ID, even after a refusal.
+    CHECK(ledger.classify(transfer(9, 7, 8, 40)) == Decision{Status::id_conflict, 9, false, false});
+    fresh(ledger, transfer(10, 7, 8, 40), Status::applied, 10);
+    CHECK(ledger.classify(overdraw) == Decision{Status::insufficient_funds, 9, true, false});
+    CHECK(ledger.balance(7) == 0);
+    CHECK(ledger.balance(8) == 70);
 }
 
 void capacity_policy() {
